@@ -1,0 +1,310 @@
+﻿NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+5          OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+                                              ____________
+                                              36
+WARNING 36-12: SAS option VALIDVARNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+5        ! OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+5        ! VALIDMEMNAME=EXTEND;
+           ____________
+           36
+WARNING 36-12: SAS option VALIDMEMNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+6          
+7          OPTIONS NOSYNTAXCHECK;
+8          DATA _NULL_;
+9          RC=DLGCDIR('/home/ou/wangt657/Underreaction to volatility/macros');
+10         RUN;
+
+NOTE: The current working directory is now "/home/ou/wangt657/Underreaction to 
+      volatility/macros".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+11         OPTIONS NOSYNTAXCHECK;
+12         
+13         FILENAME _HTMLOUT %NRSTR("/home/ou/wangt657/Underreaction to
+13       ! volatility/macros/quotereturns.html");
+14         
+15         FILENAME _GSFNAME TEMP;
+16         DATA _NULL_;
+17         CALL SYMPUT("GRAPHINIT","");
+18         CALL SYMPUT("GRAPHTERM","");
+19         RC=TSLVL('SASXGOPT','N');
+20         _ERROR_=0;
+21         IF (RC^=' ') THEN DO;
+22         CALL SYMPUT("GRAPHINIT","GOPTIONS RESET=ALL GSFNAME=_GSFNAME;");
+23         CALL SYMPUT("GRAPHTERM","GOPTIONS NOACCESSIBLE;");
+24         END;
+25         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         DATA _NULL_;
+27         RC=SYSPROD("PRODNUM002");
+28         IF (RC^=1) THEN DO;
+29         CALL SYMPUT("GRAPHINIT","");
+30         CALL SYMPUT("GRAPHTERM","");
+31         END;
+32         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         %LET SYSCC=0;
+34         %LET _CLIENTAPP='SAS Studio';
+35         %LET _CLIENTAPPABREV=Studio;
+36         %LET _CLIENTAPPVERSION=3.81;
+37         %LET _CLIENTVERSION=3.81;
+38         %LET _CLIENTMODE=background;
+39         %LET _SASSERVERNAME=%BQUOTE(localhost);
+40         %LET _SASHOSTNAME=%BQUOTE(wrds-sas9-w);
+41         %LET _SASPROGRAMFILEHOST=%BQUOTE(wrds-sas9-w);
+42         %LET _CLIENTUSERID=%BQUOTE(wangt657);
+43         %LET _CLIENTUSERNAME=%BQUOTE(tong wang);
+44         %LET CLIENTMACHINE=%BQUOTE(IP-129-15-64-230.WIRELESS-PAT.OU.EDU);
+45         %LET _CLIENTMACHINE=%BQUOTE(IP-129-15-64-230.WIRELESS-PAT.OU.EDU);
+46         %let SASWORKLOCATION="%sysfunc(getoption(work))/";
+47         FILENAME _CWD '.';
+48         DATA _NULL_;
+49         CALL SYMPUT('_SASWORKINGDIR',PATHNAME('_CWD'));
+50         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         FILENAME _CWD;
+NOTE: Fileref _CWD has been deassigned.
+52         
+53         %LET _SASPROGRAMFILE =
+53       ! %NRQUOTE(%NRSTR(/home/ou/wangt657/Underreaction to
+53       ! volatility/macros/quotereturns.sas));
+54         %LET _EXECENV=SASStudio Background;
+55         %LET _SASWS_ = %BQUOTE(/home/ou/wangt657);
+56         %LET _SASWSTEMP_=%BQUOTE();
+57         ODS LISTING CLOSE;
+58         ODS AUTONAVIGATE OFF;
+59         ODS GRAPHICS ON;
+60         ODS HTML5 (ID=WEB) DEVICE=PNG GPATH="&_SASWSTEMP_" ENCODING=utf8
+60       ! FILE=_HTMLOUT (TITLE='Results: quotereturns.sas') STYLE=Htmlblue
+60       ! OPTIONS(BITMAP_MODE='INLINE' OUTLINE='ON' SVG_MODE='INLINE'
+60       ! CSS_PREFIX='.ods_d948e989-7a65-4d87-b368-a6360e6fcd82'
+60       ! BODY_ID='div_d948e989-7a65-4d87-b368-a6360e6fcd82' );
+NOTE: Writing HTML5(WEB) Body file: _HTMLOUT
+61         &GRAPHINIT;
+62         OPTIONS FILELOCKS=( '/' FAIL );
+63         %macro quotereturns();
+64         
+65         
+66         options sasautos=('/wrds/wrdsmacros/', SASAUTOS) MAUTOSOURCE;
+67         %crspmerge(s=d,start=1jan1992,end=31Dec2020,sfvars=permno date bid
+67       ! ask prc ret,
+68         sevars=exchcd shrcd tsymbol ticker ncusip divamt facpr);
+69         
+70         data crsp_d;
+71         set crsp_d;
+72         if missing(tsymbol) then tsymbol=ticker;
+73         run;
+74         
+75         /*
+76         proc sql;
+77         create table storage.imball(where=(not missing(permno)))
+78         as select distinct a.*, b.permno
+79         from storage.imballraw a left join crsp_d(keep=date tsymbol permno) b
+80         on a.date=b.date
+81         and a.symbol=b.tsymbol;
+82         quit;
+83         */
+84         
+85         proc sql;
+86         create table openclosequotes(where=(not missing(permno)))
+87         as select a.*, b.permno
+88         from storage.openclosequotes_vol a left join crsp_d(keep=date ncusip
+88       ! tsymbol permno) b
+89         on a.date=b.date
+90         and a.cusip8=b.ncusip
+91         and a.symbol=b.tsymbol;
+92         quit;
+93         
+94         
+95         data dates;  set crsp.dsi; where date>='1jan1992'd; lagdate=lag(date)
+95       ! ; run;
+96         
+97         proc sql;
+98         create table openclosequotes
+99         as select distinct a.*, c.closequote as lagclose, c.closespread as
+99       ! lagspread, c.openquote as lagopen,
+100        c.openspread as lagospread
+101        from openclosequotes a left join dates b
+102        on a.date=b.date
+103        left join openclosequotes c
+104        on a.symbol=c.symbol
+105        and b.lagdate=c.date;
+106        quit;
+107        
+108        proc sql;
+109        create table crsp_d
+110        as select distinct permno, date, facpr,  sum(divamt) as divamt
+111        from crsp_d
+112        group by permno,date;
+113        quit;
+114        
+115        
+116        proc sql;
+117        create table openclosequotes
+118        as select distinct a.*, b.facpr, b.divamt
+119        from openclosequotes a left join crsp_d b
+120        on a.date=b.date
+121        and a.permno=b.permno;
+122        quit;
+123        
+124        data storage.openclosereturns_vol;
+125        set openclosequotes;
+126        
+127        nightret1=sum(abs(openquote)*sum(1,facpr), divamt)/abs(lagclose)-1;
+128        nightret2=sum(abs(closequote2)*sum(1,facpr), divamt)/abs(lagclose)-1;
+129        nightret3=sum(abs(closequote3)*sum(1,facpr), divamt)/abs(lagclose)-1;
+130        
+131        dayret1=closequote/openquote-1;
+132        dayret2=closequote/closequote2-1;
+133        dayret3=closequote/closequote3-1;
+134        
+135        if openspread<0 then openspread=99;
+136        if lagspread<0 then lagspread=99;
+137        if closespread<0 then closespread=99;
+138        if closespread2<0 then closespread2=99;
+139        if closespread3<0 then closespread3=99;
+140        
+141        
+142        nightspread1=max(openspread, lagspread);
+143        dayspread1=max(closespread, openspread);
+144        
+145        nightspread2=max(closespread2, lagspread);
+146        dayspread2=max(closespread, closespread2);
+147        
+148        nightspread3=max(closespread3, lagspread);
+149        dayspread3=max(closespread, closespread3);
+150        
+151        drop symbol facpr divamt openspread lagspread closespread lagospread
+151      ! lagopen openquote closequote closequote2 closequote3
+152        closespread2 closespread3;
+153        run;
+154        
+155        
+156        data storage.spy_vol;
+157        set storage.openclosereturns_vol;
+158        where permno=84398;
+159        run;
+160        
+161        %mend;
+162        
+163        %quotereturns();
+
+#### START. Merging CRSP Stock File (dsf) and Event File (dse)
+WARNING: The variable lag_tsymbol in the DROP, KEEP, or RENAME list has never 
+         been referenced.
+WARNING: The variable lag_divamt in the DROP, KEEP, or RENAME list has never 
+         been referenced.
+WARNING: The variable lag_facpr in the DROP, KEEP, or RENAME list has never 
+         been referenced.
+#### DONE . Dataset crsp_d Created!
+
+
+NOTE: There were 54761342 observations read from the data set WORK.CRSP_D.
+NOTE: The data set WORK.CRSP_D has 54761342 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           15.20 seconds
+      cpu time            8.96 seconds
+      
+
+ERROR: Libref STORAGE is not assigned.
+NOTE: PROC SQL set option NOEXEC and will continue to check the syntax of 
+      statements.
+NOTE: The SAS System stopped processing this step because of errors.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+
+NOTE: There were 7306 observations read from the data set CRSP.DSI.
+      WHERE date>='01JAN1992'D;
+NOTE: The data set WORK.DATES has 7306 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+ERROR: File WORK.OPENCLOSEQUOTES.DATA does not exist.
+ERROR: File WORK.OPENCLOSEQUOTES.DATA does not exist.
+NOTE: PROC SQL set option NOEXEC and will continue to check the syntax of 
+      statements.
+NOTE: The SAS System stopped processing this step because of errors.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.CRSP_D created, with 54751351 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           27.43 seconds
+      cpu time            47.36 seconds
+      
+
+ERROR: File WORK.OPENCLOSEQUOTES.DATA does not exist.
+NOTE: PROC SQL set option NOEXEC and will continue to check the syntax of 
+      statements.
+NOTE: The SAS System stopped processing this step because of errors.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+ERROR: File WORK.OPENCLOSEQUOTES.DATA does not exist.
+
+ERROR: Libref STORAGE is not assigned.
+NOTE: The SAS System stopped processing this step because of errors.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+
+ERROR: Libref STORAGE is not assigned.
+
+ERROR: Libref STORAGE is not assigned.
+NOTE: The SAS System stopped processing this step because of errors.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+164        
+165        
+166        OPTIONS NOSYNTAXCHECK;
+167        &GRAPHTERM; ;*';*";*/;RUN;QUIT;
+168        ODS HTML5 (ID=WEB) CLOSE;
+169        

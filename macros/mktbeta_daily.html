@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html class="ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="SAS 9.4" name="generator"/>
+<title>Results: mktbeta_daily.sas</title>
+<style>
+/*<![CDATA[*/
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.c section > table, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.c section > pre, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.c div > table,
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.c div > pre, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.c article > table, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.c article > pre,
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.j section > table, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.j section > pre, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.j div > table,
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.j div > pre, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.j article > table, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.j article > pre,
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.c p.note, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.c p.warning, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.c p.error, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.c p.fatal,
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.j p.note, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.j p.warning, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.j p.error, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.j p.fatal,
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.c > table.layoutcontainer, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body.j > table.layoutcontainer { margin-left: auto; margin-right: auto }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.l table, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.l pre, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.l p.note,
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.l p.warning, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.l p.error, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.l p.fatal { margin-left: 0 }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.c table, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.c pre, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.c p.note,
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.c p.warning, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.c p.error, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.c p.fatal { margin-left: auto; margin-right: auto }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.r table, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.r pre, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.r p.note,
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.r table, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.r pre, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.r p.note,
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.r p.warning, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.r p.error, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion.r p.fatal { margin-right: 0 }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 article, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 aside, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 details, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 figcaption, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 figure, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 footer, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 header, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 hgroup, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 nav, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 section { display: block }
+html.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 { font-size: 100% }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body { margin: 1em; font-size: 13px; line-height: 1.231 }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 sup { position: relative; vertical-align: baseline; bottom: 0.25em; font-size: 0.8em }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 sub { position: relative; vertical-align: baseline; top: 0.25em; font-size: 0.8em }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 ul, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 ol { margin: 1em 0; padding: 0 0 0 40px }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 dd { margin: 0 0 0 40px }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 nav ul, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 nav ol { list-style: none; list-style-image: none; margin: 0; padding: 0 }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 img { border: 0; vertical-align: middle }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 svg:not(:root) { overflow: hidden }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 figure { margin: 0 }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 table { border-collapse: collapse; border-spacing: 0 }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutcontainer { border-collapse: separate; border-spacing: 0 }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 p { margin-top: 0; text-align: left }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 h1.heading1 { text-align: left }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 h2.heading2 { text-align: left }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 h3.heading3 { text-align: left }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 h4.heading4 { text-align: left }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 h5.heading5 { text-align: left }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 h6.heading6 { text-align: left }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 span { text-align: left }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 table { margin-bottom: 1em }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 td, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 th { text-align: left; padding: 3px 6px; vertical-align: top }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 td[class$="fixed"], .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 th[class$="fixed"] { white-space: pre }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 section, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 article { padding-top: 1px; padding-bottom: 8px }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 hr.pagebreak { height: 0px; border: 0; border-bottom: 1px solid #c0c0c0; margin: 1em 0 }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .stacked-value { text-align: left; display: block }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .stacked-cell > .stacked-value, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 td.data > td.data, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 th.data > td.data, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 th.data > th.data, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 td.data > th.data, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 th.header > th.header { border: 0 }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .stacked-cell > div.data { border-width: 0 }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systitleandfootercontainer { white-space: nowrap; margin-bottom: 1em }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systitleandfootercontainer > p { margin: 0 }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systitleandfootercontainer > p > span { display: inline-block; width: 100%; white-space: normal }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .batch { display: table }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .toc { display: none }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .proc_note_group, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .proc_title_group { margin-bottom: 1em }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 p.proctitle { margin: 0 }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 p.note, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 p.warning, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 p.error, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 p.fatal { display: table }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .notebanner, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .warnbanner, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .errorbanner, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .fatalbanner,
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .notecontent, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .warncontent, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .errorcontent, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .fatalcontent { display: table-cell; padding: 0.5em }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .notebanner, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .warnbanner, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .errorbanner, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .fatalbanner { padding-right: 0 }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body > div > ol li { text-align: left }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .beforecaption > h4 { margin-top: 0; margin-bottom: 0 }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .c { text-align: center }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .r { text-align: right }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .l { text-align: left }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .j { text-align: justify }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .d { text-align: right }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .b { vertical-align: bottom }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .m { vertical-align: middle }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .t { vertical-align: top }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .accessiblecaption {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 a:active { color: #800080 }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .aftercaption {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+    padding-top: 4pt;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .batch > colgroup {
+    border-left: 1px solid #c1c1c1;
+    border-right: 1px solid #c1c1c1;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .batch > tbody, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .batch > thead, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .batch > tfoot {
+    border-top: 1px solid #c1c1c1;
+    border-bottom: 1px solid #c1c1c1;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .batch { border: hidden; }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .batch {
+    background-color: #fafbfe;
+    border: 1px solid #c1c1c1;
+    border-collapse: separate;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: 'SAS Monospace', 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    padding: 7px;
+    }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .beforecaption {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .body {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .bodydate {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    text-align: right;
+    vertical-align: top;
+    width: 100%;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .bycontentfolder {
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .byline {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .bylinecontainer > col, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .bylinecontainer > colgroup > col, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .bylinecontainer > colgroup, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .bylinecontainer > tr, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .bylinecontainer > * > tr, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .bylinecontainer > thead, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .bylinecontainer > tbody, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .bylinecontainer > tfoot { border: none; }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .bylinecontainer {
+    background-color: #fafbfe;
+    border: none;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .caption {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .cell, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .container {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .contentfolder, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .contentitem {
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .contentproclabel, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .contentprocname {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .contents {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: decimal;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .contentsdate {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .contenttitle {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .continued {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+    width: 100%;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .data, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .dataemphasis {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .dataemphasisfixed {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .dataempty {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .datafixed {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .datastrong {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .datastrongfixed {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .date {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .document {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .errorbanner {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .errorcontent {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .errorcontentfixed {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .extendedpage {
+    background-color: #fafbfe;
+    border-style: solid;
+    border-width: 1pt;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+    text-align: center;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .fatalbanner {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .fatalcontent {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .fatalcontentfixed {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .folderaction {
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .footer {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .footeremphasis {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .footeremphasisfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .footerempty {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .footerfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .footerstrong {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .footerstrongfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .frame {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .graph > colgroup {
+    border-left: 1px solid #c1c1c1;
+    border-right: 1px solid #c1c1c1;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .graph > tbody, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .graph > thead, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .graph > tfoot {
+    border-top: 1px solid #c1c1c1;
+    border-bottom: 1px solid #c1c1c1;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .graph { border: hidden; }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .graph {
+    background-color: #fafbfe;
+    border: 1px solid #c1c1c1;
+    border-collapse: separate;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .header {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .headeremphasis {
+    background-color: #d8dbd3;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .headeremphasisfixed {
+    background-color: #d8dbd3;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .headerempty {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .headerfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .headersandfooters {
+    background-color: #edf2f9;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .headerstrong {
+    background-color: #d8dbd3;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .headerstrongfixed {
+    background-color: #d8dbd3;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .heading1, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .heading2, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .heading3, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .heading4, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .heading5, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .heading6 { font-family: Arial, Helvetica, sans-serif }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .index {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .indexaction, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .indexitem {
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .indexprocname {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .indextitle {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutcontainer, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .layoutregion {
+    border-width: 0;
+    border-spacing: 30px;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .linecontent {
+    background-color: #fafbfe;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 a:link { color: #0000ff }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .list {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: disc;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .list10 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .list2 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: circle;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .list3, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .list4, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .list5, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .list6, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .list7, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .list8, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .list9 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .listitem {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: disc;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .listitem10 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .listitem2 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: circle;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .listitem3, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .listitem4, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .listitem5, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .listitem6, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .listitem7, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .listitem8, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .listitem9 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .note {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .notebanner {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .notecontent {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .notecontentfixed {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .output > colgroup {
+    border-left: 1px solid #c1c1c1;
+    border-right: 1px solid #c1c1c1;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .output > tbody, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .output > thead, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .output > tfoot {
+    border-top: 1px solid #c1c1c1;
+    border-bottom: 1px solid #c1c1c1;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .output { border: hidden; }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .output {
+    background-color: #fafbfe;
+    border: 1px solid #c1c1c1;
+    border-collapse: separate;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .pageno {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+    text-align: right;
+    vertical-align: top;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .pages {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: decimal;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .pagesdate {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .pagesitem {
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .pagesproclabel, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .pagesprocname {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .pagestitle {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .paragraph {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .parskip > col, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .parskip > colgroup > col, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .parskip > colgroup, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .parskip > tr, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .parskip > * > tr, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .parskip > thead, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .parskip > tbody, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .parskip > tfoot { border: none; }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .parskip {
+    border: none;
+    border-spacing: 0;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+    }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .prepage {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    text-align: left;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .proctitle {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .proctitlefixed {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .rowfooter {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .rowfooteremphasis {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .rowfooteremphasisfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .rowfooterempty {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .rowfooterfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .rowfooterstrong {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .rowfooterstrongfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .rowheader {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .rowheaderemphasis {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .rowheaderemphasisfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .rowheaderempty {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .rowheaderfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .rowheaderstrong {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .rowheaderstrongfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemfooter, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemfooter10, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemfooter2, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemfooter3, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemfooter4, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemfooter5, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemfooter6, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemfooter7, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemfooter8, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemfooter9 {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemtitle, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemtitle10, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemtitle2, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemtitle3, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemtitle4, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemtitle5, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemtitle6, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemtitle7, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemtitle8, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systemtitle9 {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systitleandfootercontainer > col, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systitleandfootercontainer > colgroup > col, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systitleandfootercontainer > colgroup, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systitleandfootercontainer > tr, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systitleandfootercontainer > * > tr, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systitleandfootercontainer > thead, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systitleandfootercontainer > tbody, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systitleandfootercontainer > tfoot { border: none; }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .systitleandfootercontainer {
+    background-color: #fafbfe;
+    border: none;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .table > col, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .table > colgroup > col {
+    border-left: 1px solid #c1c1c1;
+    border-right: 0 solid #c1c1c1;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .table > tr, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .table > * > tr {
+    border-top: 1px solid #c1c1c1;
+    border-bottom: 0 solid #c1c1c1;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .table { border: hidden; }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .table {
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 1px 0 0 1px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .titleandnotecontainer > col, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .titleandnotecontainer > colgroup > col, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .titleandnotecontainer > colgroup, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .titleandnotecontainer > tr, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .titleandnotecontainer > * > tr, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .titleandnotecontainer > thead, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .titleandnotecontainer > tbody, .ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .titleandnotecontainer > tfoot { border: none; }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .titleandnotecontainer {
+    background-color: #fafbfe;
+    border: none;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .titlesandfooters {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .usertext {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 a:visited { color: #800080 }
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .warnbanner {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .warncontent {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718 .warncontentfixed {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+/*]]>*/
+</style>
+</head>
+<body class="body">
+<div id="div_a6ab3c39-3e32-4616-8ca9-4c6682af5718" class="c body">
+<h1 class="body toc">Results: mktbeta_daily.sas</h1>
+<section data-name="Reg" data-sec-type="proc">
+</section>
+</div>
+</body>
+</html>

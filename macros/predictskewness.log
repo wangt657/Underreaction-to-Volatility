@@ -1,0 +1,406 @@
+﻿NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+5          OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+                                              ____________
+                                              36
+WARNING 36-12: SAS option VALIDVARNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+5        ! OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+5        ! VALIDMEMNAME=EXTEND;
+           ____________
+           36
+WARNING 36-12: SAS option VALIDMEMNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+6          
+7          OPTIONS NOSYNTAXCHECK;
+8          DATA _NULL_;
+9          RC=DLGCDIR('/home/ou/wangt657/Underreaction to volatility/macros');
+10         RUN;
+
+NOTE: The current working directory is now "/home/ou/wangt657/Underreaction to 
+      volatility/macros".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+11         OPTIONS NOSYNTAXCHECK;
+12         
+13         FILENAME _HTMLOUT %NRSTR("/home/ou/wangt657/Underreaction to
+13       ! volatility/macros/predictskewness.html");
+14         
+15         FILENAME _GSFNAME TEMP;
+16         DATA _NULL_;
+17         CALL SYMPUT("GRAPHINIT","");
+18         CALL SYMPUT("GRAPHTERM","");
+19         RC=TSLVL('SASXGOPT','N');
+20         _ERROR_=0;
+21         IF (RC^=' ') THEN DO;
+22         CALL SYMPUT("GRAPHINIT","GOPTIONS RESET=ALL GSFNAME=_GSFNAME;");
+23         CALL SYMPUT("GRAPHTERM","GOPTIONS NOACCESSIBLE;");
+24         END;
+25         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         DATA _NULL_;
+27         RC=SYSPROD("PRODNUM002");
+28         IF (RC^=1) THEN DO;
+29         CALL SYMPUT("GRAPHINIT","");
+30         CALL SYMPUT("GRAPHTERM","");
+31         END;
+32         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         %LET SYSCC=0;
+34         %LET _CLIENTAPP='SAS Studio';
+35         %LET _CLIENTAPPABREV=Studio;
+36         %LET _CLIENTAPPVERSION=3.81;
+37         %LET _CLIENTVERSION=3.81;
+38         %LET _CLIENTMODE=background;
+39         %LET _SASSERVERNAME=%BQUOTE(localhost);
+40         %LET _SASHOSTNAME=%BQUOTE(wrds-sbd-06-w);
+41         %LET _SASPROGRAMFILEHOST=%BQUOTE(wrds-sbd-06-w);
+42         %LET _CLIENTUSERID=%BQUOTE(wangt657);
+43         %LET _CLIENTUSERNAME=%BQUOTE(tong wang);
+44         %LET
+44       ! CLIENTMACHINE=%BQUOTE(104-7-187-57.LIGHTSPEED.OKCBOK.SBCGLOBAL.NET);
+45         %LET
+45       ! _CLIENTMACHINE=%BQUOTE(104-7-187-57.LIGHTSPEED.OKCBOK.SBCGLOBAL.NET);
+46         %let SASWORKLOCATION="%sysfunc(getoption(work))/";
+47         FILENAME _CWD '.';
+48         DATA _NULL_;
+49         CALL SYMPUT('_SASWORKINGDIR',PATHNAME('_CWD'));
+50         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         FILENAME _CWD;
+NOTE: Fileref _CWD has been deassigned.
+52         
+53         %LET _SASPROGRAMFILE =
+53       ! %NRQUOTE(%NRSTR(/home/ou/wangt657/Underreaction to
+53       ! volatility/macros/predictskewness.sas));
+54         %LET _EXECENV=SASStudio Background;
+55         %LET _SASWS_ = %BQUOTE(/home/ou/wangt657);
+56         %LET _SASWSTEMP_=%BQUOTE();
+57         ODS LISTING CLOSE;
+58         ODS AUTONAVIGATE OFF;
+59         ODS GRAPHICS ON;
+60         ODS HTML5 (ID=WEB) DEVICE=PNG GPATH="&_SASWSTEMP_" ENCODING=utf8
+60       ! FILE=_HTMLOUT (TITLE='Results: predictskewness.sas') STYLE=Htmlblue
+60       ! OPTIONS(BITMAP_MODE='INLINE' OUTLINE='ON' SVG_MODE='INLINE'
+60       ! CSS_PREFIX='.ods_5e7cca12-afa8-4955-9a92-23cf8e632e89'
+60       ! BODY_ID='div_5e7cca12-afa8-4955-9a92-23cf8e632e89' );
+NOTE: Writing HTML5(WEB) Body file: _HTMLOUT
+61         &GRAPHINIT;
+62         OPTIONS FILELOCKS=( '/' FAIL );
+63         %macro predictskewness;
+64         %let START=01JAN1978;
+65         %let END  =31DEC2020;
+66         
+67         %let sfilter = (exchcd in (1 2 3) and shrcd in (10,11) and ret>=-1);
+68         %let msfvars = permno date ret prc shrout vol;
+69         %let msevars = exchcd shrcd siccd;
+70         
+71         %crspmerge(s=m,start=&START,
+71       ! end=&END.,sfvars=&msfvars,sevars=&msevars,filters=&sfilter);
+72         
+73         data crsp_m;
+74         set crsp_m;
+75           %ffi17(siccd);
+76         run;
+77         
+78         data crsp_m; set crsp_m; me=abs(prc*shrout); to=vol/shrout; run;
+79         proc sort data=crsp_m; by date; run;
+80         proc rank data=crsp_m out=crsp_m groups=3;
+81         by date;
+82         var me;
+83         ranks mer;
+84         run;
+85         
+86         data crsp_m;
+87         set crsp_m;
+88         if mer=0 then small=1; else small=0;
+89         if mer=1 then med=1; else med=0;
+90         if exchcd=3 then nas=1; else nas=0;
+91         run;
+92         
+93         proc sql;
+94         create table crsp_m
+95         as select distinct a.*, exp(sum(log(1+b.ret)))-1 as mom,
+95       ! count(b.date) as nmom
+96         from crsp_m a left join crsp_m(keep=permno date ret) b
+97         on a.permno=b.permno
+98         and 1<=intck('month',b.date,a.date)<=12
+99         group by a.permno, a.date;
+100        quit;
+101        
+102        proc sql;
+103        create table crsp_m
+104        as select a.*, sqrt(b.r2) as iv, b.r3/(r2**1.5) as iskew, b._freq_ as
+104      !  skewn
+105        from crsp_m a left join storage.moments b
+106        on a.permno=b.permno
+107        and intck('month',a.date,b.date)=0;
+108        quit;
+109        
+110        proc sql;
+111        create table crsp_m
+112        as select a.*, sqrt(b.r2) as ivfut, b.r3/(r2**1.5) as iskewfut
+113        from crsp_m a left join storage.moments b
+114        on a.permno=b.permno
+115        and intck('month',a.date,b.date)=60
+116        order by a.date;
+117        quit;
+118        
+119        data crsp_m;
+120        array dummies(17) ind_1 - ind_17 (17*0);
+121        set crsp_m;
+122        if ffi17 ne . then dummies(ffi17) = 1;
+123        output;
+124        if ffi17 ne . then dummies(ffi17) = 0;
+125        run;
+126        
+127        proc sort data=crsp_m; by date; run;
+128        proc reg data=crsp_m(where=(skewn>800 and not missing(iskew) and not
+129        missing(iv) and not missing(mom) and not missing(to) and not
+129      ! missing(ind_1)))
+130        noprint outest=skewcoef;
+131        by date;
+132        model iskewfut=iskew iv mom to ind_1-ind_17 nas small med;
+133        run;
+134        
+135        data __coef;
+136        set skewcoef;
+137        drop date _rmse_ intercept iskewfut;
+138        run;
+139        
+140        %get_cols(work,__coef,nvars,num);
+141        
+142        %macro createformula;
+143        %global formula;
+144        %let nw=%sysfunc(countw(&nvars));
+145        %let thisvar=%scan(&nvars, 1);
+146        %let formula=b.Intercept+a.&thisvar.*b.&thisvar.;
+147        %do i=2 %to %sysfunc(countw(&nvars));
+148            %let thisvar=%scan(&nvars, &i);
+149            %let formula=&formula+a.&thisvar.*b.&thisvar.;
+150        %end;
+151        %put &formula;
+152        %mend;
+153        
+154        %createformula;
+155        
+156        data skewcoef; set skewcoef; futdate=intnx('month',date,60,'E'); run;
+157        data crsp_m ;set crsp_m; monthend=intnx('month',date,0,'E'); run;
+158        proc sql;
+159        create table crsp_m2(where=(not missing(skewpred)))
+160        as select a.*, &formula as skewpred
+161        from crsp_m(where=(skewn>800 and not missing(iskew) and not
+162        missing(iv) and not missing(mom) and not missing(to) and not
+162      ! missing(ind_1)))  a inner join skewcoef b
+163        on a.monthend=b.futdate
+164        order by a.monthend;
+165        quit;
+166        
+167        data storage.skewpred; set crsp_m2; keep permno monthend me skewpred
+167      ! prc; run;
+168        
+169        %let START=01JAN1986;
+170        %let END  =31DEC2020;
+171        
+172        %let sfilter = (exchcd in (1 2 3) and shrcd in (10,11) and ret>=-1);
+173        %let msfvars = permno date ret;
+174        %let msevars = exchcd shrcd siccd;
+175        
+176        %crspmerge(s=d,start=&START,
+176      ! end=&END.,sfvars=&msfvars,sevars=&msevars,filters=&sfilter);
+177        
+178        data crsp_d; set crsp_d; monthend=intnx('month',date,0,'E'); run;
+179        
+180        proc sort data=crsp_d; by monthend permno descending ret; run;
+181        
+182        data crsp_d; set crsp_d; by monthend permno;  retain rank;
+183        if _n_=1 then rank=1; else rank=rank+1;
+184        if first.monthend or first.permno then rank=1;
+185        run;
+186        
+187        proc means data=crsp_d(where=(rank<=3)) noprint; by monthend permno;
+187      ! var ret; output out=max3 mean=max3; run;
+188        
+189        proc sql;
+190        create table storage.max
+191        as select a.permno, a.monthend, a.ret as max1, b.max3
+192        from crsp_d(where=(rank=1)) a left join max3 b
+193        on a.permno=b.permno
+194        and a.monthend=b.monthend;
+195        quit;
+196        
+197        %mend;
+198        /*
+199        proc sql;
+200        create table crsp_m2
+201        as select a.*, b.ret
+202        from storage.max a left join crsp_m(keep=permno date ret) b
+203        on a.permno=b.permno
+204        and intck('month', a.monthend, b.date)=1;
+205        quit;
+206        proc sql;
+207        create table crsp_m2
+208        as select a.*, b.me
+209        from crsp_m2 a left join crsp_m(keep=permno date me) b
+210        on a.permno=b.permno
+211        and intck('month', a.monthend, b.date)=0;
+212        quit;
+213        
+214        %let nport=5;
+215        
+216        proc sort data=crsp_m2; by monthend; run;
+217        proc rank data=crsp_m2(where=(me^=.)) group=5 out=port0;
+218                    by monthend;
+219                    var max1;
+220                    ranks rank;
+221        run;
+222        
+223        proc sort data=port0; by monthend rank; run;
+224        proc means data=port0 noprint; weight me;
+225        by monthend rank; var ret ; output out=portret
+226        mean=ret ; run;
+227        
+228                        data portret;
+229        		set portret;
+230        		where rank^=.;
+231        		rankp=compress('port'||put(rank+1,3.0));
+232        		run;
+233        		
+234        		proc transpose data=portret out=retdat;
+235        		   by monthend;
+236        		   id rankp;
+237        		   var ret ;
+238        		run;
+239        
+240        		data retdat;
+241        		set retdat;
+242        		port&nport._1=port&nport-port1;
+243        		run;
+244        
+245        		proc transpose data=retdat out=retdat(drop=_label_) name=port;
+246        		by monthend;
+247        		var port: ;
+248        		id _name_;
+249        		run;
+250        
+251        proc sql;
+252        create table retdat
+253        as select a.*, b.mktrf, b.smb, b.umd, b.hml
+254        from retdat a left join ff.factors_monthly  b
+255        on intck('month',a.monthend,b.date)=1;
+256        quit;
+257        
+258        
+259                    proc sort data=retdat; by port monthend; run;
+260        	     		
+261        	     proc model data=retdat(where=(monthend<'1jan2019'd));
+262        			   by port;
+263        			   instruments mktrf hml smb umd;
+264        			    ret=b0+b1*mktrf+b3*hml+b4*smb+b5*umd;
+265        			   fit ret/ gmm kernel=QS;
+266        			   ods output ParameterEstimates=estimates1  ;
+267        		run; quit;
+268        			
+269        	*/
+270        
+271        /*
+272        proc sql;
+273        create table gvkeys
+274        as select distinct gvkey, datadate
+275        from comp.funda
+276        where datadate>="1jan1978"d;
+277        quit;
+278        
+279        proc sql;
+280          create table gvkeys as
+281          select a.*, b.lpermno as permno, b.linkprim
+282          from gvkeys as a, crsp.ccmxpf_linktable as b
+283          where a.gvkey=b.gvkey
+284          and substr(b.linktype,1,1)='L' and linkprim in ('P','C')
+285          and (intnx('month',intnx('year',a.datadate,0,'E'),6,'E') >=
+285      ! b.linkdt)
+286          and (b.linkenddt >=
+286      ! intnx('month',intnx('year',a.datadate,0,'E'),6,'E')
+287          or missing(b.linkenddt))
+288          order by a.datadate, permno, b.linkprim desc;
+289        quit;
+290        
+291        proc sort data=gvkeys out=gvkeysonly(keep=gvkey) nodupkey; by gvkey;
+291      ! run;
+292        
+293        %INDCLASS(INSET=gvkeysonly, OUTSET=industry, FFIND=17,
+293      ! BEGDATE=01jan1978,ENDDATE=31dec2020,FREQ=YEAR);
+294        data tmp; set industry; where gvkey="012994"; run;
+295        
+296        data industry;
+297        set industry;
+298        where not missing(FFI17);
+299        keep gvkey year_date ffi17;
+300        run;
+301        
+302        data industry;
+303        set comp.co_industry;
+304        run;
+305        
+306        proc sql;
+307        create table industry
+308        as select distinct a.*, year(a.datadate) as year, b.permno,
+308      ! b.linkprim
+309        from industry a left join gvkeys b
+310        on a.gvkey=b.gvkey
+311        group by a.datadate, a.gvkey
+312        having a.datadate=b.datadate;
+313        quit;
+314        
+315        proc sort data=industry nodupkey; by permno year_date; run;
+316        data tmp; set industry; where permno=10001; run;
+317        
+318        
+319        data inddummies;
+320        array dummies(17) ind_1 - ind_17 (17*0);
+321        set industry;
+322        if ffi17 ne . then dummies(ffi17) = 1;
+323        output;
+324        if ffi17 ne . then dummies(ffi17) = 0;
+325        run;
+326        
+327        proc sql;
+328        create table inddummies
+329        as select distinct a.*, year(a.year_date) as year, b.permno,
+329      ! b.linkprim
+330        from inddummies a left join gvkeys b
+331        on a.gvkey=b.gvkey
+332        group by a.year_date, a.gvkey
+333        having abs(a.year_date-b.datadate)=min(abs(a.year_date-b.datadate));
+334        quit;
+335        
+336        proc sort data=inddummies nodupkey; by permno year_date; run;
+337        */
+338        
+339        OPTIONS NOSYNTAXCHECK;
+340        &GRAPHTERM; ;*';*";*/;RUN;QUIT;
+341        ODS HTML5 (ID=WEB) CLOSE;
+342        

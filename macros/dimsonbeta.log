@@ -1,0 +1,264 @@
+﻿NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+5          OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+                                              ____________
+                                              36
+WARNING 36-12: SAS option VALIDVARNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+5        ! OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+5        ! VALIDMEMNAME=EXTEND;
+           ____________
+           36
+WARNING 36-12: SAS option VALIDMEMNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+6          
+7          OPTIONS NOSYNTAXCHECK;
+8          DATA _NULL_;
+9          RC=DLGCDIR('/home/ou/wangt657/Underreaction to volatility/macros');
+10         RUN;
+
+NOTE: The current working directory is now "/home/ou/wangt657/Underreaction to 
+      volatility/macros".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+11         OPTIONS NOSYNTAXCHECK;
+12         
+13         FILENAME _HTMLOUT %NRSTR("/home/ou/wangt657/Underreaction to
+13       ! volatility/macros/dimsonbeta.html");
+14         
+15         FILENAME _GSFNAME TEMP;
+16         DATA _NULL_;
+17         CALL SYMPUT("GRAPHINIT","");
+18         CALL SYMPUT("GRAPHTERM","");
+19         RC=TSLVL('SASXGOPT','N');
+20         _ERROR_=0;
+21         IF (RC^=' ') THEN DO;
+22         CALL SYMPUT("GRAPHINIT","GOPTIONS RESET=ALL GSFNAME=_GSFNAME;");
+23         CALL SYMPUT("GRAPHTERM","GOPTIONS NOACCESSIBLE;");
+24         END;
+25         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         DATA _NULL_;
+27         RC=SYSPROD("PRODNUM002");
+28         IF (RC^=1) THEN DO;
+29         CALL SYMPUT("GRAPHINIT","");
+30         CALL SYMPUT("GRAPHTERM","");
+31         END;
+32         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         %LET SYSCC=0;
+34         %LET _CLIENTAPP='SAS Studio';
+35         %LET _CLIENTAPPABREV=Studio;
+36         %LET _CLIENTAPPVERSION=3.81;
+37         %LET _CLIENTVERSION=3.81;
+38         %LET _CLIENTMODE=background;
+39         %LET _SASSERVERNAME=%BQUOTE(localhost);
+40         %LET _SASHOSTNAME=%BQUOTE(wrds-sas9-w);
+41         %LET _SASPROGRAMFILEHOST=%BQUOTE(wrds-sas9-w);
+42         %LET _CLIENTUSERID=%BQUOTE(wangt657);
+43         %LET _CLIENTUSERNAME=%BQUOTE(tong wang);
+44         %LET CLIENTMACHINE=%BQUOTE(IP68-97-193-250.OK.OK.COX.NET);
+45         %LET _CLIENTMACHINE=%BQUOTE(IP68-97-193-250.OK.OK.COX.NET);
+46         %let SASWORKLOCATION="%sysfunc(getoption(work))/";
+47         FILENAME _CWD '.';
+48         DATA _NULL_;
+49         CALL SYMPUT('_SASWORKINGDIR',PATHNAME('_CWD'));
+50         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         FILENAME _CWD;
+NOTE: Fileref _CWD has been deassigned.
+52         
+53         %LET _SASPROGRAMFILE =
+53       ! %NRQUOTE(%NRSTR(/home/ou/wangt657/Underreaction to
+53       ! volatility/macros/dimsonbeta.sas));
+54         %LET _EXECENV=SASStudio Background;
+55         %LET _SASWS_ = %BQUOTE(/home/ou/wangt657);
+56         %LET _SASWSTEMP_=%BQUOTE();
+57         ODS LISTING CLOSE;
+58         ODS AUTONAVIGATE OFF;
+59         ODS GRAPHICS ON;
+60         ODS HTML5 (ID=WEB) DEVICE=PNG GPATH="&_SASWSTEMP_" ENCODING=utf8
+60       ! FILE=_HTMLOUT (TITLE='Results: dimsonbeta.sas') STYLE=Htmlblue
+60       ! OPTIONS(BITMAP_MODE='INLINE' OUTLINE='ON' SVG_MODE='INLINE'
+60       ! CSS_PREFIX='.ods_3049796d-1025-45d5-b759-9b589e25f4a4'
+60       ! BODY_ID='div_3049796d-1025-45d5-b759-9b589e25f4a4' );
+NOTE: Writing HTML5(WEB) Body file: _HTMLOUT
+61         &GRAPHINIT;
+62         OPTIONS FILELOCKS=( '/' FAIL );
+63         %macro dimsonbeta(startyear=1985, endyear=2020);
+64         
+65         options sasautos=('/wrds/wrdsmacros/', SASAUTOS) MAUTOSOURCE;
+66         
+67         %let START=01JAN&startyear;  /* Sample Start Date */
+68         %let END  =31Dec&endyear;  /* Sample End Date */
+69         %let sfilter = (exchcd in (1 2 3) and shrcd in (10,11));
+70         %let msfvars = permno date;
+71         %let msevars = exchcd shrcd;
+72         
+73         %crspmerge(s=m,start=&start,end=&end,sfvars=&msfvars,sevars=&msevars,
+73       ! filters=&sfilter);
+74         
+75         %let startyear1=%eval(&startyear-1);
+76         %let T=360;
+77         %let START2=01JAN&startyear1;  /* Sample Start Date */
+78         %let NMIN =150;
+79         
+80          %let s=d;   /*d for daily return*/
+81          %let sf       = crsp.&s.sf ; /* CRSP Stock Dataset: Daily vs.
+81       ! Monthly */
+82          %let si       = crsp.&s.si ; /* CRSP Index Dataset: Daily vs.
+82       ! Monthly */
+83         
+84          data firstandlastdates;
+85              set crsp_m(keep=permno date);
+86         	 where "&START."D<=date<="&END."D;
+87              by permno date; /*MSF and DSF are always sorted by permno date*/
+88              retain firstdate;
+89              date=intnx('month', date, 0, 'E');
+90              if first.permno then firstdate=date;
+91              if last.permno then do;
+92                  lastdate=date;
+93         	 output;
+94              end;
+95         	 format firstdate yymmdd10. lastdate yymmdd10.;
+96          run;
+97         
+98           /* Fill in all the month ends between the first and the last date;
+98       ! */
+99          data permnosrankdates(drop=firstdate lastdate
+99       ! rename=(date=rankdate));
+100              set firstandlastdates;
+101              date=firstdate;
+102              do while(date<=lastdate);
+103                 output;
+104        	 date=intnx('month', date, 1, 'E');
+105              end;
+106         run;
+107        
+108         /* Obtain all lagged dates for each month end*/
+109        data permnosrankdates(drop=i);
+110             set permnosrankdates;
+111             date=rankdate;
+112             i=1;
+113             do while(i<=&T);
+114                 output;
+115                 date=date-1;
+116        	 i=i+1;
+117             end;
+118        	 format date yymmdd10.;
+119        run;
+120        
+121        %let msfvars = permno date ret;
+122        %let msevars = exchcd shrcd;
+123        %crspmerge(s=d,start=&START2,end=&END,sfvars=&msfvars,sevars=&msevars
+123      ! ,filters=&sfilter);
+124        
+125        /* Daily stock returns */
+126        data _crsp1;
+127        set crsp_d;
+128        where not missing(ret) and ret>=-1;
+129        keep permno date ret;
+130        run;
+131        
+132        
+133        data factors;
+134        set ff.factors_daily;
+135        mktrf1=lag1(mktrf);
+136        mktrf2=lag2(mktrf);
+137        mktrf3=lag3(mktrf);
+138        mktrf4=lag4(mktrf);
+139        mktrf5=lag5(mktrf);
+140        
+141        rf1=lag1(rf);
+142        rf2=lag2(rf);
+143        rf3=lag3(rf);
+144        rf4=lag4(rf);
+145        rf5=lag5(rf);
+146        run;
+147        
+148        
+149        proc sql;
+150        create table _crsp2
+151           as select a.*, log(1+b.mktrf+b.rf) as mkt, log(1+b.mktrf1+b.rf1)
+151      ! as mkt1, log(1+b.mktrf2+b.rf2) as mkt2,
+152           log(1+b.mktrf3+b.rf3) as mkt3, log(1+b.mktrf4+b.rf4) as mkt4,
+153           log(1+b.mktrf5+b.rf5) as mkt5
+154           from _crsp1 a left join factors b
+155           on a.date=b.date;
+156        quit;
+157        
+158        proc sql;
+159        create table permnosrankdates2
+160        as select a.permno, a.rankdate, a.date, log(1+b.ret) as ret, b.mkt,
+160      ! b.mkt1, b.mkt2, b.mkt3, b.mkt4, b.mkt5
+161        from permnosrankdates a , _crsp2(where=(not missing(ret) and
+161      ! ret>=-1)) b
+162        where a.permno=b.permno
+163        and a.date=b.date
+164        group by a.permno,a.rankdate
+165        having count(b.date)>&NMIN;
+166        quit;
+167        
+168        
+169        proc reg data=permnosrankdates2 noprint edf
+169      ! outest=storage.dimsonbeta(drop=_type_ _model_ _depvar_ _rmse_ ret);
+170              by permno rankdate;
+171              model ret=mkt mkt1 mkt2 mkt3 mkt4 mkt5;
+172              output out=outputdata r=res;
+173        run;
+174        
+175        proc sort data=outputdata; by permno rankdate; run;
+176        proc means data=outputdata noprint; by permno rankdate; var res;
+176      ! output out=idiovol std=ivol; run;
+177        
+178        proc sql;
+179        create table storage.dimsonbeta
+180        as select a.*, b.ivol
+181        from storage.dimsonbeta a left join idiovol b
+182        on a.permno=b.permno
+183        and a.rankdate=b.rankdate;
+184        quit;
+185        
+186        data storage.dimsonbeta;
+187        set storage.dimsonbeta;
+188        dimbeta=sum(mkt, mkt1, mkt2, mkt3, mkt4, mkt5);
+189        keep permno rankdate dimbeta ivol;
+190        run;
+191        
+192        proc sql;
+193        drop table permnosrankdates, permnosrankdates2, firstandlastdates,
+193      ! _crsp2;
+194        quit;
+195        
+196        %mend;
+197        
+198        
+199        
+200        
+201        OPTIONS NOSYNTAXCHECK;
+202        &GRAPHTERM; ;*';*";*/;RUN;QUIT;
+203        ODS HTML5 (ID=WEB) CLOSE;
+204        

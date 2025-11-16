@@ -1,0 +1,759 @@
+﻿NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+5          OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+                                              ____________
+                                              36
+WARNING 36-12: SAS option VALIDVARNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+5        ! OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+5        ! VALIDMEMNAME=EXTEND;
+           ____________
+           36
+WARNING 36-12: SAS option VALIDMEMNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+6          
+7          OPTIONS NOSYNTAXCHECK;
+8          DATA _NULL_;
+9          RC=DLGCDIR('/home/ou/wangt657/Underreaction to
+9        ! volatility/experiments');
+10         RUN;
+
+NOTE: The current working directory is now "/home/ou/wangt657/Underreaction to 
+      volatility/experiments".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+11         OPTIONS NOSYNTAXCHECK;
+12         
+13         FILENAME _HTMLOUT %NRSTR("/home/ou/wangt657/Underreaction to
+13       ! volatility/experiments/oibregressions.html");
+14         
+15         FILENAME _GSFNAME TEMP;
+16         DATA _NULL_;
+17         CALL SYMPUT("GRAPHINIT","");
+18         CALL SYMPUT("GRAPHTERM","");
+19         RC=TSLVL('SASXGOPT','N');
+20         _ERROR_=0;
+21         IF (RC^=' ') THEN DO;
+22         CALL SYMPUT("GRAPHINIT","GOPTIONS RESET=ALL GSFNAME=_GSFNAME;");
+23         CALL SYMPUT("GRAPHTERM","GOPTIONS NOACCESSIBLE;");
+24         END;
+25         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         DATA _NULL_;
+27         RC=SYSPROD("PRODNUM002");
+28         IF (RC^=1) THEN DO;
+29         CALL SYMPUT("GRAPHINIT","");
+30         CALL SYMPUT("GRAPHTERM","");
+31         END;
+32         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         %LET SYSCC=0;
+34         %LET _CLIENTAPP='SAS Studio';
+35         %LET _CLIENTAPPABREV=Studio;
+36         %LET _CLIENTAPPVERSION=3.82;
+37         %LET _CLIENTVERSION=3.82;
+38         %LET _CLIENTMODE=background;
+39         %LET _SASSERVERNAME=%BQUOTE(localhost);
+40         %LET _SASHOSTNAME=%BQUOTE(wrds-sas9-w);
+41         %LET _SASPROGRAMFILEHOST=%BQUOTE(wrds-sas9-w);
+42         %LET _CLIENTUSERID=%BQUOTE(wangt657);
+43         %LET _CLIENTUSERNAME=%BQUOTE(tong wang);
+44         %LET CLIENTMACHINE=%BQUOTE(IP72-200-208-208.OK.OK.COX.NET);
+45         %LET _CLIENTMACHINE=%BQUOTE(IP72-200-208-208.OK.OK.COX.NET);
+46         %let SASWORKLOCATION="%sysfunc(getoption(work))/";
+47         FILENAME _CWD '.';
+48         DATA _NULL_;
+49         CALL SYMPUT('_SASWORKINGDIR',PATHNAME('_CWD'));
+50         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         FILENAME _CWD;
+NOTE: Fileref _CWD has been deassigned.
+52         
+53         %LET _SASPROGRAMFILE =
+53       ! %NRQUOTE(%NRSTR(/home/ou/wangt657/Underreaction to
+53       ! volatility/experiments/oibregressions.sas));
+54         %LET _EXECENV=SASStudio Background;
+55         %LET _SASWS_ = %BQUOTE(/home/ou/wangt657);
+56         %LET _SASWSTEMP_=%BQUOTE();
+57         ODS LISTING CLOSE;
+58         ODS AUTONAVIGATE OFF;
+59         ODS GRAPHICS ON;
+60         ODS HTML5 (ID=WEB) DEVICE=PNG GPATH="&_SASWSTEMP_" ENCODING=utf8
+60       ! FILE=_HTMLOUT (TITLE='Results: oibregressions.sas') STYLE=Htmlblue
+60       ! OPTIONS(BITMAP_MODE='INLINE' OUTLINE='ON' SVG_MODE='INLINE'
+60       ! CSS_PREFIX='.ods_7d2791a5-7271-42e3-9be8-4705c040b7bd'
+60       ! BODY_ID='div_7d2791a5-7271-42e3-9be8-4705c040b7bd' );
+NOTE: Writing HTML5(WEB) Body file: _HTMLOUT
+61         &GRAPHINIT;
+62         OPTIONS FILELOCKS=( '/' FAIL );
+63         libname storage '/scratch/ou/wangtong';
+NOTE: Libref STORAGE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /scratch/ou/wangtong
+64         
+65         ods exclude all;
+66         ods noresults;
+67         
+68         
+69         options sasautos=('/wrds/wrdsmacros/', SASAUTOS) MAUTOSOURCE;
+70         %crspmerge(s=d,start=1jan1992,end=31Dec2021,sfvars=permno date bid
+70       ! ask prc ret,
+71         sevars=exchcd shrcd tsymbol ticker ncusip divamt facpr);
+
+#### START. Merging CRSP Stock File (dsf) and Event File (dse)
+WARNING: The variable lag_tsymbol in the DROP, KEEP, or RENAME list has never 
+         been referenced.
+WARNING: The variable lag_divamt in the DROP, KEEP, or RENAME list has never 
+         been referenced.
+WARNING: The variable lag_facpr in the DROP, KEEP, or RENAME list has never 
+         been referenced.
+#### DONE . Dataset crsp_d Created!
+
+72         
+73         /*
+74         %include '/home/ou/wangt657/mymacros/crspmerge_correct.sas';
+75         %crspmerge_correct(s=d,start=1jan1992,end=31Dec2021,sfvars=permno
+75       ! date bid ask prc ret,
+76         sevars=exchcd shrcd tsymbol ticker ncusip divamt facpr);
+77         */
+78         
+79         data crsp_d;
+80         set crsp_d;
+81         if missing(tsymbol) then tsymbol=ticker;
+82         run;
+
+NOTE: There were 57023992 observations read from the data set WORK.CRSP_D.
+NOTE: The data set WORK.CRSP_D has 57023992 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           18.48 seconds
+      cpu time            17.43 seconds
+      
+
+83         
+84         proc sql;
+85         create table storage.oibimpact(where=(not missing(permno)))
+86         as select distinct a.*, b.permno
+87         from storage.impact1 a left join crsp_d(keep=date ncusip tsymbol
+87       ! permno) b
+88         on a.date=b.date
+89         and a.cusip8=b.ncusip
+90         and a.symbol=b.tsymbol;
+NOTE: Data file STORAGE.IMPACT1.DATA is in a format that is native to another 
+      host, or the file encoding does not match the session encoding. Cross 
+      Environment Data Access will be used, which might require additional CPU 
+      resources and might reduce performance.
+NOTE: Table STORAGE.OIBIMPACT created, with 96455874 rows and 7 columns.
+
+91         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           4:39.54
+      cpu time            7:31.40
+      
+
+92         
+93         proc sql;
+94         create table storage.retail(where=(not missing(permno)))
+95         as select distinct a.*, b.permno
+96         from storage.retail a left join crsp_d(keep=date ncusip tsymbol
+96       ! permno) b
+97         on a.date=b.date
+98         and a.cusip8=b.ncusip
+99         and a.symbol=b.tsymbol;
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+WARNING: Variable PERMNO already exists on file STORAGE.RETAIL.
+NOTE: Table STORAGE.RETAIL created, with 30957654 rows and 9 columns.
+
+100        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1:36.95
+      cpu time            2:46.67
+      
+
+101        
+102        
+103        proc sql;
+104        create table polydata
+105        as select distinct date as date2, permno, mid945, mid1500, mid1559,
+105      ! spread945, spread1500,
+106        spread1559, highprice_rth, lowprice_rth, buys_930to945,
+107        buys_945to1030, buys_1030to1600,  sells_930to945,
+108        sells_945to1030, sells_1030to1600, qrv_rth_nobs
+109        from storage.polygon_stats;
+NOTE: Data file STORAGE.POLYGON_STATS.DATA is in a format that is native to 
+      another host, or the file encoding does not match the session encoding. 
+      Cross Environment Data Access will be used, which might require 
+      additional CPU resources and might reduce performance.
+NOTE: Table WORK.POLYDATA created, with 7381001 rows and 17 columns.
+
+110        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           27.05 seconds
+      cpu time            35.42 seconds
+      
+
+111        
+112        
+113        data polydata;
+114        set polydata;
+115        date=mdy(int(mod(date2,10000)/100), mod(date2,100), int(date2/10000))
+115      ! ;
+116        format date yymmdd10.;
+117        spread945=spread945/mid945;
+118        spread1500=spread1500/mid1500;
+119        spread1559=spread1559/mid1559;
+120        run;
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      157731 at 117:20   6468 at 118:22     
+NOTE: There were 7381001 observations read from the data set WORK.POLYDATA.
+NOTE: The data set WORK.POLYDATA has 7381001 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           3.27 seconds
+      cpu time            3.22 seconds
+      
+
+121        
+122        data polyimb;
+123        set polydata(in=a keep=permno date buys_930to945 sells_930to945
+123      ! rename=(buys_930to945=sum_ibuysize sells_930to945=sum_isellsize))
+124        polydata(in=b keep=permno date buys_945to1030 sells_945to1030
+124      ! rename=(buys_945to1030=sum_ibuysize sells_945to1030=sum_isellsize))
+125        polydata(in=c keep=permno date buys_1030to1600 sells_1030to1600
+126        rename=(buys_1030to1600=sum_ibuysize sells_1030to1600=sum_isellsize))
+126      ! ;
+127        if a then period=1;
+128        if b then period=2;
+129        if c then period=3;
+130        run;
+
+NOTE: There were 7381001 observations read from the data set WORK.POLYDATA.
+NOTE: There were 7381001 observations read from the data set WORK.POLYDATA.
+NOTE: There were 7381001 observations read from the data set WORK.POLYDATA.
+NOTE: The data set WORK.POLYIMB has 22143003 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           3.78 seconds
+      cpu time            3.75 seconds
+      
+
+131        
+132        data storage.oibimpact;
+133        set storage.oibimpact(keep=permno date period sum_ibuysize
+133      ! sum_isellsize)
+134        polyimb;
+135        run;
+
+NOTE: There were 96455874 observations read from the data set STORAGE.OIBIMPACT.
+NOTE: There were 22143003 observations read from the data set WORK.POLYIMB.
+NOTE: The data set STORAGE.OIBIMPACT has 118598877 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           37.83 seconds
+      cpu time            24.40 seconds
+      
+
+136        
+137        proc sort data=storage.oibimpact; by permno date; run;
+
+NOTE: There were 118598877 observations read from the data set 
+      STORAGE.OIBIMPACT.
+NOTE: The data set STORAGE.OIBIMPACT has 118598877 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           53.38 seconds
+      cpu time            1:54.87
+      
+
+138        
+139        proc means data=storage.oibimpact noprint; var sum_ibuysize
+139      ! sum_isellsize; by permno date; output out=oibday mean=buys sells; run
+139      ! ;
+
+NOTE: There were 118598877 observations read from the data set 
+      STORAGE.OIBIMPACT.
+NOTE: The data set WORK.OIBDAY has 44527059 observations and 6 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1:22.36
+      cpu time            1:21.19
+      
+
+140        
+141        
+142        options sasautos=('/wrds/wrdsmacros/', SASAUTOS) MAUTOSOURCE;
+143        
+144        %let START=01JAN1993;
+145        %let END  =31DEC2021;
+146        %let sfilter = (exchcd in (1 2 3) and shrcd in (10,11));
+147        %let msfvars = permno date ret;
+148        %let msevars = exchcd shrcd shrout;
+149        
+150        %crspmerge(s=d,start=&START,end=&END,sfvars=&msfvars,sevars=&msevars,
+150      ! filters=&sfilter);
+
+#### START. Merging CRSP Stock File (dsf) and Event File (dse)
+#### DONE . Dataset crsp_d Created!
+
+151        
+152        proc sql;
+153        create table crsp_d
+154        as select a.*, b.buys, b.sells
+155        from crsp_d a left join oibday b
+156        on a.permno=b.permno
+157        and a.date=b.date;
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.CRSP_D created, with 36216279 rows and 8 columns.
+
+158        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           47.27 seconds
+      cpu time            1:00.36
+      
+
+159        
+160        data crsp_d; set crsp_d;
+161        buys = coalesce(buys, 0);
+162        sells=coalesce(sells,0);
+163        vol=buys+sells;
+164        oib1=(buys-sells)/shrout;
+165        if buys>0 or sells>0 then oib2=(buys-sells)/(buys+sells);
+166        else oib2=0;
+167        run;
+
+NOTE: There were 36216279 observations read from the data set WORK.CRSP_D.
+NOTE: The data set WORK.CRSP_D has 36216279 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           20.08 seconds
+      cpu time            14.77 seconds
+      
+
+168        
+169        
+170        proc sql;
+171        create table _crsp2
+172        as select a.*, intnx('month',a.date,0,'E') as rankdate, b.mktrf,
+172      ! (b.mktrf+b.rf)**2 as mktsqr, a.ret-b.rf as exret
+173        from crsp_d(where=(not missing(ret) and ret>=-1)) a left join
+173      ! ff.factors_daily b
+174        on a.date=b.date;
+NOTE: Table WORK._CRSP2 created, with 36191757 rows and 15 columns.
+
+175        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1:24.49
+      cpu time            1:32.75
+      
+
+176        
+177        
+178        proc sql;
+179        create table volumecount
+180        as select distinct permno, rankdate, count(date) as n
+181        from _crsp2
+182        where vol=0
+183        group by permno, rankdate;
+NOTE: Table WORK.VOLUMECOUNT created, with 526967 rows and 3 columns.
+
+184        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           6.83 seconds
+      cpu time            10.53 seconds
+      
+
+185        
+186        
+187        
+188        
+189        
+190        data vix;
+191        set storage.vixfactorday1;
+192        if dvix>0 then dvixpos=dvix; else dvixpos=0;
+193        
+194        if dvix>0 then posind=1; else posind=0;
+195        monthend=intnx('month',date,0,'E');
+196        run;
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 195:10   
+NOTE: There were 9326 observations read from the data set STORAGE.VIXFACTORDAY1.
+NOTE: The data set WORK.VIX has 9326 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+197        
+198        proc sort data=vix; by monthend; run;
+
+NOTE: There were 9326 observations read from the data set WORK.VIX.
+NOTE: The data set WORK.VIX has 9326 observations and 13 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+199        proc means data=vix noprint; by monthend; output out=vixcount
+199      ! sum(posind)=pnum; run;
+
+NOTE: There were 9326 observations read from the data set WORK.VIX.
+NOTE: The data set WORK.VIXCOUNT has 445 observations and 4 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+200        
+201        proc sql;
+202        create table _crsp2
+203        as select a.*, b.dvix, b.dvixpos, a.mktrf/b.lagvix as mktrfsc,
+203      ! a.mktsqr/(b.lagvix**2) as mktsqrsc, b.dvix/b.lagvix as dvixsc
+204        from _crsp2 a left join vix b
+205        on a.date=b.futdate;
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK._CRSP2 created, with 36191757 rows and 20 columns.
+
+206        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           44.87 seconds
+      cpu time            32.39 seconds
+      
+
+207        
+208        data _crsp2;
+209        set _crsp2;
+210        exret=exret*100;
+211        mktrf=mktrf*100;
+212        
+213        mktsqr=mktsqr*10000;
+214        mktrfsc=mktrfsc*100;
+215        mktsqrsc=mktsqrsc*10000;
+216        if mktrf<0 then mktrfneg=mktrf; else mktrfneg=0;
+217        run;
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      4716 at 214:16   4716 at 215:18   
+NOTE: There were 36191757 observations read from the data set WORK._CRSP2.
+NOTE: The data set WORK._CRSP2 has 36191757 observations and 21 variables.
+NOTE: DATA statement used (Total process time):
+      real time           36.08 seconds
+      cpu time            21.13 seconds
+      
+
+218        
+219        proc sort data=_crsp2; by permno rankdate; run;
+
+NOTE: There were 36191757 observations read from the data set WORK._CRSP2.
+NOTE: The data set WORK._CRSP2 has 36191757 observations and 21 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           32.05 seconds
+      cpu time            1:05.36
+      
+
+220        
+221        
+222        proc reg data=_crsp2(where=(not missing (exret) and not
+222      ! missing(mktrf) and not missing(dvix)))
+223        noprint edf outest=storage.vixbetaoib1;
+224              model oib1=mktrf dvix dvixpos;
+225        	  by permno rankdate;
+226        run;
+
+WARNING: The range of variable oib1 is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=85025 rankdate=13695
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           1:57.59
+      cpu time            1:56.92
+      
+NOTE: The data set STORAGE.VIXBETAOIB1 has 1735181 observations and 15 
+      variables.
+
+227        
+228        proc reg data=_crsp2(where=(not missing (exret) and not
+228      ! missing(mktrf) and not missing(dvix)))
+229        noprint edf outest=storage.vixbetaoib2;
+230              model oib2=mktrf dvix dvixpos;
+231        	  by permno rankdate;
+232        run;
+
+WARNING: The range of variable oib2 is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=18162 rankdate=21488
+WARNING: The range of variable oib2 is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=20424 rankdate=22311
+WARNING: The range of variable oib2 is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=21951 rankdate=22553
+WARNING: The range of variable oib2 is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=22332 rankdate=22614
+WARNING: The range of variable oib2 is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87116 rankdate=14456
+WARNING: The range of variable oib2 is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87230 rankdate=14517
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           1:54.18
+      cpu time            1:52.89
+      
+NOTE: The data set STORAGE.VIXBETAOIB2 has 1735181 observations and 15 
+      variables.
+
+233        
+234        proc reg data=_crsp2(where=(not missing (exret) and not
+234      ! missing(mktrf) and not missing(dvix)))
+235        noprint edf outest=storage.vixbetaoib3;
+236              model oib1=mktrf dvix ;
+237        	  by permno rankdate;
+238        run;
+
+WARNING: The range of variable oib1 is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=85025 rankdate=13695
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           1:49.57
+      cpu time            1:48.71
+      
+NOTE: The data set STORAGE.VIXBETAOIB3 has 1735181 observations and 14 
+      variables.
+
+239        
+240        proc reg data=_crsp2(where=(not missing (exret) and not
+240      ! missing(mktrf) and not missing(dvix)))
+241        noprint edf outest=storage.vixbetaoib4;
+242              model oib2=mktrf dvix ;
+243        	  by permno rankdate;
+244        run;
+
+WARNING: The range of variable oib2 is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=18162 rankdate=21488
+WARNING: The range of variable oib2 is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=20424 rankdate=22311
+WARNING: The range of variable oib2 is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=21951 rankdate=22553
+WARNING: The range of variable oib2 is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=22332 rankdate=22614
+WARNING: The range of variable oib2 is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87116 rankdate=14456
+WARNING: The range of variable oib2 is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87230 rankdate=14517
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           2:14.45
+      cpu time            2:12.87
+      
+NOTE: The data set STORAGE.VIXBETAOIB4 has 1735181 observations and 14 
+      variables.
+
+245        
+246        data oibbetas;
+247        merge
+248        storage.vixbetaoib1(keep=permno rankdate dvix dvixpos)
+249        storage.vixbetaoib2(keep=permno rankdate dvix dvixpos
+249      ! rename=(dvix=dvix2 dvixpos=dvixpos2))
+250        storage.vixbetaoib3(keep=permno rankdate dvix rename=(dvix=dvixsingle
+250      !  ))
+251        storage.vixbetaoib4(keep=permno rankdate dvix
+251      ! rename=(dvix=dvixsingle2));
+252        by permno rankdate;
+253        run;
+
+NOTE: There were 1735181 observations read from the data set 
+      STORAGE.VIXBETAOIB1.
+NOTE: There were 1735181 observations read from the data set 
+      STORAGE.VIXBETAOIB2.
+NOTE: There were 1735181 observations read from the data set 
+      STORAGE.VIXBETAOIB3.
+NOTE: There were 1735181 observations read from the data set 
+      STORAGE.VIXBETAOIB4.
+NOTE: The data set WORK.OIBBETAS has 1735181 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.91 seconds
+      cpu time            2.69 seconds
+      
+
+254        
+255        proc sql;
+256        create table oibbetas
+257        as select a.*, b.n
+258        from oibbetas a left join volumecount b
+259        on a.permno=b.permno
+260        and a.rankdate=b.rankdate;
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.OIBBETAS created, with 1735181 rows and 9 columns.
+
+261        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.20 seconds
+      cpu time            2.43 seconds
+      
+
+262        
+263        data oibbetas; set oibbetas;
+264        n = coalesce(n, 0);
+265        run;
+
+NOTE: There were 1735181 observations read from the data set WORK.OIBBETAS.
+NOTE: The data set WORK.OIBBETAS has 1735181 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.69 seconds
+      cpu time            0.44 seconds
+      
+
+266        
+267        proc sql;
+268        create table storage.vixbetawithoib
+269        as select a.*, b.dvix+b.dvixpos as posoibbeta1, b.dvix as
+269      ! negoibbeta1,
+270        b.dvix2+b.dvixpos2 as posoibbeta2, b.dvix2 as negoibbeta2,
+271        b.dvixsingle as oibbeta1, b.dvixsingle2 as oibbeta2, b.n
+272        from storage.vixbeta(where=('1jan1993'd<rankdate<'1jan2022'd)) a left
+272      !  join oibbetas b
+273        on a.permno=b.permno
+274        and a.rankdate=b.rankdate;
+NOTE: Table STORAGE.VIXBETAWITHOIB created, with 1717354 rows and 27 columns.
+
+275        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           5.65 seconds
+      cpu time            6.58 seconds
+      
+
+276        
+277        /*
+278        %portrettable(vixbeta, vixbetawithoib, storage.vixout, ng=5,
+278      ! keepportret=1, portretname=vixportm,
+279        begindate='1Jan1986'd,enddate='31Dec2022'd, datafilter=filterprc>5
+279      ! and meone>me_p20 and n=0,
+280        betalist=oibbeta1 oibbeta2 ,longterm=6, charnw=1);
+281        
+282        
+283        %portrettable(vixbetapos, vixbetawithoib, storage.vixout, ng=5,
+283      ! keepportret=1, portretname=vixportm,
+284        begindate='1Jan1986'd,enddate='31Dec2022'd, datafilter=filterprc>5
+284      ! and meone>me_p20 and n=0,
+285        betalist=posoibbeta1 posoibbeta2 negoibbeta1 negoibbeta2,longterm=6,
+285      ! charnw=1);
+286        
+287        
+288        %portrettable(vixbetapos, vixbetawithoib, storage.vixout, ng=5,
+288      ! keepportret=1, portretname=vixportm,
+289        begindate='1Jan1986'd,enddate='31Dec2022'd, datafilter=filterprc>5
+289      ! and meone>me_p20 and n=0,
+290        betalist=posoibbeta1 posoibbeta2 negoibbeta1 negoibbeta2,longterm=6,
+290      ! charnw=1, doublesort=1, dsvar=vixbetaneg, nds=5);
+291        
+292        */
+293        
+294        /*
+295        
+296        
+297        data storage.vixbetaandoib;
+298        set vixbetajoint;
+299        where (_edf_>=14 or (_edf_>=12 and rankdate='30sep2001'd));
+300        vixbetapos=dvixpos+dvix;
+301        vixbetaneg=dvix;
+302        run;
+303        
+304        proc sql;
+305        create table storage.vixbetaasymalt
+306        as select distinct a.*, b.meone , b.me_p20, b.filterprc
+307        from storage.vixbetaasymalt a left join storage.vixbeta b
+308        on a.permno=b.permno
+309        and a.rankdate=b.rankdate;
+310        quit;
+311        
+312        
+313        %portrettable(vixbetaneg, vixbetaasymalt, storage.vixout, ng=5,
+313      ! keepportret=1, portretname=vixportm,
+314        begindate='1Jan1986'd,enddate='31Dec2022'd, datafilter=filterprc>5
+314      ! and meone>me_p20,
+315        betalist=vixbetapos ,longterm=6, charnw=1);
+316        
+317        */
+318        OPTIONS NOSYNTAXCHECK;
+319        &GRAPHTERM; ;*';*";*/;RUN;QUIT;
+320        ODS HTML5 (ID=WEB) CLOSE;
+321        

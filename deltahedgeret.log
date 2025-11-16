@@ -1,0 +1,1131 @@
+﻿NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+5          OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+                                              ____________
+                                              36
+WARNING 36-12: SAS option VALIDVARNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+5        ! OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+5        ! VALIDMEMNAME=EXTEND;
+           ____________
+           36
+WARNING 36-12: SAS option VALIDMEMNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+6          
+7          OPTIONS NOSYNTAXCHECK;
+8          DATA _NULL_;
+9          RC=DLGCDIR('/home/ou/wangt657/Underreaction to volatility');
+10         RUN;
+
+NOTE: The current working directory is now "/home/ou/wangt657/Underreaction to 
+      volatility".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+11         OPTIONS NOSYNTAXCHECK;
+12         
+13         FILENAME _HTMLOUT %NRSTR("/home/ou/wangt657/Underreaction to
+13       ! volatility/deltahedgeret.html");
+14         
+15         FILENAME _GSFNAME TEMP;
+16         DATA _NULL_;
+17         CALL SYMPUT("GRAPHINIT","");
+18         CALL SYMPUT("GRAPHTERM","");
+19         RC=TSLVL('SASXGOPT','N');
+20         _ERROR_=0;
+21         IF (RC^=' ') THEN DO;
+22         CALL SYMPUT("GRAPHINIT","GOPTIONS RESET=ALL GSFNAME=_GSFNAME;");
+23         CALL SYMPUT("GRAPHTERM","GOPTIONS NOACCESSIBLE;");
+24         END;
+25         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         DATA _NULL_;
+27         RC=SYSPROD("PRODNUM002");
+28         IF (RC^=1) THEN DO;
+29         CALL SYMPUT("GRAPHINIT","");
+30         CALL SYMPUT("GRAPHTERM","");
+31         END;
+32         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         %LET SYSCC=0;
+34         %LET _CLIENTAPP='SAS Studio';
+35         %LET _CLIENTAPPABREV=Studio;
+36         %LET _CLIENTAPPVERSION=3.81;
+37         %LET _CLIENTVERSION=3.81;
+38         %LET _CLIENTMODE=background;
+39         %LET _SASSERVERNAME=%BQUOTE(localhost);
+40         %LET _SASHOSTNAME=%BQUOTE(wrds-sas38-w);
+41         %LET _SASPROGRAMFILEHOST=%BQUOTE(wrds-sas38-w);
+42         %LET _CLIENTUSERID=%BQUOTE(wangt657);
+43         %LET _CLIENTUSERNAME=%BQUOTE(tong wang);
+44         %LET CLIENTMACHINE=%BQUOTE(IP-129-15-64-230.WIRELESS-PAT.OU.EDU);
+45         %LET _CLIENTMACHINE=%BQUOTE(IP-129-15-64-230.WIRELESS-PAT.OU.EDU);
+46         %let SASWORKLOCATION="%sysfunc(getoption(work))/";
+47         FILENAME _CWD '.';
+48         DATA _NULL_;
+49         CALL SYMPUT('_SASWORKINGDIR',PATHNAME('_CWD'));
+50         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         FILENAME _CWD;
+NOTE: Fileref _CWD has been deassigned.
+52         
+53         %LET _SASPROGRAMFILE =
+53       ! %NRQUOTE(%NRSTR(/home/ou/wangt657/Underreaction to
+53       ! volatility/deltahedgeret.sas));
+54         %LET _EXECENV=SASStudio Background;
+55         %LET _SASWS_ = %BQUOTE(/home/ou/wangt657);
+56         %LET _SASWSTEMP_=%BQUOTE();
+57         ODS LISTING CLOSE;
+58         ODS AUTONAVIGATE OFF;
+59         ODS GRAPHICS ON;
+60         ODS HTML5 (ID=WEB) DEVICE=PNG GPATH="&_SASWSTEMP_" ENCODING=utf8
+60       ! FILE=_HTMLOUT (TITLE='Results: deltahedgeret.sas') STYLE=Htmlblue
+60       ! OPTIONS(BITMAP_MODE='INLINE' OUTLINE='ON' SVG_MODE='INLINE'
+60       ! CSS_PREFIX='.ods_f8f3f274-fc97-4f9f-839c-3e8d6c21a956'
+60       ! BODY_ID='div_f8f3f274-fc97-4f9f-839c-3e8d6c21a956' );
+NOTE: Writing HTML5(WEB) Body file: _HTMLOUT
+61         &GRAPHINIT;
+62         OPTIONS FILELOCKS=( '/' FAIL );
+63         %include '/home/ou/wangt657/OptionMetrics/combineoptdata.sas';
+106        %include '/home/ou/wangt657/Underreaction to
+106      ! volatility/makedatafordhret.sas';
+255        %include '/home/ou/wangt657/OptionMetrics/dlthedgeret_holidays.sas';
+805        %include '/home/ou/wangt657/OptionMetrics/expfridays.sas';
+903        %include '/home/ou/wangt657/OptionMetrics/addpermno.sas';
+941        
+942        libname storage '/scratch/ou/wangtong';
+NOTE: Libref STORAGE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /scratch/ou/wangtong
+943        
+944        /*
+945        
+946        %combineoptdata(1996,2020,call);
+947        %makedatafordhret(2,call);
+948        
+949        %combineoptdata(1996,2020,put);
+950        %makedatafordhret(2,put);
+951        
+952        */
+953        
+954        data histvol;
+955        set optionm.HVOLD:(where=(days=60));
+956        run;
+
+NOTE: There were 481214 observations read from the data set OPTIONM.HVOLD1996.
+      WHERE days=60;
+NOTE: There were 581114 observations read from the data set OPTIONM.HVOLD1997.
+      WHERE days=60;
+NOTE: There were 659965 observations read from the data set OPTIONM.HVOLD1998.
+      WHERE days=60;
+NOTE: There were 684810 observations read from the data set OPTIONM.HVOLD1999.
+      WHERE days=60;
+NOTE: There were 626413 observations read from the data set OPTIONM.HVOLD2000.
+      WHERE days=60;
+NOTE: There were 583794 observations read from the data set OPTIONM.HVOLD2001.
+      WHERE days=60;
+NOTE: There were 595567 observations read from the data set OPTIONM.HVOLD2002.
+      WHERE days=60;
+NOTE: There were 558701 observations read from the data set OPTIONM.HVOLD2003.
+      WHERE days=60;
+NOTE: There were 599422 observations read from the data set OPTIONM.HVOLD2004.
+      WHERE days=60;
+NOTE: There were 661343 observations read from the data set OPTIONM.HVOLD2005.
+      WHERE days=60;
+NOTE: There were 712611 observations read from the data set OPTIONM.HVOLD2006.
+      WHERE days=60;
+NOTE: There were 784935 observations read from the data set OPTIONM.HVOLD2007.
+      WHERE days=60;
+NOTE: There were 818424 observations read from the data set OPTIONM.HVOLD2008.
+      WHERE days=60;
+NOTE: There were 807283 observations read from the data set OPTIONM.HVOLD2009.
+      WHERE days=60;
+NOTE: There were 841945 observations read from the data set OPTIONM.HVOLD2010.
+      WHERE days=60;
+NOTE: There were 904453 observations read from the data set OPTIONM.HVOLD2011.
+      WHERE days=60;
+NOTE: There were 925642 observations read from the data set OPTIONM.HVOLD2012.
+      WHERE days=60;
+NOTE: There were 988694 observations read from the data set OPTIONM.HVOLD2013.
+      WHERE days=60;
+NOTE: There were 1052994 observations read from the data set OPTIONM.HVOLD2014.
+      WHERE days=60;
+NOTE: There were 1081493 observations read from the data set OPTIONM.HVOLD2015.
+      WHERE days=60;
+NOTE: There were 1112660 observations read from the data set OPTIONM.HVOLD2016.
+      WHERE days=60;
+NOTE: There were 1085173 observations read from the data set OPTIONM.HVOLD2017.
+      WHERE days=60;
+NOTE: There were 1079117 observations read from the data set OPTIONM.HVOLD2018.
+      WHERE days=60;
+NOTE: There were 1070061 observations read from the data set OPTIONM.HVOLD2019.
+      WHERE days=60;
+NOTE: There were 1077378 observations read from the data set OPTIONM.HVOLD2020.
+      WHERE days=60;
+NOTE: The data set WORK.HISTVOL has 20375206 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1:16.50
+      cpu time            24.29 seconds
+      
+
+957        
+958        %dlthedgeret_holidays(call, a, maxterm=2, suffix=s);
+call
+a
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1940021 at 4976:213   
+NOTE: There were 1940021 observations read from the data set STORAGE.CALLS.
+      WHERE (delta>=0.375 and delta<=0.75) and (best_offer>best_bid) and 
+      ((best_offer-best_bid)<5);
+NOTE: The data set WORK.OTMCALL has 1940021 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           6.21 seconds
+      cpu time            1.34 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.OTMCALL created, with 1112567 rows and 17 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.24 seconds
+      cpu time            1.80 seconds
+      
+
+
+NOTE: There were 1112567 observations read from the data set WORK.OTMCALL.
+NOTE: 8 observations with duplicate key values were deleted.
+NOTE: The data set WORK.OTMCALL has 1112559 observations and 17 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.36 seconds
+      cpu time            0.61 seconds
+      
+
+
+NOTE: There were 1112559 observations read from the data set WORK.OTMCALL.
+NOTE: The data set WORK.IVTMP has 1112559 observations and 8 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           2.01 seconds
+      cpu time            1.99 seconds
+      
+
+
+NOTE: There were 6756 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>'01JAN1995'D;
+NOTE: The data set WORK.DATES has 6756 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The execution of this query involves performing one or more Cartesian 
+      product joins that can not be optimized.
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.OTMCALL created, with 27887845 rows and 6 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2:20.95
+      cpu time            2:28.97
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.TMPRATE created, with 10649 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           5.36 seconds
+      cpu time            9.43 seconds
+      
+
+
+NOTE: There were 10649 observations read from the data set WORK.TMPRATE.
+NOTE: 87 observations with duplicate key values were deleted.
+NOTE: The data set WORK.TMPRATE has 10562 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TMPRATE created, with 10562 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.23 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 10562 observations read from the data set WORK.TMPRATE.
+NOTE: The data set WORK.TMPRATE has 10562 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.OTMCALL created, with 27887845 rows and 7 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           10.27 seconds
+      cpu time            18.04 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.OTMCALL created, with 27887845 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           37.27 seconds
+      cpu time            26.05 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.OTMCALL created, with 27887845 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1:06.28
+      cpu time            26.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.OTMCALL created, with 27914500 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           8:51.64
+      cpu time            9:19.58
+      
+
+
+NOTE: There were 35736 observations read from the data set WORK.OTMCALL.
+      WHERE n>1;
+NOTE: The data set STORAGE.ACALLERROR1 has 35736 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.23 seconds
+      cpu time            0.99 seconds
+      
+
+
+NOTE: There were 27408960 observations read from the data set WORK.OTMCALL.
+      WHERE (not MISSING(best_bid)) and ((best_offer-best_bid)<5);
+NOTE: The data set WORK.OTMCALL has 27408960 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           10.65 seconds
+      cpu time            9.30 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.OTMCALL created, with 27408960 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           19.84 seconds
+      cpu time            32.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.OTMCALL created, with 27404042 rows and 17 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           39.69 seconds
+      cpu time            1:10.39
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      16632 at 958:147      27404042 at 958:177   16632 at 958:213
+      16632 at 958:12       
+NOTE: There were 27404042 observations read from the data set WORK.OTMCALL.
+NOTE: The data set WORK.OTMCALL has 27404042 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           6.89 seconds
+      cpu time            5.38 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      27404042 at 5056:48    27404042 at 5056:62    27404042 at 5056:72
+      27404042 at 5056:80    10592 at 5056:86       10592 at 5056:89
+      10592 at 5056:97       10592 at 5056:101      10592 at 5056:116
+      27404042 at 5056:121   27404042 at 5056:129   
+NOTE: There were 27404042 observations read from the data set WORK.OTMCALL.
+NOTE: The data set WORK.OTMCALL has 27404042 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           12.11 seconds
+      cpu time            10.43 seconds
+      
+
+NOTE: 16632 rows were deleted from WORK.OTMCALL.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           5.53 seconds
+      cpu time            5.52 seconds
+      
+
+
+NOTE: There were 27387410 observations read from the data set WORK.OTMCALL.
+NOTE: The data set WORK.OTMCALL has 27387410 observations and 13 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           8.34 seconds
+      cpu time            20.43 seconds
+      
+
+
+NOTE: There were 27387410 observations read from the data set WORK.OTMCALL.
+NOTE: The data set WORK.OTMCALL has 27387410 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           7.98 seconds
+      cpu time            6.53 seconds
+      
+
+
+NOTE: There were 6756 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>'01JAN1995'D;
+NOTE: The data set WORK.DATES has 6756 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 6756 observations read from the data set WORK.DATES.
+NOTE: The data set WORK.DATES has 6756 observations and 1 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 958:98   
+NOTE: There were 6756 observations read from the data set WORK.DATES.
+NOTE: The data set WORK.DATES has 6756 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.OTMCALL created, with 27387410 rows and 19 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           18.15 seconds
+      cpu time            31.42 seconds
+      
+
+
+NOTE: There were 27387410 observations read from the data set WORK.OTMCALL.
+NOTE: The data set WORK.OTMCALL has 27387410 observations and 19 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           11.13 seconds
+      cpu time            22.54 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 958:75          1 at 958:137         1819379 at 958:23
+      1819379 at 958:26    1819379 at 958:64    1819379 at 958:89
+      1819379 at 958:95    1819379 at 958:102   1819379 at 958:110
+      1819379 at 958:164   1819379 at 958:173   1819379 at 958:179
+      1819379 at 958:186   1819379 at 958:194   
+NOTE: There were 26274851 observations read from the data set WORK.OTMCALL.
+      WHERE (ds not = .) and (dt not = .);
+NOTE: The data set WORK.OTMCALL2NOH has 26274851 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           8.82 seconds
+      cpu time            8.74 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 958:89          1 at 958:143         1819379 at 958:7
+      1819379 at 958:40    1819379 at 958:65    1819379 at 958:71
+      1819379 at 958:116   1819379 at 958:125   1819379 at 958:131
+NOTE: There were 26274851 observations read from the data set WORK.OTMCALL.
+      WHERE (ds not = .) and (dt not = .);
+NOTE: The data set WORK.OTMCALL2 has 26274851 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           8.34 seconds
+      cpu time            8.32 seconds
+      
+
+
+NOTE: There were 1819380 observations read from the data set WORK.OTMCALL2.
+      WHERE delta=.;
+NOTE: The data set STORAGE.ACALLERROR2 has 1819380 observations and 23 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.65 seconds
+      cpu time            1.61 seconds
+      
+
+
+NOTE: There were 1819380 observations read from the data set WORK.OTMCALL2NOH.
+      WHERE delta=.;
+NOTE: The data set STORAGE.ACALLERROR3 has 1819380 observations and 23 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           3.28 seconds
+      cpu time            1.67 seconds
+      
+
+
+NOTE: There were 26274851 observations read from the data set WORK.OTMCALL2.
+NOTE: The data set WORK.OTMCALL2 has 1105527 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           3.65 seconds
+      cpu time            3.40 seconds
+      
+
+
+NOTE: There were 26274851 observations read from the data set WORK.OTMCALL2NOH.
+NOTE: The data set WORK.OTMCALL2NOH has 1105527 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           3.58 seconds
+      cpu time            3.51 seconds
+      
+
+
+NOTE: There were 27387410 observations read from the data set WORK.OTMCALL.
+NOTE: The data set WORK.TMPFIRST has 1112559 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.64 seconds
+      cpu time            2.63 seconds
+      
+
+
+NOTE: There were 27387410 observations read from the data set WORK.OTMCALL.
+NOTE: The data set WORK.TMPLAST has 1112559 observations and 20 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.82 seconds
+      cpu time            2.80 seconds
+      
+
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.CALLRET created, with 1105527 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.59 seconds
+      cpu time            4.41 seconds
+      
+
+
+NOTE: There were 1105527 observations read from the data set WORK.CALLRET.
+NOTE: The data set WORK.ACALLRET has 1105527 observations and 17 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           2.38 seconds
+      cpu time            2.38 seconds
+      
+
+NOTE: Table STORAGE.ACALLRET created, with 1105527 rows and 20 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.36 seconds
+      cpu time            1.53 seconds
+      
+
+959        %dlthedgeret_holidays(put, a, maxterm=2, suffix=s);
+put
+a
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1691153 at 959:213   
+NOTE: There were 1691153 observations read from the data set STORAGE.PUTS.
+      WHERE (delta>=-0.75 and delta<=-0.375) and (best_offer>best_bid) and 
+      ((best_offer-best_bid)<5);
+NOTE: The data set WORK.OTMPUT has 1691153 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           7.53 seconds
+      cpu time            1.23 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.OTMPUT created, with 985271 rows and 17 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.10 seconds
+      cpu time            1.54 seconds
+      
+
+
+NOTE: There were 985271 observations read from the data set WORK.OTMPUT.
+NOTE: 13 observations with duplicate key values were deleted.
+NOTE: The data set WORK.OTMPUT has 985258 observations and 17 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.34 seconds
+      cpu time            0.59 seconds
+      
+
+
+NOTE: There were 985258 observations read from the data set WORK.OTMPUT.
+NOTE: The data set WORK.IVTMP has 985258 observations and 8 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1.77 seconds
+      cpu time            1.78 seconds
+      
+
+
+NOTE: There were 6756 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>'01JAN1995'D;
+NOTE: The data set WORK.DATES has 6756 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The execution of this query involves performing one or more Cartesian 
+      product joins that can not be optimized.
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.OTMPUT created, with 24224761 rows and 6 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2:02.00
+      cpu time            2:09.24
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.TMPRATE created, with 10649 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           4.42 seconds
+      cpu time            7.92 seconds
+      
+
+
+NOTE: There were 10649 observations read from the data set WORK.TMPRATE.
+NOTE: 87 observations with duplicate key values were deleted.
+NOTE: The data set WORK.TMPRATE has 10562 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.TMPRATE created, with 10562 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 10562 observations read from the data set WORK.TMPRATE.
+NOTE: The data set WORK.TMPRATE has 10562 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.OTMPUT created, with 24224761 rows and 7 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           7.96 seconds
+      cpu time            14.85 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.OTMPUT created, with 24224761 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           21.98 seconds
+      cpu time            26.52 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.OTMPUT created, with 24224761 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           20.17 seconds
+      cpu time            21.99 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.OTMPUT created, with 24248993 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           7:24.98
+      cpu time            9:26.11
+      
+
+
+NOTE: There were 32692 observations read from the data set WORK.OTMPUT.
+      WHERE n>1;
+NOTE: The data set STORAGE.APUTERROR1 has 32692 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.05 seconds
+      cpu time            0.96 seconds
+      
+
+
+NOTE: There were 23842673 observations read from the data set WORK.OTMPUT.
+      WHERE (not MISSING(best_bid)) and ((best_offer-best_bid)<5);
+NOTE: The data set WORK.OTMPUT has 23842673 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           9.61 seconds
+      cpu time            8.29 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.OTMPUT created, with 23842673 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           17.90 seconds
+      cpu time            28.63 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.OTMPUT created, with 23839340 rows and 17 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           36.94 seconds
+      cpu time            1:07.06
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      14999 at 959:147      23839340 at 959:177   14999 at 959:213
+      14999 at 959:12       
+NOTE: There were 23839340 observations read from the data set WORK.OTMPUT.
+NOTE: The data set WORK.OTMPUT has 23839340 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           6.26 seconds
+      cpu time            5.05 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      23839340 at 5244:48    23839340 at 5244:62    23839340 at 5244:72
+      23839340 at 5244:80    9531 at 5244:86        9531 at 5244:89
+      9531 at 5244:97        9531 at 5244:101       9531 at 5244:116
+      23839340 at 5244:121   23839340 at 5244:129   2698574 at 5244:189
+NOTE: There were 23839340 observations read from the data set WORK.OTMPUT.
+NOTE: The data set WORK.OTMPUT has 23839340 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           10.50 seconds
+      cpu time            9.32 seconds
+      
+
+NOTE: 14999 rows were deleted from WORK.OTMPUT.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           4.86 seconds
+      cpu time            4.86 seconds
+      
+
+
+NOTE: There were 23824341 observations read from the data set WORK.OTMPUT.
+NOTE: The data set WORK.OTMPUT has 23824341 observations and 13 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           6.89 seconds
+      cpu time            14.12 seconds
+      
+
+
+NOTE: There were 23824341 observations read from the data set WORK.OTMPUT.
+NOTE: The data set WORK.OTMPUT has 23824341 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           6.97 seconds
+      cpu time            5.56 seconds
+      
+
+
+NOTE: There were 6756 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>'01JAN1995'D;
+NOTE: The data set WORK.DATES has 6756 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 6756 observations read from the data set WORK.DATES.
+NOTE: The data set WORK.DATES has 6756 observations and 1 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 959:98   
+NOTE: There were 6756 observations read from the data set WORK.DATES.
+NOTE: The data set WORK.DATES has 6756 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.OTMPUT created, with 23824341 rows and 19 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           13.74 seconds
+      cpu time            22.68 seconds
+      
+
+
+NOTE: There were 23824341 observations read from the data set WORK.OTMPUT.
+NOTE: The data set WORK.OTMPUT has 23824341 observations and 19 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           9.32 seconds
+      cpu time            19.08 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 959:75          1 at 959:137         1736205 at 959:23
+      1736205 at 959:26    1736205 at 959:64    1736205 at 959:89
+      1736205 at 959:95    1736205 at 959:102   1736205 at 959:110
+      1736205 at 959:164   1736205 at 959:173   1736205 at 959:179
+      1736205 at 959:186   1736205 at 959:194   
+NOTE: There were 22839083 observations read from the data set WORK.OTMPUT.
+      WHERE (ds not = .) and (dt not = .);
+NOTE: The data set WORK.OTMPUT2NOH has 22839083 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           7.88 seconds
+      cpu time            7.86 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 959:89          1 at 959:143         1736205 at 959:7
+      1736205 at 959:40    1736205 at 959:65    1736205 at 959:71
+      1736205 at 959:116   1736205 at 959:125   1736205 at 959:131
+NOTE: There were 22839083 observations read from the data set WORK.OTMPUT.
+      WHERE (ds not = .) and (dt not = .);
+NOTE: The data set WORK.OTMPUT2 has 22839083 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           7.27 seconds
+      cpu time            7.25 seconds
+      
+
+
+NOTE: There were 1736206 observations read from the data set WORK.OTMPUT2.
+      WHERE delta=.;
+NOTE: The data set STORAGE.APUTERROR2 has 1736206 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.06 seconds
+      cpu time            1.38 seconds
+      
+
+
+NOTE: There were 1736206 observations read from the data set WORK.OTMPUT2NOH.
+      WHERE delta=.;
+NOTE: The data set STORAGE.APUTERROR3 has 1736206 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.46 seconds
+      cpu time            1.60 seconds
+      
+
+
+NOTE: There were 22839083 observations read from the data set WORK.OTMPUT2.
+NOTE: The data set WORK.OTMPUT2 has 979322 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.80 seconds
+      cpu time            2.78 seconds
+      
+
+
+NOTE: There were 22839083 observations read from the data set WORK.OTMPUT2NOH.
+NOTE: The data set WORK.OTMPUT2NOH has 979322 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           3.07 seconds
+      cpu time            3.03 seconds
+      
+
+
+NOTE: There were 23824341 observations read from the data set WORK.OTMPUT.
+NOTE: The data set WORK.TMPFIRST has 985258 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.14 seconds
+      cpu time            2.10 seconds
+      
+
+
+NOTE: There were 23824341 observations read from the data set WORK.OTMPUT.
+NOTE: The data set WORK.TMPLAST has 985258 observations and 20 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.25 seconds
+      cpu time            2.21 seconds
+      
+
+NOTE: Table WORK.PUTRET created, with 979322 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.27 seconds
+      cpu time            3.74 seconds
+      
+
+
+NOTE: There were 979322 observations read from the data set WORK.PUTRET.
+NOTE: The data set WORK.APUTRET has 979322 observations and 17 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           2.12 seconds
+      cpu time            2.12 seconds
+      
+
+NOTE: Table STORAGE.APUTRET created, with 979322 rows and 20 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.08 seconds
+      cpu time            1.32 seconds
+      
+
+960        
+961        proc sort data=storage.acallret; by secid form_date expdate ;run;
+
+NOTE: Input data set is already sorted, no sorting done.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+962        proc sort data=storage.aputret; by secid form_date expdate;run;
+
+NOTE: Input data set is already sorted, no sorting done.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+963        
+964        
+965        data storage.dlthedgeret;
+966        merge storage.acallret(keep=secid form_date  expdate optret optret2
+966      ! optret3 dhgain dhgaintrue gain money iv optprc baspread spread1
+966      ! spread2 dhgainnoh dhgaintruenoh dhcost rename=(optret=acret
+966      ! optret2=acret2 optret3=acret3 dhgain=acdhgain dhgaintrue=acdhgaintrue
+966      !  gain=acgain money=acmoney iv=aciv optprc=acoptprc
+966      ! baspread=acbaspread spread1=acspread1 spread2=acspread2
+966      ! dhgainnoh=acdhgainnoh dhgaintruenoh=acdhgaintruenoh dhcost=acdhcost))
+967        storage.aputret(keep=secid form_date  expdate optret optret2 optret3
+967      ! dhgain dhgaintrue gain money iv optprc baspread spread1 spread2
+967      ! dhgainnoh dhgaintruenoh dhcost rename=(optret=apret optret2=apret2
+967      ! optret3=apret3 dhgain=apdhgain dhgaintrue=apdhgaintrue gain=apgain
+967      ! money=apmoney iv=apiv optprc=apoptprc baspread=apbaspread
+967      ! spread1=apspread1 spread2=apspread2 dhgainnoh=apdhgainnoh
+967      ! dhgaintruenoh=apdhgaintruenoh dhcost=apdhcost));
+968        by secid form_date expdate;
+969        monthend=intnx('month',form_date,0,'E');
+970        format monthend yymmdd10.;
+971        run;
+
+NOTE: There were 1105527 observations read from the data set STORAGE.ACALLRET.
+NOTE: There were 979322 observations read from the data set STORAGE.APUTRET.
+NOTE: The data set STORAGE.DLTHEDGERET has 1274707 observations and 34 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           3.46 seconds
+      cpu time            0.88 seconds
+      
+
+972        
+973        %addpermno(storage.dlthedgeret, storage.dlthedgeret_wrds)
+
+## START.
+## # Step2: Linking using TICKERs...
+## # Step3: Finalizing Links and Scores...
+## # Step4: Link Table storage.OCLINK Ready...
+## DONE .
+
+NOTE: Table WORK.INTERDATA1 created, with 1274707 rows and 36 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           6.27 seconds
+      cpu time            3.82 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.INTERDATA2 created, with 19017 rows and 40 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.29 seconds
+      cpu time            0.20 seconds
+      
+
+
+NOTE: There were 701 observations read from the data set WORK.INTERDATA2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.INTERDATA2 has 701 observations and 36 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1255704 observations read from the data set WORK.INTERDATA1.
+      WHERE permno not = .;
+NOTE: There were 701 observations read from the data set WORK.INTERDATA2.
+NOTE: The data set STORAGE.DLTHEDGERET_WRDS has 1256405 observations and 36 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.41 seconds
+      cpu time            0.40 seconds
+      
+
+1204       
+1205       data storage.dlthedgeret_wrds;
+1206       set storage.dlthedgeret_wrds;
+1207       where score<3;
+1208       run;
+
+NOTE: There were 1255702 observations read from the data set 
+      STORAGE.DLTHEDGERET_WRDS.
+      WHERE score<3;
+NOTE: The data set STORAGE.DLTHEDGERET_WRDS has 1255702 observations and 36 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           4.29 seconds
+      cpu time            0.58 seconds
+      
+
+1209       
+1210       data tmp;
+1211       set optionm.distrd;
+1212       where distr_type^="%";
+1213       if distr_type in ("1" "2" "3") then special=0; else special=1;
+1214       keep secid ex_date special declare_date;
+1215       run;
+
+NOTE: There were 534625 observations read from the data set OPTIONM.DISTRD.
+      WHERE distr_type not = '%';
+NOTE: The data set WORK.TMP has 534625 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.40 seconds
+      cpu time            0.18 seconds
+      
+
+1216       
+1217       proc sql;
+1218       create table storage.dlthedgeret_wrds
+1219       as select distinct a.*, sum(b.special) as special
+1220       from storage.dlthedgeret_wrds a left join tmp b
+1221       on a.secid=b.secid
+1222       and a.form_date<b.ex_date<=a.expdate
+1223       group by a.secid, a.form_date, a.expdate;
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table STORAGE.DLTHEDGERET_WRDS created, with 1255702 rows and 37 columns.
+
+1224       quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           8.22 seconds
+      cpu time            7.64 seconds
+      
+
+1225       
+1226       
+1227       
+1228       OPTIONS NOSYNTAXCHECK;
+1229       &GRAPHTERM; ;*';*";*/;RUN;QUIT;
+1230       ODS HTML5 (ID=WEB) CLOSE;
+1231       

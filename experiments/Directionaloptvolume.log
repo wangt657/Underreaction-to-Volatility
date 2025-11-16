@@ -1,0 +1,5325 @@
+﻿NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+5          OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+                                              ____________
+                                              36
+WARNING 36-12: SAS option VALIDVARNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+5        ! OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+5        ! VALIDMEMNAME=EXTEND;
+           ____________
+           36
+WARNING 36-12: SAS option VALIDMEMNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+6          
+7          OPTIONS NOSYNTAXCHECK;
+8          DATA _NULL_;
+9          RC=DLGCDIR('/home/ou/wangt657/Underreaction to
+9        ! volatility/experiments');
+10         RUN;
+
+NOTE: The current working directory is now "/home/ou/wangt657/Underreaction to 
+      volatility/experiments".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+11         OPTIONS NOSYNTAXCHECK;
+12         
+13         FILENAME _HTMLOUT %NRSTR("/home/ou/wangt657/Underreaction to
+13       ! volatility/experiments/Directionaloptvolume.html");
+14         
+15         FILENAME _GSFNAME TEMP;
+16         DATA _NULL_;
+17         CALL SYMPUT("GRAPHINIT","");
+18         CALL SYMPUT("GRAPHTERM","");
+19         RC=TSLVL('SASXGOPT','N');
+20         _ERROR_=0;
+21         IF (RC^=' ') THEN DO;
+22         CALL SYMPUT("GRAPHINIT","GOPTIONS RESET=ALL GSFNAME=_GSFNAME;");
+23         CALL SYMPUT("GRAPHTERM","GOPTIONS NOACCESSIBLE;");
+24         END;
+25         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         DATA _NULL_;
+27         RC=SYSPROD("PRODNUM002");
+28         IF (RC^=1) THEN DO;
+29         CALL SYMPUT("GRAPHINIT","");
+30         CALL SYMPUT("GRAPHTERM","");
+31         END;
+32         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         %LET SYSCC=0;
+34         %LET _CLIENTAPP='SAS Studio';
+35         %LET _CLIENTAPPABREV=Studio;
+36         %LET _CLIENTAPPVERSION=3.81;
+37         %LET _CLIENTVERSION=3.81;
+38         %LET _CLIENTMODE=background;
+39         %LET _SASSERVERNAME=%BQUOTE(localhost);
+40         %LET _SASHOSTNAME=%BQUOTE(wrds-sas9-w);
+41         %LET _SASPROGRAMFILEHOST=%BQUOTE(wrds-sas9-w);
+42         %LET _CLIENTUSERID=%BQUOTE(wangt657);
+43         %LET _CLIENTUSERNAME=%BQUOTE(tong wang);
+44         %LET CLIENTMACHINE=%BQUOTE(66.210.81.90);
+45         %LET _CLIENTMACHINE=%BQUOTE(66.210.81.90);
+46         %let SASWORKLOCATION="%sysfunc(getoption(work))/";
+47         FILENAME _CWD '.';
+48         DATA _NULL_;
+49         CALL SYMPUT('_SASWORKINGDIR',PATHNAME('_CWD'));
+50         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         FILENAME _CWD;
+NOTE: Fileref _CWD has been deassigned.
+52         
+53         %LET _SASPROGRAMFILE =
+53       ! %NRQUOTE(%NRSTR(/home/ou/wangt657/Underreaction to
+53       ! volatility/experiments/Directionaloptvolume.sas));
+54         %LET _EXECENV=SASStudio Background;
+55         %LET _SASWS_ = %BQUOTE(/home/ou/wangt657);
+56         %LET _SASWSTEMP_=%BQUOTE();
+57         ODS LISTING CLOSE;
+58         ODS AUTONAVIGATE OFF;
+59         ODS GRAPHICS ON;
+60         ODS HTML5 (ID=WEB) DEVICE=PNG GPATH="&_SASWSTEMP_" ENCODING=utf8
+60       ! FILE=_HTMLOUT (TITLE='Results: Directionaloptvolume.sas')
+60       ! STYLE=Htmlblue OPTIONS(BITMAP_MODE='INLINE' OUTLINE='ON'
+60       ! SVG_MODE='INLINE'
+60       ! CSS_PREFIX='.ods_67a1edcf-498e-4718-b287-c96b3f2cd885'
+60       ! BODY_ID='div_67a1edcf-498e-4718-b287-c96b3f2cd885' );
+NOTE: Writing HTML5(WEB) Body file: _HTMLOUT
+61         &GRAPHINIT;
+62         OPTIONS FILELOCKS=( '/' FAIL );
+63         %macro directionaloptvolume(beginyear, endyear, maxt=90);
+64         
+65         libname storage '/scratch/ou/wangtong';
+66         
+67         %include '/home/ou/wangt657/OptionMetrics/oclink.sas';
+68         %OCLINK
+68       ! (OPTIONMID=OPTIONM.SECNMD,CRSPID=CRSP.MSENAMES,OUTSET=storage.OCLINK)
+68       ! ;
+69         
+70         %let sfilter = exchcd in (1 2 3) and shrcd in (10 11);
+71         %let msfvars = permno date shrout prc bid ask;
+72         %let msevars = exchcd shrcd cfacshr;
+73         
+74         
+75         options sasautos=('/wrds/wrdsmacros/', SASAUTOS) MAUTOSOURCE;
+76         %crspmerge(s=m,start=1jan1996,end=31dec2021,sfvars=&msfvars);
+77         
+78         
+79         
+80         %do year=&beginyear %to &endyear;
+81         
+82         
+83         data calldata putdata;
+84         set optionm.opprcd&year;
+85         where  ss_flag="0" and exdate-date<=&maxt and cp_flag in ("C" "P")
+85       ! and best_bid>.05;
+86         monthend=intnx('month',date,0,'E');
+87         strike_price=strike_price/1000;
+88         if cp_flag="C" then output calldata;
+89         else output putdata;
+90         drop suffix symbol forward_price contract_size
+91         symbol_flag theta vega gamma root ss_flag optionid last_date delta
+91       ! cp_flag cfadj;
+92         run;
+93         
+94         
+95         data dates;
+96         set ff.factors_daily;
+97         where date>='1jan1996'd;
+98         monthend=intnx('month',date,0,'E');
+99         keep date monthend;
+100        run;
+101        
+102        proc sql;
+103        create table dates
+104        as select date, monthend
+105        from dates
+106        group by monthend
+107        having date=max(date);
+108        quit;
+109        
+110        proc sql;
+111        create table calldatalast
+112        as select a.*
+113        from calldata a, dates b
+114        where a.date=b.date;
+115        quit;
+116        
+117        proc sql;
+118        create table putdatalast
+119        as select a.*
+120        from putdata a, dates b
+121        where a.date=b.date;
+122        quit;
+123        
+124        
+125        proc sql;
+126        create table synthetic
+127        as select a.secid, a.date, a.exdate, a.exdate-a.date as term,
+127      ! a.strike_price, (a.best_bid+a.best_offer)/2 as callprc,
+128        (b.best_bid+b.best_offer)/2 as putprc, a.impl_volatility as calliv,
+128      ! b.impl_volatility as putiv,
+129        a.monthend
+130        from calldatalast a inner join putdatalast b
+131        on a.secid=b.secid
+132        and a.date=b.date
+133        and a.exdate=b.exdate
+134        and a.strike_price=b.strike_price;
+135        quit;
+136        
+137        proc sql;
+138        create table synrates
+139        as select a.date, a.term, b.rate/100 as rate
+140        from (select distinct date, term from synthetic) a
+141        left join optionm.zerocd b
+142        on a.date=b.date
+143        group by a.date, a.term
+144        having abs(a.term-b.days)=min(abs(a.term-b.days));
+145        quit;
+146        
+147        proc sort data=synrates nodupkey; by date term; run;
+148        
+149        proc sql;
+150        create table synthetic
+151        as select a.*, b.rate
+152        from synthetic a left join synrates b
+153        on a.date=b.date
+154        and a.term=b.term;
+155        quit;
+156        
+157        data synthetic;
+158        set synthetic;
+159        synprc=callprc-putprc+strike_price*exp(-rate*term/365);
+160        run;
+161        
+162        proc sql;
+163        create table syntheticname
+164        as select distinct a.secid, monthend, b.permno, b.score
+165        from (select distinct secid, monthend from synthetic) a left join
+165      ! storage.oclink b
+166        on a.secid=b.secid
+167        and b.startdate<=a.monthend<=b.enddate;
+168        quit;
+169        
+170        proc sql;
+171        create table syntheticname2
+172        as select distinct a.*,  b.permno as permno2, b.score as score2,
+172      ! a.monthend-b.startdate as nlap,
+173        min(a.monthend-b.startdate) as mnlap
+174        from syntheticname(where=(permno=.)) a left join storage.oclink b
+175        on a.secid=b.secid
+176        and b.startdate<=a.monthend
+177        group by a.secid,a.monthend;
+178        quit;
+179        
+180        data syntheticname2;
+181        set syntheticname2;
+182        where permno2^=. and nlap=mnlap;
+183        permno=permno2;
+184        score=score2;
+185        drop permno2 score2 nlap mnlap;
+186        run;
+187        
+188        data syntheticname;
+189        set syntheticname(where=(permno^=.))
+190        syntheticname2;
+191        format monthend yymmdd10.;
+192        run;
+193        
+194        proc sql;
+195        create table synthetic
+196        as select a.*, b.permno, b.score
+197        from synthetic a left join syntheticname b
+198        on a.secid=b.secid
+199        and a.monthend=b.monthend;
+200        quit;
+201        
+202        proc sql;
+203        create table syntheticstore&year(where=(not missing(permno)))
+204        as select a.*, b.prc, (b.ask+b.bid)/2 as quoteprc
+205        from synthetic(where=(score<2)) a left join crsp_m b
+206        on a.permno=b.permno
+207        and a.date=b.date;
+208        quit;
+209        
+210        proc sort data=calldata; by secid monthend strike_price exdate; run;
+211        
+212        proc sort data=putdata; by secid monthend strike_price exdate; run;
+213        
+214        proc means data=calldata noprint; by secid monthend strike_price
+214      ! exdate; output out=callvolume sum(volume)=callvolume; run;
+215        
+216        proc means data=putdata  noprint; by secid monthend strike_price
+216      ! exdate; output out=putvolume  sum(volume)=putvolume; run;
+217        
+218        proc sql;
+219        create table syntheticstore&year
+220        as select a.*, b.callvolume
+221        from syntheticstore&year(drop=score rate term) a left join callvolume
+221      !  b
+222        on a.secid=b.secid
+223        and a.monthend=b.monthend
+224        and a.strike_price=b.strike_price
+225        and a.exdate=b.exdate;
+226        quit;
+227        
+228        proc sql;
+229        create table syntheticstore&year
+230        as select a.*, b.putvolume
+231        from syntheticstore&year a left join putvolume b
+232        on a.secid=b.secid
+233        and a.monthend=b.monthend
+234        and a.strike_price=b.strike_price
+235        and a.exdate=b.exdate;
+236        quit;
+237        
+238        %end;
+239        
+240        
+241        data storage.synthetic;
+242        set syntheticstore&beginyear.-syntheticstore&endyear;
+243        run;
+244        
+245        
+246        %mend;
+247        
+248        
+249        %directionaloptvolume(1996, 2021, maxt=90);
+NOTE: Libref STORAGE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /scratch/ou/wangtong
+
+## START.
+## # Step2: Linking using TICKERs...
+## # Step3: Finalizing Links and Scores...
+## # Step4: Link Table storage.OCLINK Ready...
+## DONE .
+
+
+#### START. Merging CRSP Stock File (msf) and Event File (mse)
+#### DONE . Dataset crsp_m Created!
+
+
+NOTE: There were 6795228 observations read from the data set OPTIONM.OPPRCD1996.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 3540014 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 3255214 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           10.40 seconds
+      cpu time            9.15 seconds
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 181013 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.45 seconds
+      cpu time            0.47 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 165726 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.44 seconds
+      cpu time            0.44 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 120445 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.11 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 36 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.05 seconds
+      
+
+
+NOTE: There were 36 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 36 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 120445 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.08 seconds
+      
+
+
+NOTE: There were 120445 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 120445 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 22168 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.07 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 815 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 29 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 29 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 21353 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 29 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 21382 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 120445 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.10 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE1996 created, with 103168 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.21 seconds
+      cpu time            0.24 seconds
+      
+
+
+NOTE: There were 3540014 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 3540014 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.04 seconds
+      cpu time            1.92 seconds
+      
+
+
+NOTE: There were 3255214 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 3255214 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.00 seconds
+      cpu time            1.73 seconds
+      
+
+
+NOTE: There were 3540014 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 284428 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1.05 seconds
+      cpu time            1.03 seconds
+      
+
+
+NOTE: There were 3255214 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 263665 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.96 seconds
+      cpu time            0.96 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE1996 created, with 103168 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.23 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE1996 created, with 103168 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.16 seconds
+      
+
+
+NOTE: There were 10133201 observations read from the data set 
+      OPTIONM.OPPRCD1997.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 5237881 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 4895320 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           14.76 seconds
+      cpu time            14.16 seconds
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 257387 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.66 seconds
+      cpu time            0.67 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 245328 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.61 seconds
+      cpu time            0.62 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 205461 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.17 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 36 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.07 seconds
+      
+
+
+NOTE: There were 36 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 36 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 205461 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.14 seconds
+      
+
+
+NOTE: There were 205461 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 205461 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.03 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 27519 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.10 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 1024 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 46 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 46 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 26496 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 46 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 26542 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 205461 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.16 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE1997 created, with 171318 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.26 seconds
+      cpu time            0.31 seconds
+      
+
+
+NOTE: There were 5237881 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 5237881 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.58 seconds
+      cpu time            2.74 seconds
+      
+
+
+NOTE: There were 4895320 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 4895320 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.54 seconds
+      cpu time            2.50 seconds
+      
+
+
+NOTE: There were 5237881 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 396096 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1.47 seconds
+      cpu time            1.47 seconds
+      
+
+
+NOTE: There were 4895320 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 377016 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1.40 seconds
+      cpu time            1.40 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE1997 created, with 171318 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.34 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE1997 created, with 171318 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.25 seconds
+      
+
+
+NOTE: There were 12246106 observations read from the data set 
+      OPTIONM.OPPRCD1998.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 5949890 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 6296216 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           20.23 seconds
+      cpu time            16.51 seconds
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 293935 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.81 seconds
+      cpu time            0.77 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 309868 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.88 seconds
+      cpu time            0.83 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 244614 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.23 seconds
+      cpu time            0.22 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 36 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.09 seconds
+      
+
+
+NOTE: There were 36 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 36 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 244614 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.16 seconds
+      
+
+
+NOTE: There were 244614 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 244614 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.04 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 31354 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.11 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 1152 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 49 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 49 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30206 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 49 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 30255 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 244614 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.29 seconds
+      cpu time            0.20 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE1998 created, with 203960 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.28 seconds
+      cpu time            0.34 seconds
+      
+
+
+NOTE: There were 5949890 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 5949890 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.49 seconds
+      cpu time            2.95 seconds
+      
+
+
+NOTE: There were 6296216 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 6296216 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.64 seconds
+      cpu time            3.26 seconds
+      
+
+
+NOTE: There were 5949890 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 463833 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1.74 seconds
+      cpu time            1.71 seconds
+      
+
+
+NOTE: There were 6296216 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 477538 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1.79 seconds
+      cpu time            1.80 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE1998 created, with 203960 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.24 seconds
+      cpu time            0.40 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE1998 created, with 203960 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.31 seconds
+      
+
+
+NOTE: There were 13768386 observations read from the data set 
+      OPTIONM.OPPRCD1999.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 6923469 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 6844917 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           21.92 seconds
+      cpu time            19.07 seconds
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 341815 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.86 seconds
+      cpu time            0.86 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 340474 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.85 seconds
+      cpu time            0.86 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 286262 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.27 seconds
+      cpu time            0.24 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 36 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.10 seconds
+      
+
+
+NOTE: There were 36 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 36 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 286262 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.20 seconds
+      
+
+
+NOTE: There were 286262 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 286262 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 32065 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.13 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 1176 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 45 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 45 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30895 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 45 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 30940 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 286262 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.23 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE1999 created, with 239166 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.30 seconds
+      cpu time            0.38 seconds
+      
+
+
+NOTE: There were 6923469 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 6923469 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.20 seconds
+      cpu time            3.43 seconds
+      
+
+
+NOTE: There were 6844917 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 6844917 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.06 seconds
+      cpu time            3.45 seconds
+      
+
+
+NOTE: There were 6923469 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 528560 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           2.00 seconds
+      cpu time            2.01 seconds
+      
+
+
+NOTE: There were 6844917 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 522513 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1.93 seconds
+      cpu time            1.93 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE1999 created, with 239166 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.29 seconds
+      cpu time            0.48 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE1999 created, with 239166 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.21 seconds
+      cpu time            0.32 seconds
+      
+
+
+NOTE: There were 17248406 observations read from the data set 
+      OPTIONM.OPPRCD2000.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 8313898 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 8934508 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           26.07 seconds
+      cpu time            23.80 seconds
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 404981 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.07 seconds
+      cpu time            1.07 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 436675 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.17 seconds
+      cpu time            1.15 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 352964 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.33 seconds
+      cpu time            0.31 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 36 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.11 seconds
+      
+
+
+NOTE: There were 36 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 36 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 352964 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.27 seconds
+      cpu time            0.23 seconds
+      
+
+
+NOTE: There were 352964 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 352964 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.06 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 28552 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.15 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 1019 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 29 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 29 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 27533 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 29 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 27562 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 352964 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.28 seconds
+      cpu time            0.28 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2000 created, with 312844 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.40 seconds
+      cpu time            0.50 seconds
+      
+
+
+NOTE: There were 8313898 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 8313898 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           3.96 seconds
+      cpu time            4.51 seconds
+      
+
+
+NOTE: There were 8934508 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 8934508 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           3.94 seconds
+      cpu time            4.65 seconds
+      
+
+
+NOTE: There were 8313898 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 643208 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           2.59 seconds
+      cpu time            2.47 seconds
+      
+
+
+NOTE: There were 8934508 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 665392 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           2.60 seconds
+      cpu time            2.59 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2000 created, with 312844 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.38 seconds
+      cpu time            0.61 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2000 created, with 312844 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.37 seconds
+      cpu time            0.42 seconds
+      
+
+
+NOTE: There were 13178654 observations read from the data set 
+      OPTIONM.OPPRCD2001.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 5911973 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 7266681 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           21.54 seconds
+      cpu time            19.23 seconds
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 292558 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.93 seconds
+      cpu time            0.77 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 353164 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.01 seconds
+      cpu time            0.94 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 230468 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.39 seconds
+      cpu time            0.24 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 36 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.08 seconds
+      
+
+
+NOTE: There were 36 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 36 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 230468 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.16 seconds
+      
+
+
+NOTE: There were 230468 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 230468 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.12 seconds
+      cpu time            0.05 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 26210 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.11 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 971 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 14 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 14 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 25239 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 14 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 25253 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 230468 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.29 seconds
+      cpu time            0.19 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2001 created, with 203381 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.31 seconds
+      cpu time            0.37 seconds
+      
+
+
+NOTE: There were 5911973 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 5911973 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.36 seconds
+      cpu time            3.01 seconds
+      
+
+
+NOTE: There were 7266681 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 7266681 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.42 seconds
+      cpu time            4.02 seconds
+      
+
+
+NOTE: There were 5911973 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 470083 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1.74 seconds
+      cpu time            1.74 seconds
+      
+
+
+NOTE: There were 7266681 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 542125 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           2.15 seconds
+      cpu time            2.07 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2001 created, with 203381 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.35 seconds
+      cpu time            0.40 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2001 created, with 203381 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.29 seconds
+      cpu time            0.34 seconds
+      
+
+
+NOTE: There were 11819217 observations read from the data set 
+      OPTIONM.OPPRCD2002.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 5116460 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 6702757 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           20.26 seconds
+      cpu time            18.49 seconds
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 254557 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.68 seconds
+      cpu time            0.68 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 325653 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.89 seconds
+      cpu time            0.90 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 187497 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.21 seconds
+      cpu time            0.22 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 36 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.08 seconds
+      
+
+
+NOTE: There were 36 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 36 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 187497 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.13 seconds
+      
+
+
+NOTE: There were 187497 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 187497 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.04 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 25988 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.09 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 914 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 13 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 13 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 25074 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 13 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 25087 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 187497 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.16 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2002 created, with 162377 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.26 seconds
+      cpu time            0.31 seconds
+      
+
+
+NOTE: There were 5116460 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 5116460 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.52 seconds
+      cpu time            2.62 seconds
+      
+
+
+NOTE: There were 6702757 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 6702757 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.68 seconds
+      cpu time            3.52 seconds
+      
+
+
+NOTE: There were 5116460 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 405401 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1.55 seconds
+      cpu time            1.55 seconds
+      
+
+
+NOTE: There were 6702757 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 495636 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1.97 seconds
+      cpu time            1.98 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2002 created, with 162377 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.21 seconds
+      cpu time            0.34 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2002 created, with 162377 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.28 seconds
+      
+
+
+NOTE: There were 10716967 observations read from the data set 
+      OPTIONM.OPPRCD2003.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 5478838 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 5238129 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           20.57 seconds
+      cpu time            17.15 seconds
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 267220 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.89 seconds
+      cpu time            0.72 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 255519 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.69 seconds
+      cpu time            0.67 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 159332 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.21 seconds
+      cpu time            0.17 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 36 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.08 seconds
+      
+
+
+NOTE: There were 36 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 36 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 159332 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.11 seconds
+      
+
+
+NOTE: There were 159332 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 159332 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.03 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 25158 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.09 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 913 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 13 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 13 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 24245 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 13 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 24258 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 159332 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.14 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2003 created, with 133774 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.25 seconds
+      cpu time            0.29 seconds
+      
+
+
+NOTE: There were 5478838 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 5478838 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.52 seconds
+      cpu time            2.85 seconds
+      
+
+
+NOTE: There were 5238129 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 5238129 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.38 seconds
+      cpu time            2.71 seconds
+      
+
+
+NOTE: There were 5478838 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 406613 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1.70 seconds
+      cpu time            1.56 seconds
+      
+
+
+NOTE: There were 5238129 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 402136 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1.52 seconds
+      cpu time            1.51 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2003 created, with 133774 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.33 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2003 created, with 133774 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.25 seconds
+      
+
+
+NOTE: There were 12230273 observations read from the data set 
+      OPTIONM.OPPRCD2004.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 6254215 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 5976058 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           23.62 seconds
+      cpu time            19.74 seconds
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 308542 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.80 seconds
+      cpu time            0.80 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 295173 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.80 seconds
+      cpu time            0.81 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 177161 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.20 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 36 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.07 seconds
+      
+
+
+NOTE: There were 36 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 36 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 177161 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.12 seconds
+      
+
+
+NOTE: There were 177161 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 177161 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 27423 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.09 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 1118 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 26 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 26 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 26307 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 26 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 26333 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 177161 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.15 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2004 created, with 147569 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.24 seconds
+      cpu time            0.29 seconds
+      
+
+
+NOTE: There were 6254215 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 6254215 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.98 seconds
+      cpu time            3.16 seconds
+      
+
+
+NOTE: There were 5976058 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 5976058 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.87 seconds
+      cpu time            3.02 seconds
+      
+
+
+NOTE: There were 6254215 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 470941 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1.77 seconds
+      cpu time            1.77 seconds
+      
+
+
+NOTE: There were 5976058 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 458760 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1.79 seconds
+      cpu time            1.71 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2004 created, with 147569 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.26 seconds
+      cpu time            0.36 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2004 created, with 147569 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.33 seconds
+      cpu time            0.26 seconds
+      
+
+
+NOTE: There were 13704392 observations read from the data set 
+      OPTIONM.OPPRCD2005.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 7031390 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 6673002 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           28.19 seconds
+      cpu time            23.07 seconds
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 343293 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.91 seconds
+      cpu time            0.90 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 328862 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.86 seconds
+      cpu time            0.87 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 185573 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.22 seconds
+      cpu time            0.23 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 41 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.06 seconds
+      
+
+
+NOTE: There were 41 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 41 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 185573 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.12 seconds
+      
+
+
+NOTE: There were 185573 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 185573 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.04 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 29050 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.09 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 1326 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 30 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 30 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 27724 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 30 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 27754 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 185573 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.15 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2005 created, with 147729 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.27 seconds
+      cpu time            0.32 seconds
+      
+
+
+NOTE: There were 7031390 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 7031390 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.42 seconds
+      cpu time            3.75 seconds
+      
+
+
+NOTE: There were 6673002 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 6673002 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.08 seconds
+      cpu time            3.35 seconds
+      
+
+
+NOTE: There were 7031390 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 528563 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           2.02 seconds
+      cpu time            2.01 seconds
+      
+
+
+NOTE: There were 6673002 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 510472 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1.91 seconds
+      cpu time            1.92 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2005 created, with 147729 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.23 seconds
+      cpu time            0.39 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2005 created, with 147729 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.30 seconds
+      
+
+
+NOTE: There were 15330505 observations read from the data set 
+      OPTIONM.OPPRCD2006.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 7901897 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 7428608 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           29.52 seconds
+      cpu time            25.99 seconds
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 389756 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.06 seconds
+      cpu time            1.02 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 362536 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.95 seconds
+      cpu time            0.96 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 216204 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.26 seconds
+      cpu time            0.27 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 91 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.08 seconds
+      
+
+
+NOTE: There were 91 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 91 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 216204 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.14 seconds
+      
+
+
+NOTE: There were 216204 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 216204 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.04 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 31535 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.11 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 1174 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 39 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 39 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 30361 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 39 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 30400 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 216204 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.17 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2006 created, with 180347 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.28 seconds
+      cpu time            0.34 seconds
+      
+
+
+NOTE: There were 7901897 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 7901897 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.48 seconds
+      cpu time            3.96 seconds
+      
+
+
+NOTE: There were 7428608 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 7428608 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.50 seconds
+      cpu time            3.94 seconds
+      
+
+
+NOTE: There were 7901897 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 594694 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           2.25 seconds
+      cpu time            2.26 seconds
+      
+
+
+NOTE: There were 7428608 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 569461 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           2.18 seconds
+      cpu time            2.12 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2006 created, with 180347 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.26 seconds
+      cpu time            0.46 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2006 created, with 180347 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.33 seconds
+      
+
+
+NOTE: There were 18304650 observations read from the data set 
+      OPTIONM.OPPRCD2007.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 9364730 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 8939920 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           34.46 seconds
+      cpu time            30.67 seconds
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 463761 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.19 seconds
+      cpu time            1.19 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 449563 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.16 seconds
+      cpu time            1.17 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 284738 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.30 seconds
+      cpu time            0.30 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 103 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.10 seconds
+      
+
+
+NOTE: There were 103 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 103 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 284738 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.19 seconds
+      
+
+
+NOTE: There were 284738 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 284738 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 34710 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.15 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 1191 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 47 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 47 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 33529 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 47 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 33576 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 284738 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.17 seconds
+      cpu time            0.23 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2007 created, with 240578 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.32 seconds
+      cpu time            0.40 seconds
+      
+
+
+NOTE: There were 9364730 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 9364730 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           3.31 seconds
+      cpu time            5.27 seconds
+      
+
+
+NOTE: There were 8939920 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 8939920 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           3.08 seconds
+      cpu time            4.69 seconds
+      
+
+
+NOTE: There were 9364730 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 712080 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           2.69 seconds
+      cpu time            2.69 seconds
+      
+
+
+NOTE: There were 8939920 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 691137 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           2.59 seconds
+      cpu time            2.60 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2007 created, with 240578 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.33 seconds
+      cpu time            0.55 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2007 created, with 240578 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.28 seconds
+      cpu time            0.41 seconds
+      
+
+
+NOTE: There were 24140894 observations read from the data set 
+      OPTIONM.OPPRCD2008.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 10207145 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 13933749 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           42.83 seconds
+      cpu time            39.74 seconds
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 508951 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.47 seconds
+      cpu time            1.31 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 669563 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.02 seconds
+      cpu time            1.84 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 375353 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.53 seconds
+      cpu time            0.43 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 99 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.13 seconds
+      
+
+
+NOTE: There were 99 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 99 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 375353 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.23 seconds
+      cpu time            0.25 seconds
+      
+
+
+NOTE: There were 375353 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 375353 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.23 seconds
+      cpu time            0.08 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 34873 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.16 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 1217 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 40 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 40 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 33657 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 40 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 33697 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 375353 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.32 seconds
+      cpu time            0.31 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2008 created, with 324352 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.39 seconds
+      cpu time            0.48 seconds
+      
+
+
+NOTE: There were 10207145 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 10207145 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           4.76 seconds
+      cpu time            5.75 seconds
+      
+
+
+NOTE: There were 13933749 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 13933749 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           4.79 seconds
+      cpu time            7.93 seconds
+      
+
+
+NOTE: There were 10207145 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 826684 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           3.01 seconds
+      cpu time            3.01 seconds
+      
+
+
+NOTE: There were 13933749 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 1017244 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           4.07 seconds
+      cpu time            4.03 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2008 created, with 324352 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.41 seconds
+      cpu time            0.71 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2008 created, with 324352 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.36 seconds
+      cpu time            0.60 seconds
+      
+
+
+NOTE: There were 25082922 observations read from the data set 
+      OPTIONM.OPPRCD2009.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 12100194 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 12982728 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           50.34 seconds
+      cpu time            43.18 seconds
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 585390 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.62 seconds
+      cpu time            1.60 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 629892 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.71 seconds
+      cpu time            1.68 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 354845 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.46 seconds
+      cpu time            0.44 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 97 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.13 seconds
+      
+
+
+NOTE: There were 97 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 97 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 354845 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.25 seconds
+      
+
+
+NOTE: There were 354845 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 354845 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 34515 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.16 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 1027 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 35 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 35 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 33488 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 35 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 33523 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 354845 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.17 seconds
+      cpu time            0.27 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2009 created, with 308122 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.38 seconds
+      cpu time            0.46 seconds
+      
+
+
+NOTE: There were 12100194 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 12100194 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           4.76 seconds
+      cpu time            7.03 seconds
+      
+
+
+NOTE: There were 12982728 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 12982728 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           4.40 seconds
+      cpu time            6.98 seconds
+      
+
+
+NOTE: There were 12100194 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 899756 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           3.53 seconds
+      cpu time            3.47 seconds
+      
+
+
+NOTE: There were 12982728 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 969441 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           3.82 seconds
+      cpu time            3.83 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2009 created, with 308122 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.39 seconds
+      cpu time            0.70 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2009 created, with 308122 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.40 seconds
+      cpu time            0.55 seconds
+      
+
+
+NOTE: There were 26948987 observations read from the data set 
+      OPTIONM.OPPRCD2010.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 13710628 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 13238359 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           49.26 seconds
+      cpu time            44.85 seconds
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 668923 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.81 seconds
+      cpu time            1.78 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 663223 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.83 seconds
+      cpu time            1.84 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 395916 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.49 seconds
+      cpu time            0.47 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 99 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.14 seconds
+      
+
+
+NOTE: There were 99 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 99 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 395916 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.28 seconds
+      
+
+
+NOTE: There were 395916 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 395916 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.07 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 35265 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.17 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 1055 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 35 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 35 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 34210 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 35 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 34245 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 395916 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.23 seconds
+      cpu time            0.31 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2010 created, with 345908 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.42 seconds
+      cpu time            0.50 seconds
+      
+
+
+NOTE: There were 13710628 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 13710628 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           4.82 seconds
+      cpu time            7.29 seconds
+      
+
+
+NOTE: There were 13238359 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 13238359 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           4.50 seconds
+      cpu time            6.73 seconds
+      
+
+
+NOTE: There were 13710628 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 1030514 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           3.89 seconds
+      cpu time            3.90 seconds
+      
+
+
+NOTE: There were 13238359 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 1026069 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           4.19 seconds
+      cpu time            3.89 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2010 created, with 345908 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.62 seconds
+      cpu time            0.81 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2010 created, with 345908 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.42 seconds
+      cpu time            0.59 seconds
+      
+
+
+NOTE: There were 36333231 observations read from the data set 
+      OPTIONM.OPPRCD2011.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 17870086 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 18463145 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1:09.82
+      cpu time            59.44 seconds
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 886561 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.42 seconds
+      cpu time            2.38 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 899004 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.60 seconds
+      cpu time            2.38 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 497483 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.81 seconds
+      cpu time            1.08 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 98 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.17 seconds
+      
+
+
+NOTE: There were 98 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 98 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 497483 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.30 seconds
+      cpu time            0.36 seconds
+      
+
+
+NOTE: There were 497483 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 497483 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.08 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 36472 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.20 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 974 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 36 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 36 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 35498 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 36 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 35534 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 497483 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.36 seconds
+      cpu time            0.39 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2011 created, with 446753 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.05 seconds
+      cpu time            0.60 seconds
+      
+
+
+NOTE: There were 17870086 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 17870086 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           8.33 seconds
+      cpu time            9.30 seconds
+      
+
+
+NOTE: There were 18463145 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 18463145 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           6.30 seconds
+      cpu time            9.92 seconds
+      
+
+
+NOTE: There were 17870086 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 1386904 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           5.15 seconds
+      cpu time            5.16 seconds
+      
+
+
+NOTE: There were 18463145 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 1425424 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           5.41 seconds
+      cpu time            5.38 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2011 created, with 446753 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.71 seconds
+      cpu time            1.03 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2011 created, with 446753 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.48 seconds
+      cpu time            0.81 seconds
+      
+
+
+NOTE: There were 39018549 observations read from the data set 
+      OPTIONM.OPPRCD2012.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 19719419 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 19299130 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1:12.22
+      cpu time            1:06.47
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 974590 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.59 seconds
+      cpu time            2.55 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 954965 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.56 seconds
+      cpu time            2.52 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 453244 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.84 seconds
+      cpu time            1.19 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 121 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.19 seconds
+      
+
+
+NOTE: There were 121 observations read from the data set WORK.SYNRATES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 121 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 453244 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.32 seconds
+      cpu time            0.32 seconds
+      
+
+
+NOTE: There were 453244 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 453244 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.26 seconds
+      cpu time            0.09 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 35078 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.19 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 773 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 44 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 44 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 34306 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 44 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 34350 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 453244 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.43 seconds
+      cpu time            0.37 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2012 created, with 415206 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.47 seconds
+      cpu time            0.61 seconds
+      
+
+
+NOTE: There were 19719419 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 19719419 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           10.15 seconds
+      cpu time            12.10 seconds
+      
+
+
+NOTE: There were 19299130 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 19299130 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           9.45 seconds
+      cpu time            11.70 seconds
+      
+
+
+NOTE: There were 19719419 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 1539034 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           6.20 seconds
+      cpu time            5.89 seconds
+      
+
+
+NOTE: There were 19299130 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 1535607 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           5.76 seconds
+      cpu time            5.73 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2012 created, with 415206 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.60 seconds
+      cpu time            1.06 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2012 created, with 415206 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.52 seconds
+      cpu time            0.83 seconds
+      
+
+
+NOTE: There were 45798942 observations read from the data set 
+      OPTIONM.OPPRCD2013.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 24364404 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 21434538 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1:26.45
+      cpu time            1:17.03
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.36 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 1222420 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           3.30 seconds
+      cpu time            3.18 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 1093988 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           3.19 seconds
+      cpu time            2.89 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 568328 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.14 seconds
+      cpu time            1.40 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 138 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.28 seconds
+      cpu time            0.19 seconds
+      
+
+
+NOTE: There were 138 observations read from the data set WORK.SYNRATES.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 137 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 568328 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.22 seconds
+      cpu time            0.38 seconds
+      
+
+
+NOTE: There were 568328 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 568328 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.10 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 39912 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.23 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 673 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 34 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 34 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 39239 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 34 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 39273 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 568328 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.31 seconds
+      cpu time            0.44 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2013 created, with 526201 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.54 seconds
+      cpu time            0.69 seconds
+      
+
+
+NOTE: There were 24364404 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 24364404 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           7.66 seconds
+      cpu time            13.42 seconds
+      
+
+
+NOTE: There were 21434538 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 21434538 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           7.15 seconds
+      cpu time            11.27 seconds
+      
+
+
+NOTE: There were 24364404 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 1940199 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           7.31 seconds
+      cpu time            7.30 seconds
+      
+
+
+NOTE: There were 21434538 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 1795298 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           6.46 seconds
+      cpu time            6.46 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2013 created, with 526201 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.76 seconds
+      cpu time            1.34 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2013 created, with 526201 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.60 seconds
+      cpu time            0.97 seconds
+      
+
+
+NOTE: There were 70381605 observations read from the data set 
+      OPTIONM.OPPRCD2014.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 35327323 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 35054282 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1:52.47
+      cpu time            1:45.81
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 1759511 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           4.82 seconds
+      cpu time            4.64 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 1743733 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           4.88 seconds
+      cpu time            4.65 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 900499 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.29 seconds
+      cpu time            2.13 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 203 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.29 seconds
+      
+
+
+NOTE: There were 203 observations read from the data set WORK.SYNRATES.
+NOTE: 2 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 201 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 900499 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.40 seconds
+      cpu time            0.63 seconds
+      
+
+
+NOTE: There were 900499 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 900499 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.27 seconds
+      cpu time            0.15 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 40982 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.30 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 688 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 21 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 21 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 40294 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 21 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 40315 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 900499 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.42 seconds
+      cpu time            0.65 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2014 created, with 837866 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.74 seconds
+      cpu time            0.97 seconds
+      
+
+
+NOTE: There were 35327323 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 35327323 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           12.51 seconds
+      cpu time            21.96 seconds
+      
+
+
+NOTE: There were 35054282 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 35054282 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           13.26 seconds
+      cpu time            22.53 seconds
+      
+
+
+NOTE: There were 35327323 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 2871517 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           10.83 seconds
+      cpu time            10.70 seconds
+      
+
+
+NOTE: There were 35054282 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 2906981 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           11.12 seconds
+      cpu time            10.67 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2014 created, with 837866 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.37 seconds
+      cpu time            2.07 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2014 created, with 837866 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.43 seconds
+      cpu time            1.59 seconds
+      
+
+
+NOTE: There were 86892686 observations read from the data set 
+      OPTIONM.OPPRCD2015.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 41776647 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 45116039 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2:14.95
+      cpu time            2:05.09
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 2036628 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           20.60 seconds
+      cpu time            5.59 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 2231861 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           8.71 seconds
+      cpu time            6.01 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 1122108 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.03 seconds
+      cpu time            2.64 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 236 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.23 seconds
+      cpu time            0.39 seconds
+      
+
+
+NOTE: There were 236 observations read from the data set WORK.SYNRATES.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 235 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 1122108 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.55 seconds
+      cpu time            0.75 seconds
+      
+
+
+NOTE: There were 1122108 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 1122108 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.31 seconds
+      cpu time            0.20 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 40435 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.25 seconds
+      cpu time            0.42 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 680 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 16 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 16 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 39756 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 16 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 39772 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 1122108 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.72 seconds
+      cpu time            0.87 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2015 created, with 1037751 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.89 seconds
+      cpu time            1.18 seconds
+      
+
+
+NOTE: There were 41776647 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 41776647 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           31.95 seconds
+      cpu time            32.90 seconds
+      
+
+
+NOTE: There were 45116039 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 45116039 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           46.27 seconds
+      cpu time            35.41 seconds
+      
+
+
+NOTE: There were 41776647 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 3442141 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           12.99 seconds
+      cpu time            12.47 seconds
+      
+
+
+NOTE: There were 45116039 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 3714252 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           13.99 seconds
+      cpu time            13.40 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2015 created, with 1037751 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.73 seconds
+      cpu time            2.54 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2015 created, with 1037751 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.06 seconds
+      cpu time            2.06 seconds
+      
+
+
+NOTE: There were 88243110 observations read from the data set 
+      OPTIONM.OPPRCD2016.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 43464343 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 44778767 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2:18.47
+      cpu time            2:07.33
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 2132690 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           10.55 seconds
+      cpu time            5.77 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 2174870 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           21.07 seconds
+      cpu time            5.91 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 1093326 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.72 seconds
+      cpu time            2.78 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 266 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.21 seconds
+      cpu time            0.36 seconds
+      
+
+
+NOTE: There were 266 observations read from the data set WORK.SYNRATES.
+NOTE: 10 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 256 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 1093326 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.42 seconds
+      cpu time            0.73 seconds
+      
+
+
+NOTE: There were 1093326 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 1093326 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.26 seconds
+      cpu time            0.23 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 41036 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.23 seconds
+      cpu time            0.38 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 698 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 20 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 20 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 40338 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 20 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 40358 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 1093326 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.77 seconds
+      cpu time            0.84 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2016 created, with 1010567 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.86 seconds
+      cpu time            1.14 seconds
+      
+
+
+NOTE: There were 43464343 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 43464343 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           37.92 seconds
+      cpu time            37.28 seconds
+      
+
+
+NOTE: There were 44778767 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 44778767 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           26.43 seconds
+      cpu time            38.29 seconds
+      
+
+
+NOTE: There were 43464343 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 3553891 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           13.55 seconds
+      cpu time            12.99 seconds
+      
+
+
+NOTE: There were 44778767 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 3715724 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           13.87 seconds
+      cpu time            13.57 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2016 created, with 1010567 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.60 seconds
+      cpu time            2.67 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2016 created, with 1010567 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.39 seconds
+      cpu time            2.06 seconds
+      
+
+
+NOTE: There were 86262026 observations read from the data set 
+      OPTIONM.OPPRCD2017.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 44252889 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 42009137 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2:13.86
+      cpu time            2:04.74
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 2174779 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           5.96 seconds
+      cpu time            5.79 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 2054104 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           5.94 seconds
+      cpu time            5.44 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 1090113 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.61 seconds
+      cpu time            2.59 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 307 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.23 seconds
+      cpu time            0.35 seconds
+      
+
+
+NOTE: There were 307 observations read from the data set WORK.SYNRATES.
+NOTE: 9 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 298 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 1090113 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.67 seconds
+      cpu time            0.73 seconds
+      
+
+
+NOTE: There were 1090113 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 1090113 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.55 seconds
+      cpu time            0.18 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 41452 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.25 seconds
+      cpu time            0.39 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 641 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 25 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 25 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 40811 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 25 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 40836 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 1090113 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.61 seconds
+      cpu time            0.80 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2017 created, with 1002778 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.90 seconds
+      cpu time            1.23 seconds
+      
+
+
+NOTE: There were 44252889 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 44252889 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           27.88 seconds
+      cpu time            38.20 seconds
+      
+
+
+NOTE: There were 42009137 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 42009137 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           26.98 seconds
+      cpu time            37.79 seconds
+      
+
+
+NOTE: There were 44252889 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 3551304 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           13.71 seconds
+      cpu time            13.17 seconds
+      
+
+
+NOTE: There were 42009137 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 3475518 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           13.07 seconds
+      cpu time            12.79 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2017 created, with 1002778 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.50 seconds
+      cpu time            2.59 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2017 created, with 1002778 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.47 seconds
+      cpu time            1.97 seconds
+      
+
+
+NOTE: There were 97883328 observations read from the data set 
+      OPTIONM.OPPRCD2018.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 47778501 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 50104827 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2:25.99
+      cpu time            2:16.23
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 2340021 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           8.71 seconds
+      cpu time            6.29 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 2482396 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           10.66 seconds
+      cpu time            6.64 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 1463904 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.02 seconds
+      cpu time            3.04 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 305 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.26 seconds
+      cpu time            0.46 seconds
+      
+
+
+NOTE: There were 305 observations read from the data set WORK.SYNRATES.
+NOTE: 10 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 295 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 1463904 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.67 seconds
+      cpu time            0.97 seconds
+      
+
+
+NOTE: There were 1463904 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 1463904 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.36 seconds
+      cpu time            0.25 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 41726 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.28 seconds
+      cpu time            0.48 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 621 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 36 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 36 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 41107 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 36 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 41143 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 1463904 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.75 seconds
+      cpu time            1.07 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2018 created, with 1324886 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.12 seconds
+      cpu time            1.48 seconds
+      
+
+
+NOTE: There were 47778501 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 47778501 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           26.37 seconds
+      cpu time            42.29 seconds
+      
+
+
+NOTE: There were 50104827 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 50104827 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           30.16 seconds
+      cpu time            44.18 seconds
+      
+
+
+NOTE: There were 47778501 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 3983042 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           14.99 seconds
+      cpu time            14.64 seconds
+      
+
+
+NOTE: There were 50104827 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 4161650 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           15.93 seconds
+      cpu time            15.29 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2018 created, with 1324886 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.91 seconds
+      cpu time            3.06 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2018 created, with 1324886 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.64 seconds
+      cpu time            2.43 seconds
+      
+
+
+NOTE: There were 97812550 observations read from the data set 
+      OPTIONM.OPPRCD2019.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 48892679 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 48919871 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2:31.21
+      cpu time            2:20.46
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 2407015 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           7.11 seconds
+      cpu time            6.56 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 2404855 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           19.25 seconds
+      cpu time            6.63 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 1411639 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.10 seconds
+      cpu time            3.17 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 308 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.28 seconds
+      cpu time            0.47 seconds
+      
+
+
+NOTE: There were 308 observations read from the data set WORK.SYNRATES.
+NOTE: 7 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 301 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 1411639 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.89 seconds
+      cpu time            1.00 seconds
+      
+
+
+NOTE: There were 1411639 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 1411639 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.53 seconds
+      cpu time            0.25 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 41931 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.31 seconds
+      cpu time            0.51 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 725 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 62 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 62 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 41212 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 62 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 41274 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 1411639 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.33 seconds
+      cpu time            1.03 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2019 created, with 1242915 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.12 seconds
+      cpu time            1.44 seconds
+      
+
+
+NOTE: There were 48892679 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 48892679 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           35.88 seconds
+      cpu time            37.43 seconds
+      
+
+
+NOTE: There were 48919871 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 48919871 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           29.89 seconds
+      cpu time            40.66 seconds
+      
+
+
+NOTE: There were 48892679 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 3990018 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           15.27 seconds
+      cpu time            14.95 seconds
+      
+
+
+NOTE: There were 48919871 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 4103299 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           15.51 seconds
+      cpu time            15.22 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2019 created, with 1242915 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.75 seconds
+      cpu time            2.97 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2019 created, with 1242915 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.83 seconds
+      cpu time            2.34 seconds
+      
+
+
+NOTE: There were 125628681 observations read from the data set 
+      OPTIONM.OPPRCD2020.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 63778956 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 61849725 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           3:05.79
+      cpu time            2:55.36
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 3080679 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           21.89 seconds
+      cpu time            8.84 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 3064419 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           35.57 seconds
+      cpu time            8.88 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 1991742 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.53 seconds
+      cpu time            3.88 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 333 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.37 seconds
+      cpu time            0.64 seconds
+      
+
+
+NOTE: There were 333 observations read from the data set WORK.SYNRATES.
+NOTE: 15 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 318 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 1991742 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.90 seconds
+      cpu time            1.29 seconds
+      
+
+
+NOTE: There were 1991742 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 1991742 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.49 seconds
+      cpu time            0.36 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 44270 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.40 seconds
+      cpu time            0.68 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 676 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 46 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 46 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 43601 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 46 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 43647 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 1991742 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.19 seconds
+      cpu time            1.55 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2020 created, with 1698434 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.47 seconds
+      cpu time            2.04 seconds
+      
+
+
+NOTE: There were 63778956 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 63778956 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           41.96 seconds
+      cpu time            53.49 seconds
+      
+
+
+NOTE: There were 61849725 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 61849725 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           39.44 seconds
+      cpu time            54.47 seconds
+      
+
+
+NOTE: There were 63778956 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 5236565 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           19.98 seconds
+      cpu time            19.32 seconds
+      
+
+
+NOTE: There were 61849725 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 5192593 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           19.40 seconds
+      cpu time            18.88 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2020 created, with 1698434 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.82 seconds
+      cpu time            3.95 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2020 created, with 1698434 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.56 seconds
+      cpu time            3.00 seconds
+      
+
+
+NOTE: There were 144842829 observations read from the data set 
+      OPTIONM.OPPRCD2021.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 74777085 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 70065744 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           3:47.12
+      cpu time            3:26.95
+      
+
+
+NOTE: There were 6837 observations read from the data set FF.FACTORS_DAILY.
+      WHERE date>='01JAN1996'D;
+NOTE: The data set WORK.DATES has 6837 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.DATES created, with 326 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.CALLDATALAST created, with 3610256 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           37.88 seconds
+      cpu time            10.38 seconds
+      
+
+NOTE: Table WORK.PUTDATALAST created, with 3459750 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1:27.33
+      cpu time            10.14 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 2234720 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           3.03 seconds
+      cpu time            4.64 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNRATES created, with 329 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.44 seconds
+      cpu time            0.73 seconds
+      
+
+
+NOTE: There were 329 observations read from the data set WORK.SYNRATES.
+NOTE: 16 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 313 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2234720 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.04 seconds
+      cpu time            1.51 seconds
+      
+
+
+NOTE: There were 2234720 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 2234720 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.79 seconds
+      cpu time            0.39 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 54581 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.45 seconds
+      cpu time            0.73 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 723 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 26 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 26 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 53861 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 26 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 53887 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2234720 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.28 seconds
+      cpu time            1.64 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2021 created, with 1824892 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           8.31 seconds
+      cpu time            2.23 seconds
+      
+
+
+NOTE: There were 74777085 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLDATA has 74777085 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           50.93 seconds
+      cpu time            1:05.35
+      
+
+
+NOTE: There were 70065744 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTDATA has 70065744 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           49.92 seconds
+      cpu time            1:00.24
+      
+
+
+NOTE: There were 74777085 observations read from the data set WORK.CALLDATA.
+NOTE: The data set WORK.CALLVOLUME has 5992435 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           24.48 seconds
+      cpu time            22.54 seconds
+      
+
+
+NOTE: There were 70065744 observations read from the data set WORK.PUTDATA.
+NOTE: The data set WORK.PUTVOLUME has 5742017 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           21.66 seconds
+      cpu time            21.33 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2021 created, with 1824892 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           3.71 seconds
+      cpu time            4.47 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETICSTORE2021 created, with 1824892 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.64 seconds
+      cpu time            3.30 seconds
+      
+
+
+NOTE: There were 103168 observations read from the data set 
+      WORK.SYNTHETICSTORE1996.
+NOTE: There were 171318 observations read from the data set 
+      WORK.SYNTHETICSTORE1997.
+NOTE: There were 203960 observations read from the data set 
+      WORK.SYNTHETICSTORE1998.
+NOTE: There were 239166 observations read from the data set 
+      WORK.SYNTHETICSTORE1999.
+NOTE: There were 312844 observations read from the data set 
+      WORK.SYNTHETICSTORE2000.
+NOTE: There were 203381 observations read from the data set 
+      WORK.SYNTHETICSTORE2001.
+NOTE: There were 162377 observations read from the data set 
+      WORK.SYNTHETICSTORE2002.
+NOTE: There were 133774 observations read from the data set 
+      WORK.SYNTHETICSTORE2003.
+NOTE: There were 147569 observations read from the data set 
+      WORK.SYNTHETICSTORE2004.
+NOTE: There were 147729 observations read from the data set 
+      WORK.SYNTHETICSTORE2005.
+NOTE: There were 180347 observations read from the data set 
+      WORK.SYNTHETICSTORE2006.
+NOTE: There were 240578 observations read from the data set 
+      WORK.SYNTHETICSTORE2007.
+NOTE: There were 324352 observations read from the data set 
+      WORK.SYNTHETICSTORE2008.
+NOTE: There were 308122 observations read from the data set 
+      WORK.SYNTHETICSTORE2009.
+NOTE: There were 345908 observations read from the data set 
+      WORK.SYNTHETICSTORE2010.
+NOTE: There were 446753 observations read from the data set 
+      WORK.SYNTHETICSTORE2011.
+NOTE: There were 415206 observations read from the data set 
+      WORK.SYNTHETICSTORE2012.
+NOTE: There were 526201 observations read from the data set 
+      WORK.SYNTHETICSTORE2013.
+NOTE: There were 837866 observations read from the data set 
+      WORK.SYNTHETICSTORE2014.
+NOTE: There were 1037751 observations read from the data set 
+      WORK.SYNTHETICSTORE2015.
+NOTE: There were 1010567 observations read from the data set 
+      WORK.SYNTHETICSTORE2016.
+NOTE: There were 1002778 observations read from the data set 
+      WORK.SYNTHETICSTORE2017.
+NOTE: There were 1324886 observations read from the data set 
+      WORK.SYNTHETICSTORE2018.
+NOTE: There were 1242915 observations read from the data set 
+      WORK.SYNTHETICSTORE2019.
+NOTE: There were 1698434 observations read from the data set 
+      WORK.SYNTHETICSTORE2020.
+NOTE: There were 1824892 observations read from the data set 
+      WORK.SYNTHETICSTORE2021.
+NOTE: The data set STORAGE.SYNTHETIC has 14592842 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           58.08 seconds
+      cpu time            2.28 seconds
+      
+
+480        
+481        
+482        
+483        
+484        
+485        
+486        
+487        
+488        
+489        
+490        
+491        
+492        
+493        
+494        
+495        
+496        
+497        
+498        
+499        
+500        
+501        
+502        
+503        
+504        
+505        OPTIONS NOSYNTAXCHECK;
+506        &GRAPHTERM; ;*';*";*/;RUN;QUIT;
+507        ODS HTML5 (ID=WEB) CLOSE;
+508        

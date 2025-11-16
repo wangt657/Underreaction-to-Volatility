@@ -1,0 +1,4256 @@
+﻿NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+5          OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+                                              ____________
+                                              36
+WARNING 36-12: SAS option VALIDVARNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+5        ! OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+5        ! VALIDMEMNAME=EXTEND;
+           ____________
+           36
+WARNING 36-12: SAS option VALIDMEMNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+6          
+7          OPTIONS NOSYNTAXCHECK;
+8          DATA _NULL_;
+9          RC=DLGCDIR('/home/ou/wangt657/Underreaction to
+9        ! volatility/experiments');
+10         RUN;
+
+NOTE: The current working directory is now "/home/ou/wangt657/Underreaction to 
+      volatility/experiments".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+11         OPTIONS NOSYNTAXCHECK;
+12         
+13         FILENAME _HTMLOUT %NRSTR("/home/ou/wangt657/Underreaction to
+13       ! volatility/experiments/syntheticprices.html");
+14         
+15         FILENAME _GSFNAME TEMP;
+16         DATA _NULL_;
+17         CALL SYMPUT("GRAPHINIT","");
+18         CALL SYMPUT("GRAPHTERM","");
+19         RC=TSLVL('SASXGOPT','N');
+20         _ERROR_=0;
+21         IF (RC^=' ') THEN DO;
+22         CALL SYMPUT("GRAPHINIT","GOPTIONS RESET=ALL GSFNAME=_GSFNAME;");
+23         CALL SYMPUT("GRAPHTERM","GOPTIONS NOACCESSIBLE;");
+24         END;
+25         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         DATA _NULL_;
+27         RC=SYSPROD("PRODNUM002");
+28         IF (RC^=1) THEN DO;
+29         CALL SYMPUT("GRAPHINIT","");
+30         CALL SYMPUT("GRAPHTERM","");
+31         END;
+32         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         %LET SYSCC=0;
+34         %LET _CLIENTAPP='SAS Studio';
+35         %LET _CLIENTAPPABREV=Studio;
+36         %LET _CLIENTAPPVERSION=3.81;
+37         %LET _CLIENTVERSION=3.81;
+38         %LET _CLIENTMODE=background;
+39         %LET _SASSERVERNAME=%BQUOTE(localhost);
+40         %LET _SASHOSTNAME=%BQUOTE(wrds-sas9-w);
+41         %LET _SASPROGRAMFILEHOST=%BQUOTE(wrds-sas9-w);
+42         %LET _CLIENTUSERID=%BQUOTE(wangt657);
+43         %LET _CLIENTUSERNAME=%BQUOTE(tong wang);
+44         %LET CLIENTMACHINE=%BQUOTE(66.210.81.90);
+45         %LET _CLIENTMACHINE=%BQUOTE(66.210.81.90);
+46         %let SASWORKLOCATION="%sysfunc(getoption(work))/";
+47         FILENAME _CWD '.';
+48         DATA _NULL_;
+49         CALL SYMPUT('_SASWORKINGDIR',PATHNAME('_CWD'));
+50         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         FILENAME _CWD;
+NOTE: Fileref _CWD has been deassigned.
+52         
+53         %LET _SASPROGRAMFILE =
+53       ! %NRQUOTE(%NRSTR(/home/ou/wangt657/Underreaction to
+53       ! volatility/experiments/syntheticprices.sas));
+54         %LET _EXECENV=SASStudio Background;
+55         %LET _SASWS_ = %BQUOTE(/home/ou/wangt657);
+56         %LET _SASWSTEMP_=%BQUOTE();
+57         ODS LISTING CLOSE;
+58         ODS AUTONAVIGATE OFF;
+59         ODS GRAPHICS ON;
+60         ODS HTML5 (ID=WEB) DEVICE=PNG GPATH="&_SASWSTEMP_" ENCODING=utf8
+60       ! FILE=_HTMLOUT (TITLE='Results: syntheticprices.sas') STYLE=Htmlblue
+60       ! OPTIONS(BITMAP_MODE='INLINE' OUTLINE='ON' SVG_MODE='INLINE'
+60       ! CSS_PREFIX='.ods_b48ca3dd-2902-4de8-8797-89d08768c45c'
+60       ! BODY_ID='div_b48ca3dd-2902-4de8-8797-89d08768c45c' );
+NOTE: Writing HTML5(WEB) Body file: _HTMLOUT
+61         &GRAPHINIT;
+62         OPTIONS FILELOCKS=( '/' FAIL );
+63         %macro syntheticprices(beginyear, endyear, maxt=90);
+64         
+65         libname storage '/scratch/ou/wangtong';
+66         
+67         %include '/home/ou/wangt657/OptionMetrics/oclink.sas';
+68         %OCLINK
+68       ! (OPTIONMID=OPTIONM.SECNMD,CRSPID=CRSP.MSENAMES,OUTSET=storage.OCLINK)
+68       ! ;
+69         
+70         %do year=&beginyear %to &endyear;
+71         
+72         
+73         data calldata putdata;
+74         set optionm.opprcd&year;
+75         where  ss_flag="0" and exdate-date<=&maxt and cp_flag in ("C" "P")
+75       ! and best_bid>.05;
+76         monthend=intnx('month',date,0,'E');
+77         strike_price=strike_price/1000;
+78         if cp_flag="C" then output calldata;
+79         else output putdata;
+80         drop suffix symbol forward_price contract_size
+81         symbol_flag theta vega gamma root ss_flag optionid last_date delta
+81       ! cp_flag cfadj;
+82         run;
+83         
+84         
+85         proc sql;
+86         create table synthetic
+87         as select a.secid, a.date, a.exdate, a.exdate-a.date as term,
+87       ! a.strike_price, (a.best_bid+a.best_offer)/2 as callprc,
+88         (b.best_bid+b.best_offer)/2 as putprc,
+89         a.monthend
+90         from calldata(keep=secid date exdate strike_price best_bid best_offer
+90       !  monthend) a inner join
+91         putdata(keep=secid date exdate strike_price best_bid best_offer
+91       ! monthend) b
+92         on a.secid=b.secid
+93         and a.date=b.date
+94         and a.exdate=b.exdate
+95         and a.strike_price=b.strike_price
+96         order by a.secid, a.date;
+97         quit;
+98         
+99         data stock;
+100        set optionm.SECPRD&year;
+101        keep date secid close;
+102        run;
+103        
+104        proc sort data=stock; by secid date; run;
+105        
+106        data synthetic;
+107        merge synthetic stock;
+108        by secid date;
+109        money=abs(strike_price-close);
+110        run;
+111        
+112        proc sort data=synthetic; by secid date exdate money; run;
+113        proc sort data=synthetic nodupkey; by secid date exdate; run;
+114        
+115        
+116        proc sql;
+117        create table synrates
+118        as select a.date, a.term, b.rate/100 as rate
+119        from (select distinct date, term from synthetic) a
+120        left join optionm.zerocd b
+121        on a.date=b.date
+122        group by a.date, a.term
+123        having abs(a.term-b.days)=min(abs(a.term-b.days));
+124        quit;
+125        
+126        proc sort data=synrates nodupkey; by date term; run;
+127        
+128        proc sql;
+129        create table synthetic
+130        as select a.*, b.rate
+131        from synthetic a left join synrates b
+132        on a.date=b.date
+133        and a.term=b.term;
+134        quit;
+135        
+136        data synthetic;
+137        set synthetic;
+138        synprc=callprc-putprc+strike_price*exp(-rate*term/365);
+139        run;
+140        
+141        proc sql;
+142        create table syntheticname
+143        as select distinct a.secid, monthend, b.permno, b.score
+144        from (select distinct secid, monthend from synthetic) a left join
+144      ! storage.oclink b
+145        on a.secid=b.secid
+146        and b.startdate<=a.monthend<=b.enddate;
+147        quit;
+148        
+149        proc sql;
+150        create table syntheticname2
+151        as select distinct a.*,  b.permno as permno2, b.score as score2,
+151      ! a.monthend-b.startdate as nlap,
+152        min(a.monthend-b.startdate) as mnlap
+153        from syntheticname(where=(permno=.)) a left join storage.oclink b
+154        on a.secid=b.secid
+155        and b.startdate<=a.monthend
+156        group by a.secid,a.monthend;
+157        quit;
+158        
+159        data syntheticname2;
+160        set syntheticname2;
+161        where permno2^=. and nlap=mnlap;
+162        permno=permno2;
+163        score=score2;
+164        drop permno2 score2 nlap mnlap;
+165        run;
+166        
+167        data syntheticname;
+168        set syntheticname(where=(permno^=.))
+169        syntheticname2;
+170        format monthend yymmdd10.;
+171        run;
+172        
+173        proc sql;
+174        create table syntheticstore&year(drop=rate term where=(not
+174      ! missing(permno)))
+175        as select a.*, b.permno, b.score
+176        from synthetic a left join syntheticname b
+177        on a.secid=b.secid
+178        and a.monthend=b.monthend;
+179        quit;
+180        
+181        %end;
+182        
+183        data storage.syntheticdaily;
+184        set syntheticstore&beginyear.-syntheticstore&endyear;
+185        run;
+186        
+187        
+188        %mend;
+189        
+190        
+191        %syntheticprices(1996, 2021, maxt=90);
+NOTE: Libref STORAGE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /scratch/ou/wangtong
+
+## START.
+## # Step2: Linking using TICKERs...
+## # Step3: Finalizing Links and Scores...
+## # Step4: Link Table storage.OCLINK Ready...
+## DONE .
+
+
+NOTE: There were 6795228 observations read from the data set OPTIONM.OPPRCD1996.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 3540014 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 3255214 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           9.35 seconds
+      cpu time            9.33 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 2232653 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.38 seconds
+      cpu time            4.04 seconds
+      
+
+
+NOTE: There were 2176809 observations read from the data set OPTIONM.SECPRD1996.
+NOTE: The data set WORK.STOCK has 2176809 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.62 seconds
+      cpu time            0.60 seconds
+      
+
+
+NOTE: There were 2176809 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2176809 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.17 seconds
+      cpu time            0.56 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1760783 at 421:69   1760783 at 421:85   
+NOTE: There were 2232653 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2176809 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 3962506 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.97 seconds
+      cpu time            0.96 seconds
+      
+
+
+NOTE: There were 3962506 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 3962506 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.77 seconds
+      cpu time            1.65 seconds
+      
+
+
+NOTE: There were 3962506 observations read from the data set WORK.SYNTHETIC.
+NOTE: 1374671 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 2587835 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.71 seconds
+      cpu time            1.49 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 11647 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.47 seconds
+      cpu time            0.88 seconds
+      
+
+
+NOTE: There were 11647 observations read from the data set WORK.SYNRATES.
+NOTE: 10647 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 1000 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2587835 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.13 seconds
+      cpu time            1.80 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1729853 at 421:214   
+NOTE: There were 2587835 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 2587835 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.68 seconds
+      cpu time            0.46 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 32619 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.56 seconds
+      cpu time            0.92 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 10328 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 85 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 85 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 22291 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 85 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 22376 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE1996 created, with 817369 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.18 seconds
+      cpu time            2.02 seconds
+      
+
+
+NOTE: There were 10133201 observations read from the data set 
+      OPTIONM.OPPRCD1997.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 5237881 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 4895320 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           15.01 seconds
+      cpu time            13.88 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 3904266 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           3.82 seconds
+      cpu time            6.20 seconds
+      
+
+
+NOTE: There were 2242436 observations read from the data set OPTIONM.SECPRD1997.
+NOTE: The data set WORK.STOCK has 2242436 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.66 seconds
+      cpu time            0.65 seconds
+      
+
+
+NOTE: There were 2242436 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2242436 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.57 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1733092 at 421:69   1733092 at 421:85   
+NOTE: There were 3904266 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2242436 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 5584939 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.64 seconds
+      cpu time            1.25 seconds
+      
+
+
+NOTE: There were 5584939 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 5584939 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.48 seconds
+      cpu time            2.33 seconds
+      
+
+
+NOTE: There were 5584939 observations read from the data set WORK.SYNTHETIC.
+NOTE: 2678092 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 2906847 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.02 seconds
+      cpu time            1.98 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 11505 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.56 seconds
+      cpu time            1.02 seconds
+      
+
+
+NOTE: There were 11505 observations read from the data set WORK.SYNRATES.
+NOTE: 10494 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 1011 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2906847 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.31 seconds
+      cpu time            1.98 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1680673 at 421:214   10493 at 421:234     10493 at 421:235
+      10493 at 421:240     10493 at 421:244     10493 at 421:249
+NOTE: There were 2906847 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 2906847 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.73 seconds
+      cpu time            0.48 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 36533 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.63 seconds
+      cpu time            1.04 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 9636 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 127 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 127 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 26904 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 127 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 27031 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE1997 created, with 1174642 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.40 seconds
+      cpu time            2.31 seconds
+      
+
+
+NOTE: There were 12246106 observations read from the data set 
+      OPTIONM.OPPRCD1998.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 5949890 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 6296216 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           17.25 seconds
+      cpu time            16.62 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 4713192 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           4.87 seconds
+      cpu time            7.69 seconds
+      
+
+
+NOTE: There were 2207258 observations read from the data set OPTIONM.SECPRD1998.
+NOTE: The data set WORK.STOCK has 2207258 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.65 seconds
+      cpu time            0.64 seconds
+      
+
+
+NOTE: There were 2207258 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2207258 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.56 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1625118 at 421:69   1625118 at 421:85   
+NOTE: There were 4713192 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2207258 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 6278397 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.96 seconds
+      cpu time            1.42 seconds
+      
+
+
+NOTE: There were 6278397 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 6278397 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.58 seconds
+      cpu time            2.68 seconds
+      
+
+
+NOTE: There were 6278397 observations read from the data set WORK.SYNTHETIC.
+NOTE: 3309033 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 2969364 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.19 seconds
+      cpu time            2.30 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 11840 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.65 seconds
+      cpu time            1.13 seconds
+      
+
+
+NOTE: There were 11840 observations read from the data set WORK.SYNRATES.
+NOTE: 10833 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 1007 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2969364 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.41 seconds
+      cpu time            2.24 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1565205 at 421:214   5376 at 421:234      5376 at 421:235
+      5376 at 421:240      5376 at 421:244      5376 at 421:249
+NOTE: There were 2969364 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 2969364 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.85 seconds
+      cpu time            0.57 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 39701 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.69 seconds
+      cpu time            1.06 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 9017 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 166 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 166 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 30698 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 166 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 30864 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE1998 created, with 1347297 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.41 seconds
+      cpu time            2.36 seconds
+      
+
+
+NOTE: There were 13768386 observations read from the data set 
+      OPTIONM.OPPRCD1999.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 6923469 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 6844917 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           19.42 seconds
+      cpu time            18.48 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 5458506 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           5.34 seconds
+      cpu time            8.55 seconds
+      
+
+
+NOTE: There were 2112466 observations read from the data set OPTIONM.SECPRD1999.
+NOTE: The data set WORK.STOCK has 2112466 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.60 seconds
+      cpu time            0.59 seconds
+      
+
+
+NOTE: There were 2112466 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2112466 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.56 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1496247 at 421:69   1496247 at 421:85   
+NOTE: There were 5458506 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2112466 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 6910369 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.21 seconds
+      cpu time            1.56 seconds
+      
+
+
+NOTE: There were 6910369 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 6910369 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.75 seconds
+      cpu time            2.97 seconds
+      
+
+
+NOTE: There were 6910369 observations read from the data set WORK.SYNTHETIC.
+NOTE: 4038983 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 2871386 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.26 seconds
+      cpu time            2.37 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 11914 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.52 seconds
+      cpu time            0.98 seconds
+      
+
+
+NOTE: There were 11914 observations read from the data set WORK.SYNRATES.
+NOTE: 10911 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 1003 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2871386 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.31 seconds
+      cpu time            2.05 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1451863 at 421:214   
+NOTE: There were 2871386 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 2871386 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.69 seconds
+      cpu time            0.45 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 40556 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.58 seconds
+      cpu time            0.99 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 8935 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 218 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 218 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 31650 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 218 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 31868 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE1999 created, with 1361359 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.36 seconds
+      cpu time            2.24 seconds
+      
+
+
+NOTE: There were 17248406 observations read from the data set 
+      OPTIONM.OPPRCD2000.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 8313898 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 8934508 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           24.44 seconds
+      cpu time            23.22 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 6896566 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           6.94 seconds
+      cpu time            10.90 seconds
+      
+
+
+NOTE: There were 2099419 observations read from the data set OPTIONM.SECPRD2000.
+NOTE: The data set WORK.STOCK has 2099419 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.58 seconds
+      cpu time            0.58 seconds
+      
+
+
+NOTE: There were 2099419 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2099419 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.54 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1524518 at 421:69   1524518 at 421:85   
+NOTE: There were 6896566 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2099419 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 8399515 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.58 seconds
+      cpu time            1.81 seconds
+      
+
+
+NOTE: There were 8399515 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 8399515 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.10 seconds
+      cpu time            3.71 seconds
+      
+
+
+NOTE: There were 8399515 observations read from the data set WORK.SYNTHETIC.
+NOTE: 5611345 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 2788170 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.38 seconds
+      cpu time            2.82 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 11699 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.58 seconds
+      cpu time            1.02 seconds
+      
+
+
+NOTE: There were 11699 observations read from the data set WORK.SYNRATES.
+NOTE: 10691 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 1008 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2788170 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.20 seconds
+      cpu time            1.91 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1502949 at 421:214   
+NOTE: There were 2788170 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 2788170 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.71 seconds
+      cpu time            0.46 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 38439 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.64 seconds
+      cpu time            1.03 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 9802 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.04 seconds
+      
+
+
+NOTE: There were 176 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 176 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 28661 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 176 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 28837 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2000 created, with 1233090 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.33 seconds
+      cpu time            2.27 seconds
+      
+
+
+NOTE: There were 13178654 observations read from the data set 
+      OPTIONM.OPPRCD2001.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 5911973 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 7266681 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           20.04 seconds
+      cpu time            19.26 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 4456786 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           5.06 seconds
+      cpu time            8.00 seconds
+      
+
+
+NOTE: There were 2135236 observations read from the data set OPTIONM.SECPRD2001.
+NOTE: The data set WORK.STOCK has 2135236 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.58 seconds
+      cpu time            0.57 seconds
+      
+
+
+NOTE: There were 2135236 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2135236 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.23 seconds
+      cpu time            0.56 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1596733 at 421:69   1596733 at 421:85   
+NOTE: There were 4456786 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2135236 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 6052624 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.81 seconds
+      cpu time            1.33 seconds
+      
+
+
+NOTE: There were 6052624 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 6052624 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.54 seconds
+      cpu time            2.56 seconds
+      
+
+
+NOTE: There were 6052624 observations read from the data set WORK.SYNTHETIC.
+NOTE: 3316332 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 2736292 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.20 seconds
+      cpu time            2.34 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 11723 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.54 seconds
+      cpu time            0.96 seconds
+      
+
+
+NOTE: There were 11723 observations read from the data set WORK.SYNRATES.
+NOTE: 10731 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 992 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2736292 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.19 seconds
+      cpu time            1.86 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1595838 at 421:214   
+NOTE: There were 2736292 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 2736292 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.67 seconds
+      cpu time            0.46 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 35632 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.64 seconds
+      cpu time            1.04 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 9390 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 106 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 106 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 26253 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 106 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 26359 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2001 created, with 1092041 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.33 seconds
+      cpu time            2.26 seconds
+      
+
+
+NOTE: There were 11819217 observations read from the data set 
+      OPTIONM.OPPRCD2002.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 5116460 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 6702757 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           18.96 seconds
+      cpu time            18.02 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 3563905 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           4.28 seconds
+      cpu time            7.05 seconds
+      
+
+
+NOTE: There were 2193805 observations read from the data set OPTIONM.SECPRD2002.
+NOTE: The data set WORK.STOCK has 2193805 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.69 seconds
+      cpu time            0.61 seconds
+      
+
+
+NOTE: There were 2193805 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2193805 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.56 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1652592 at 421:69   1652592 at 421:85   
+NOTE: There were 3563905 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2193805 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 5215846 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.56 seconds
+      cpu time            1.16 seconds
+      
+
+
+NOTE: There were 5215846 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 5215846 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.36 seconds
+      cpu time            2.20 seconds
+      
+
+
+NOTE: There were 5215846 observations read from the data set WORK.SYNTHETIC.
+NOTE: 2449039 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 2766807 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.02 seconds
+      cpu time            2.05 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 11998 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.49 seconds
+      cpu time            0.92 seconds
+      
+
+
+NOTE: There were 11998 observations read from the data set WORK.SYNRATES.
+NOTE: 11000 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 998 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2766807 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.29 seconds
+      cpu time            1.96 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1651941 at 421:214   8304 at 421:234      8304 at 421:235
+      8304 at 421:240      8304 at 421:244      8304 at 421:249
+NOTE: There were 2766807 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 2766807 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.68 seconds
+      cpu time            0.46 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 35796 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.57 seconds
+      cpu time            0.95 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 9668 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.05 seconds
+      
+
+
+NOTE: There were 56 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 56 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 26135 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 56 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 26191 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2002 created, with 1066919 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.27 seconds
+      cpu time            2.14 seconds
+      
+
+
+NOTE: There were 10716967 observations read from the data set 
+      OPTIONM.OPPRCD2003.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 5478838 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 5238129 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           18.53 seconds
+      cpu time            16.93 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 3038589 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           3.88 seconds
+      cpu time            6.37 seconds
+      
+
+
+NOTE: There were 2239479 observations read from the data set OPTIONM.SECPRD2003.
+NOTE: The data set WORK.STOCK has 2239479 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.74 seconds
+      cpu time            0.56 seconds
+      
+
+
+NOTE: There were 2239479 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2239479 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.59 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1717636 at 421:69   1717636 at 421:85   
+NOTE: There were 3038589 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2239479 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 4755835 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.43 seconds
+      cpu time            1.08 seconds
+      
+
+
+NOTE: There were 4755835 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 4755835 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.19 seconds
+      cpu time            1.96 seconds
+      
+
+
+NOTE: There were 4755835 observations read from the data set WORK.SYNTHETIC.
+NOTE: 1994258 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 2761577 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.89 seconds
+      cpu time            1.76 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 12008 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.54 seconds
+      cpu time            0.97 seconds
+      
+
+
+NOTE: There were 12008 observations read from the data set WORK.SYNRATES.
+NOTE: 11001 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 1007 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2761577 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.29 seconds
+      cpu time            2.09 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1717246 at 421:214   8351 at 421:234      8351 at 421:235
+      8351 at 421:240      8351 at 421:244      8351 at 421:249
+NOTE: There were 2761577 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 2761577 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.80 seconds
+      cpu time            0.48 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 34807 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.59 seconds
+      cpu time            0.97 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 9588 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 60 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 60 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 25229 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 60 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 25289 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2003 created, with 996022 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.32 seconds
+      cpu time            2.21 seconds
+      
+
+
+NOTE: There were 12230273 observations read from the data set 
+      OPTIONM.OPPRCD2004.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 6254215 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 5976058 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           20.99 seconds
+      cpu time            19.82 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 3347075 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           4.98 seconds
+      cpu time            7.78 seconds
+      
+
+
+NOTE: There were 2286775 observations read from the data set OPTIONM.SECPRD2004.
+NOTE: The data set WORK.STOCK has 2286775 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.75 seconds
+      cpu time            0.55 seconds
+      
+
+
+NOTE: There were 2286775 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2286775 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.59 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1744616 at 421:69   1744616 at 421:85   
+NOTE: There were 3347075 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2286775 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 5066089 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.53 seconds
+      cpu time            1.15 seconds
+      
+
+
+NOTE: There were 5066089 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 5066089 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.37 seconds
+      cpu time            2.12 seconds
+      
+
+
+NOTE: There were 5066089 observations read from the data set WORK.SYNTHETIC.
+NOTE: 2201131 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 2864958 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.93 seconds
+      cpu time            1.78 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 12140 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.63 seconds
+      cpu time            1.09 seconds
+      
+
+
+NOTE: There were 12140 observations read from the data set WORK.SYNRATES.
+NOTE: 11137 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 1003 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2864958 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.36 seconds
+      cpu time            2.13 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1719014 at 421:214   8926 at 421:234      8926 at 421:235
+      8926 at 421:240      8926 at 421:244      8926 at 421:249
+NOTE: There were 2864958 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 2864958 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.72 seconds
+      cpu time            0.49 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 36937 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.63 seconds
+      cpu time            1.03 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 9737 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 72 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 72 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 27210 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 72 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 27282 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2004 created, with 1086242 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.43 seconds
+      cpu time            2.39 seconds
+      
+
+
+NOTE: There were 13704392 observations read from the data set 
+      OPTIONM.OPPRCD2005.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 7031390 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 6673002 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           24.23 seconds
+      cpu time            22.66 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 3530360 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           5.16 seconds
+      cpu time            8.14 seconds
+      
+
+
+NOTE: There were 2366054 observations read from the data set OPTIONM.SECPRD2005.
+NOTE: The data set WORK.STOCK has 2366054 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.68 seconds
+      cpu time            0.60 seconds
+      
+
+
+NOTE: There were 2366054 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2366054 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.66 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1768167 at 421:69   1768167 at 421:85   
+NOTE: There were 3530360 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2366054 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 5295801 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.61 seconds
+      cpu time            1.21 seconds
+      
+
+
+NOTE: There were 5295801 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 5295801 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.33 seconds
+      cpu time            2.23 seconds
+      
+
+
+NOTE: There were 5295801 observations read from the data set WORK.SYNTHETIC.
+NOTE: 2339066 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 2956735 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.99 seconds
+      cpu time            1.92 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 12246 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.55 seconds
+      cpu time            1.04 seconds
+      
+
+
+NOTE: There were 12246 observations read from the data set WORK.SYNRATES.
+NOTE: 11187 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 1059 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2956735 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.27 seconds
+      cpu time            2.08 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1765441 at 421:214   10069 at 421:234     10069 at 421:235
+      10069 at 421:240     10069 at 421:244     10069 at 421:249
+NOTE: There were 2956735 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 2956735 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.76 seconds
+      cpu time            0.50 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 40185 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.68 seconds
+      cpu time            1.09 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 10654 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.05 seconds
+      
+
+
+NOTE: There were 93 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 93 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 29548 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 93 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 29641 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2005 created, with 1122746 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.49 seconds
+      cpu time            2.49 seconds
+      
+
+
+NOTE: There were 15330505 observations read from the data set 
+      OPTIONM.OPPRCD2006.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 7901897 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 7428608 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           29.48 seconds
+      cpu time            26.84 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 4127422 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           5.62 seconds
+      cpu time            9.09 seconds
+      
+
+
+NOTE: There were 2525133 observations read from the data set OPTIONM.SECPRD2006.
+NOTE: The data set WORK.STOCK has 2525133 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.76 seconds
+      cpu time            0.62 seconds
+      
+
+
+NOTE: There were 2525133 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2525133 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.23 seconds
+      cpu time            0.65 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1881049 at 421:69   1881049 at 421:85   
+NOTE: There were 4127422 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2525133 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 6001846 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.85 seconds
+      cpu time            1.39 seconds
+      
+
+
+NOTE: There were 6001846 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 6001846 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.49 seconds
+      cpu time            2.61 seconds
+      
+
+
+NOTE: There were 6001846 observations read from the data set WORK.SYNTHETIC.
+NOTE: 2810816 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 3191030 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.15 seconds
+      cpu time            2.17 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 13219 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.66 seconds
+      cpu time            1.09 seconds
+      
+
+
+NOTE: There were 13219 observations read from the data set WORK.SYNRATES.
+NOTE: 11188 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 2031 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 3191030 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.47 seconds
+      cpu time            2.35 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1874424 at 421:214   5528 at 421:234      5528 at 421:235
+      5528 at 421:240      5528 at 421:244      5528 at 421:249
+NOTE: There were 3191030 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 3191030 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.88 seconds
+      cpu time            0.54 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 43412 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.69 seconds
+      cpu time            1.13 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 11288 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+
+NOTE: There were 98 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 98 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 32135 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 98 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 32233 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2006 created, with 1254503 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.56 seconds
+      cpu time            2.59 seconds
+      
+
+
+NOTE: There were 18304650 observations read from the data set 
+      OPTIONM.OPPRCD2007.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 9364730 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 8939920 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           33.41 seconds
+      cpu time            30.44 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 5307496 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           7.10 seconds
+      cpu time            11.54 seconds
+      
+
+
+NOTE: There were 3240130 observations read from the data set OPTIONM.SECPRD2007.
+NOTE: The data set WORK.STOCK has 3240130 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.97 seconds
+      cpu time            0.84 seconds
+      
+
+
+NOTE: There were 3240130 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 3240130 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.29 seconds
+      cpu time            0.86 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      2533289 at 421:69   2533289 at 421:85   
+NOTE: There were 5307496 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 3240130 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 7832782 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.71 seconds
+      cpu time            1.81 seconds
+      
+
+
+NOTE: There were 7832782 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 7832782 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.96 seconds
+      cpu time            3.53 seconds
+      
+
+
+NOTE: There were 7832782 observations read from the data set WORK.SYNTHETIC.
+NOTE: 3846763 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 3986019 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.52 seconds
+      cpu time            2.81 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 13490 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.72 seconds
+      cpu time            1.37 seconds
+      
+
+
+NOTE: There were 13490 observations read from the data set WORK.SYNRATES.
+NOTE: 11149 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 2341 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 3986019 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.83 seconds
+      cpu time            2.70 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      2525286 at 421:214   13066 at 421:234     13066 at 421:235
+      13066 at 421:240     13066 at 421:244     13066 at 421:249
+NOTE: There were 3986019 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 3986019 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.08 seconds
+      cpu time            0.67 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 51230 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.83 seconds
+      cpu time            1.37 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 15886 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.05 seconds
+      
+
+
+NOTE: There were 181 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 181 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 35411 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 181 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 35592 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2007 created, with 1397397 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.82 seconds
+      cpu time            3.02 seconds
+      
+
+
+NOTE: There were 24140894 observations read from the data set 
+      OPTIONM.OPPRCD2008.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 10207145 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 13933749 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           41.96 seconds
+      cpu time            39.53 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 7225056 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           9.35 seconds
+      cpu time            14.93 seconds
+      
+
+
+NOTE: There were 2387422 observations read from the data set OPTIONM.SECPRD2008.
+NOTE: The data set WORK.STOCK has 2387422 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.76 seconds
+      cpu time            0.63 seconds
+      
+
+
+NOTE: There were 2387422 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2387422 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.26 seconds
+      cpu time            0.62 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1661409 at 421:69   1661409 at 421:85   
+NOTE: There were 7225056 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2387422 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 8882091 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.67 seconds
+      cpu time            2.00 seconds
+      
+
+
+NOTE: There were 8882091 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 8882091 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.29 seconds
+      cpu time            3.90 seconds
+      
+
+
+NOTE: There were 8882091 observations read from the data set WORK.SYNTHETIC.
+NOTE: 5689134 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 3192957 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.61 seconds
+      cpu time            3.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 13578 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.59 seconds
+      cpu time            1.11 seconds
+      
+
+
+NOTE: There were 13578 observations read from the data set WORK.SYNRATES.
+NOTE: 11335 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 2243 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 3192957 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.40 seconds
+      cpu time            2.17 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1657035 at 421:214   
+NOTE: There were 3192957 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 3192957 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.79 seconds
+      cpu time            0.52 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 51769 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.65 seconds
+      cpu time            1.10 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 15742 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.05 seconds
+      
+
+
+NOTE: There were 112 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 112 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 36045 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 112 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 36157 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2008 created, with 1467238 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.51 seconds
+      cpu time            2.52 seconds
+      
+
+
+NOTE: There were 25082922 observations read from the data set 
+      OPTIONM.OPPRCD2009.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 12100194 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 12982728 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           44.32 seconds
+      cpu time            41.79 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 6875233 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           8.83 seconds
+      cpu time            15.01 seconds
+      
+
+
+NOTE: There were 1793431 observations read from the data set OPTIONM.SECPRD2009.
+NOTE: The data set WORK.STOCK has 1793431 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.53 seconds
+      cpu time            0.43 seconds
+      
+
+
+NOTE: There were 1793431 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 1793431 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.53 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1079816 at 421:69   1079816 at 421:85   
+NOTE: There were 6875233 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 1793431 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 7951581 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.32 seconds
+      cpu time            1.74 seconds
+      
+
+
+NOTE: There were 7951581 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 7951581 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.00 seconds
+      cpu time            3.58 seconds
+      
+
+
+NOTE: There were 7951581 observations read from the data set WORK.SYNTHETIC.
+NOTE: 5389448 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 2562133 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.37 seconds
+      cpu time            2.68 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 13494 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.59 seconds
+      cpu time            1.00 seconds
+      
+
+
+NOTE: There were 13494 observations read from the data set WORK.SYNRATES.
+NOTE: 11304 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 2190 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2562133 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.09 seconds
+      cpu time            1.73 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1076348 at 421:214   
+NOTE: There were 2562133 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 2562133 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.79 seconds
+      cpu time            0.45 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 43602 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.56 seconds
+      cpu time            0.92 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 7971 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.04 seconds
+      
+
+
+NOTE: There were 74 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 74 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 35645 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 74 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 35719 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2009 created, with 1428918 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.25 seconds
+      cpu time            2.09 seconds
+      
+
+
+NOTE: There were 26948987 observations read from the data set 
+      OPTIONM.OPPRCD2010.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 13710628 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 13238359 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           48.21 seconds
+      cpu time            43.85 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 7443900 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           10.61 seconds
+      cpu time            16.86 seconds
+      
+
+
+NOTE: There were 1769413 observations read from the data set OPTIONM.SECPRD2010.
+NOTE: The data set WORK.STOCK has 1769413 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.54 seconds
+      cpu time            0.42 seconds
+      
+
+
+NOTE: There were 1769413 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 1769413 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.51 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1035034 at 421:69   1035034 at 421:85   
+NOTE: There were 7443900 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 1769413 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 8478641 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.58 seconds
+      cpu time            1.85 seconds
+      
+
+
+NOTE: There were 8478641 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 8478641 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.20 seconds
+      cpu time            3.81 seconds
+      
+
+
+NOTE: There were 8478641 observations read from the data set WORK.SYNTHETIC.
+NOTE: 5951916 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 2526725 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.44 seconds
+      cpu time            2.89 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 13530 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.54 seconds
+      cpu time            0.94 seconds
+      
+
+
+NOTE: There were 13530 observations read from the data set WORK.SYNRATES.
+NOTE: 11314 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 2216 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2526725 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.12 seconds
+      cpu time            1.70 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1034741 at 421:214   
+NOTE: There were 2526725 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 2526725 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.62 seconds
+      cpu time            0.41 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 44410 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.51 seconds
+      cpu time            0.88 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 7129 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 88 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 88 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 37290 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 88 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 37378 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2010 created, with 1435035 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.26 seconds
+      cpu time            2.10 seconds
+      
+
+
+NOTE: There were 36333231 observations read from the data set 
+      OPTIONM.OPPRCD2011.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 17870086 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 18463145 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1:04.13
+      cpu time            58.49 seconds
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 9612905 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           12.96 seconds
+      cpu time            21.85 seconds
+      
+
+
+NOTE: There were 1815706 observations read from the data set OPTIONM.SECPRD2011.
+NOTE: The data set WORK.STOCK has 1815706 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.57 seconds
+      cpu time            0.50 seconds
+      
+
+
+NOTE: There were 1815706 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 1815706 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.50 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1059668 at 421:69   1059668 at 421:85   
+NOTE: There were 9612905 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 1815706 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 10671260 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           3.23 seconds
+      cpu time            2.28 seconds
+      
+
+
+NOTE: There were 10671260 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 10671260 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.69 seconds
+      cpu time            5.00 seconds
+      
+
+
+NOTE: There were 10671260 observations read from the data set WORK.SYNTHETIC.
+NOTE: 8051239 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 2620021 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.78 seconds
+      cpu time            3.52 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 13563 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.57 seconds
+      cpu time            1.01 seconds
+      
+
+
+NOTE: There were 13563 observations read from the data set WORK.SYNRATES.
+NOTE: 11315 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 2248 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2620021 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.16 seconds
+      cpu time            1.79 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1058355 at 421:214   
+NOTE: There were 2620021 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 2620021 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.67 seconds
+      cpu time            0.45 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 46386 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.52 seconds
+      cpu time            0.90 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 7292 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 115 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 115 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 39122 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 115 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 39237 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2011 created, with 1510430 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.27 seconds
+      cpu time            2.15 seconds
+      
+
+
+NOTE: There were 39018549 observations read from the data set 
+      OPTIONM.OPPRCD2012.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 19719419 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 19299130 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1:10.19
+      cpu time            1:06.52
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 8555190 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           13.65 seconds
+      cpu time            22.87 seconds
+      
+
+
+NOTE: There were 1817959 observations read from the data set OPTIONM.SECPRD2012.
+NOTE: The data set WORK.STOCK has 1817959 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.56 seconds
+      cpu time            0.44 seconds
+      
+
+
+NOTE: There were 1817959 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 1817959 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.49 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1097281 at 421:69   1097281 at 421:85   
+NOTE: There were 8555190 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 1817959 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 9652193 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.82 seconds
+      cpu time            2.12 seconds
+      
+
+
+NOTE: There were 9652193 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 9652193 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2.46 seconds
+      cpu time            4.32 seconds
+      
+
+
+NOTE: There were 9652193 observations read from the data set WORK.SYNTHETIC.
+NOTE: 7083448 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 2568745 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.63 seconds
+      cpu time            3.29 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 13878 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.52 seconds
+      cpu time            0.95 seconds
+      
+
+
+NOTE: There were 13878 observations read from the data set WORK.SYNRATES.
+NOTE: 11227 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 2651 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2568745 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.06 seconds
+      cpu time            1.75 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1097003 at 421:214   
+NOTE: There were 2568745 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 2568745 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.63 seconds
+      cpu time            0.41 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 46102 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.60 seconds
+      cpu time            0.98 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 7295 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 93 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 93 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 38819 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 93 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 38912 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2012 created, with 1429866 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.20 seconds
+      cpu time            2.00 seconds
+      
+
+
+NOTE: There were 45798942 observations read from the data set 
+      OPTIONM.OPPRCD2013.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 24364404 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 21434538 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1:19.56
+      cpu time            1:15.62
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 10455645 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           15.93 seconds
+      cpu time            26.72 seconds
+      
+
+
+NOTE: There were 2057525 observations read from the data set OPTIONM.SECPRD2013.
+NOTE: The data set WORK.STOCK has 2057525 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.59 seconds
+      cpu time            0.50 seconds
+      
+
+
+NOTE: There were 2057525 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2057525 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.55 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1236439 at 421:69   1236439 at 421:85   
+NOTE: There were 10455645 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2057525 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 11691816 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           3.63 seconds
+      cpu time            2.57 seconds
+      
+
+
+NOTE: There were 11691816 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 11691816 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           3.19 seconds
+      cpu time            5.07 seconds
+      
+
+
+NOTE: There were 11691816 observations read from the data set WORK.SYNTHETIC.
+NOTE: 8710119 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 2981697 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.96 seconds
+      cpu time            3.93 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 14300 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.70 seconds
+      cpu time            1.21 seconds
+      
+
+
+NOTE: There were 14300 observations read from the data set WORK.SYNRATES.
+NOTE: 11322 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 2978 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 2981697 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.29 seconds
+      cpu time            2.03 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1236171 at 421:214   
+NOTE: There were 2981697 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 2981697 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.84 seconds
+      cpu time            0.50 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 51273 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.62 seconds
+      cpu time            1.04 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 8237 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 91 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 91 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 43059 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 91 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 43150 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2013 created, with 1704552 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.44 seconds
+      cpu time            2.37 seconds
+      
+
+
+NOTE: There were 70381605 observations read from the data set 
+      OPTIONM.OPPRCD2014.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 35327323 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 35054282 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1:47.72
+      cpu time            1:43.61
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 17613912 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           25.48 seconds
+      cpu time            41.49 seconds
+      
+
+
+NOTE: There were 2168513 observations read from the data set OPTIONM.SECPRD2014.
+NOTE: The data set WORK.STOCK has 2168513 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.62 seconds
+      cpu time            0.50 seconds
+      
+
+
+NOTE: There were 2168513 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2168513 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.58 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1322711 at 421:69   1322711 at 421:85   
+NOTE: There were 17613912 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2168513 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 18936246 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           5.68 seconds
+      cpu time            4.07 seconds
+      
+
+
+NOTE: There were 18936246 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 18936246 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           5.11 seconds
+      cpu time            9.10 seconds
+      
+
+
+NOTE: There were 18936246 observations read from the data set WORK.SYNTHETIC.
+NOTE: 15502499 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 3433747 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           3.44 seconds
+      cpu time            7.14 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 15493 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.72 seconds
+      cpu time            1.30 seconds
+      
+
+
+NOTE: There were 15493 observations read from the data set WORK.SYNRATES.
+NOTE: 11182 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 4311 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 3433747 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.63 seconds
+      cpu time            2.46 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1322334 at 421:214   
+NOTE: There were 3433747 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 3433747 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.89 seconds
+      cpu time            0.57 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 54003 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.82 seconds
+      cpu time            1.32 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 8419 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 80 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 80 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 45613 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 80 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 45693 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2014 created, with 2065010 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.69 seconds
+      cpu time            2.78 seconds
+      
+
+
+NOTE: There were 86892686 observations read from the data set 
+      OPTIONM.OPPRCD2015.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 41776647 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 45116039 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2:05.73
+      cpu time            2:01.96
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 22364833 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           32.18 seconds
+      cpu time            53.37 seconds
+      
+
+
+NOTE: There were 2207296 observations read from the data set OPTIONM.SECPRD2015.
+NOTE: The data set WORK.STOCK has 2207296 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.66 seconds
+      cpu time            0.53 seconds
+      
+
+
+NOTE: There were 2207296 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2207296 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.59 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1366325 at 421:69   1366325 at 421:85   
+NOTE: There were 22364833 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2207296 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 23729549 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           7.02 seconds
+      cpu time            5.07 seconds
+      
+
+
+NOTE: There were 23729549 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 23729549 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           6.28 seconds
+      cpu time            10.53 seconds
+      
+
+
+NOTE: There were 23729549 observations read from the data set WORK.SYNTHETIC.
+NOTE: 20134102 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 3595447 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           3.82 seconds
+      cpu time            8.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 16325 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.73 seconds
+      cpu time            1.34 seconds
+      
+
+
+NOTE: There were 16325 observations read from the data set WORK.SYNRATES.
+NOTE: 11155 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 5170 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 3595447 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.66 seconds
+      cpu time            2.57 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1364716 at 421:214   
+NOTE: There were 3595447 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 3595447 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.91 seconds
+      cpu time            0.60 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 54396 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.84 seconds
+      cpu time            1.38 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 8641 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.04 seconds
+      
+
+
+NOTE: There were 102 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 102 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 45783 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 102 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 45885 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2015 created, with 2180123 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.73 seconds
+      cpu time            2.88 seconds
+      
+
+
+NOTE: There were 88243110 observations read from the data set 
+      OPTIONM.OPPRCD2016.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 43464343 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 44778767 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2:06.30
+      cpu time            2:05.02
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 22113522 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           33.35 seconds
+      cpu time            55.41 seconds
+      
+
+
+NOTE: There were 2133974 observations read from the data set OPTIONM.SECPRD2016.
+NOTE: The data set WORK.STOCK has 2133974 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.63 seconds
+      cpu time            0.53 seconds
+      
+
+
+NOTE: There were 2133974 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2133974 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.56 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1277070 at 421:69   1277070 at 421:85   
+NOTE: There were 22113522 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2133974 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 23386267 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           6.95 seconds
+      cpu time            5.04 seconds
+      
+
+
+NOTE: There were 23386267 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 23386267 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           6.13 seconds
+      cpu time            11.06 seconds
+      
+
+
+NOTE: There were 23386267 observations read from the data set WORK.SYNTHETIC.
+NOTE: 19829464 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 3556803 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           4.25 seconds
+      cpu time            9.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 16836 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.73 seconds
+      cpu time            1.36 seconds
+      
+
+
+NOTE: There were 16836 observations read from the data set WORK.SYNRATES.
+NOTE: 11236 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 5600 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 3556803 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.58 seconds
+      cpu time            2.48 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1272745 at 421:214   
+NOTE: There were 3556803 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 3556803 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.92 seconds
+      cpu time            0.63 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 54934 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.76 seconds
+      cpu time            1.26 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 8293 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.04 seconds
+      
+
+
+NOTE: There were 99 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 99 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 46672 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 99 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 46771 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2016 created, with 2230518 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.80 seconds
+      cpu time            2.96 seconds
+      
+
+
+NOTE: There were 86262026 observations read from the data set 
+      OPTIONM.OPPRCD2017.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 44252889 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 42009137 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2:05.20
+      cpu time            2:02.48
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 21600837 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           32.97 seconds
+      cpu time            53.82 seconds
+      
+
+
+NOTE: There were 2097941 observations read from the data set OPTIONM.SECPRD2017.
+NOTE: The data set WORK.STOCK has 2097941 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.68 seconds
+      cpu time            0.51 seconds
+      
+
+
+NOTE: There were 2097941 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2097941 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.58 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1242363 at 421:69   1242363 at 421:85   
+NOTE: There were 21600837 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2097941 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 22842563 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           6.73 seconds
+      cpu time            4.82 seconds
+      
+
+
+NOTE: There were 22842563 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 22842563 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           5.96 seconds
+      cpu time            11.38 seconds
+      
+
+
+NOTE: There were 22842563 observations read from the data set WORK.SYNTHETIC.
+NOTE: 19282429 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 3560134 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           4.24 seconds
+      cpu time            8.86 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 17577 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.74 seconds
+      cpu time            1.38 seconds
+      
+
+
+NOTE: There were 17577 observations read from the data set WORK.SYNRATES.
+NOTE: 11216 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 6361 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 3560134 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.57 seconds
+      cpu time            2.46 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1241726 at 421:214   
+NOTE: There were 3560134 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 3560134 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.90 seconds
+      cpu time            0.58 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 54045 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.75 seconds
+      cpu time            1.27 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 8033 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.04 seconds
+      
+
+
+NOTE: There were 88 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 88 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 46027 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 88 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 46115 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2017 created, with 2270634 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.84 seconds
+      cpu time            2.99 seconds
+      
+
+
+NOTE: There were 97883328 observations read from the data set 
+      OPTIONM.OPPRCD2018.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 47778501 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 50104827 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2:15.29
+      cpu time            2:13.30
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 28991935 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           40.31 seconds
+      cpu time            1:01.36
+      
+
+
+NOTE: There were 2030527 observations read from the data set OPTIONM.SECPRD2018.
+NOTE: The data set WORK.STOCK has 2030527 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.56 seconds
+      cpu time            0.50 seconds
+      
+
+
+NOTE: There were 2030527 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2030527 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.56 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1173216 at 421:69   1173216 at 421:85   
+NOTE: There were 28991935 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2030527 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 30161678 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           8.81 seconds
+      cpu time            6.33 seconds
+      
+
+
+NOTE: There were 30161678 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 30161678 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           8.28 seconds
+      cpu time            15.90 seconds
+      
+
+
+NOTE: There were 30161678 observations read from the data set WORK.SYNTHETIC.
+NOTE: 26523879 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 3637799 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           4.83 seconds
+      cpu time            10.17 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 17596 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.80 seconds
+      cpu time            1.45 seconds
+      
+
+
+NOTE: There were 17596 observations read from the data set WORK.SYNRATES.
+NOTE: 11198 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 6398 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 3637799 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.40 seconds
+      cpu time            2.56 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1169743 at 421:214   
+NOTE: There were 3637799 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 3637799 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.89 seconds
+      cpu time            0.61 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 53962 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.80 seconds
+      cpu time            1.34 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 7919 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 122 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 122 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 46101 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 122 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 46223 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2018 created, with 2418297 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.82 seconds
+      cpu time            3.06 seconds
+      
+
+
+NOTE: There were 97812550 observations read from the data set 
+      OPTIONM.OPPRCD2019.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 48892679 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 48919871 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2:18.00
+      cpu time            2:16.06
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 28295315 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           36.33 seconds
+      cpu time            57.90 seconds
+      
+
+
+NOTE: There were 2030077 observations read from the data set OPTIONM.SECPRD2019.
+NOTE: The data set WORK.STOCK has 2030077 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.69 seconds
+      cpu time            0.55 seconds
+      
+
+
+NOTE: There were 2030077 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2030077 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.55 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1164383 at 421:69   1164383 at 421:85   
+NOTE: There were 28295315 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2030077 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 29459666 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           8.77 seconds
+      cpu time            6.32 seconds
+      
+
+
+NOTE: There were 29459666 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 29459666 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           7.87 seconds
+      cpu time            13.34 seconds
+      
+
+
+NOTE: There were 29459666 observations read from the data set WORK.SYNTHETIC.
+NOTE: 25797332 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 3662334 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           5.23 seconds
+      cpu time            10.55 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 17802 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.89 seconds
+      cpu time            1.53 seconds
+      
+
+
+NOTE: There were 17802 observations read from the data set WORK.SYNRATES.
+NOTE: 11243 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 6559 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 3662334 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.85 seconds
+      cpu time            2.88 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1164351 at 421:214   
+NOTE: There were 3662334 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 3662334 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.93 seconds
+      cpu time            0.64 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 53316 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.79 seconds
+      cpu time            1.32 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 7570 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.04 seconds
+      
+
+
+NOTE: There were 146 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 146 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 45780 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 146 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 45926 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2019 created, with 2442408 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.84 seconds
+      cpu time            3.02 seconds
+      
+
+
+NOTE: There were 125628681 observations read from the data set 
+      OPTIONM.OPPRCD2020.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 63778956 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 61849725 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2:55.41
+      cpu time            2:51.60
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 39527526 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           56.75 seconds
+      cpu time            1:23.78
+      
+
+
+NOTE: There were 2081108 observations read from the data set OPTIONM.SECPRD2020.
+NOTE: The data set WORK.STOCK has 2081108 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.60 seconds
+      cpu time            0.49 seconds
+      
+
+
+NOTE: There were 2081108 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2081108 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.21 seconds
+      cpu time            0.59 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1164449 at 421:69   1164449 at 421:85   
+NOTE: There were 39527526 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2081108 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 40691048 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           12.22 seconds
+      cpu time            8.60 seconds
+      
+
+
+NOTE: There were 40691048 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 40691048 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           11.80 seconds
+      cpu time            20.50 seconds
+      
+
+
+NOTE: There were 40691048 observations read from the data set WORK.SYNTHETIC.
+NOTE: 36816153 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 3874895 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           7.69 seconds
+      cpu time            15.83 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 18302 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.79 seconds
+      cpu time            1.48 seconds
+      
+
+
+NOTE: There were 18302 observations read from the data set WORK.SYNRATES.
+NOTE: 11424 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 6878 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 3874895 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.90 seconds
+      cpu time            2.91 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1163522 at 421:214   
+NOTE: There were 3874895 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 3874895 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.99 seconds
+      cpu time            0.66 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 55769 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.81 seconds
+      cpu time            1.36 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 8094 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.04 seconds
+      
+
+
+NOTE: There were 146 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 146 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 47744 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 146 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 47890 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2020 created, with 2654919 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.02 seconds
+      cpu time            3.28 seconds
+      
+
+
+NOTE: There were 144842829 observations read from the data set 
+      OPTIONM.OPPRCD2021.
+      WHERE (ss_flag='0') and ((exdate-date)<=90) and cp_flag in ('C', 'P') and 
+      (best_bid>0.05);
+NOTE: The data set WORK.CALLDATA has 74777085 observations and 12 variables.
+NOTE: The data set WORK.PUTDATA has 70065744 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           3:30.60
+      cpu time            3:22.02
+      
+
+NOTE: Table WORK.SYNTHETIC created, with 45185469 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1:17.48
+      cpu time            1:47.92
+      
+
+
+NOTE: There were 2325868 observations read from the data set OPTIONM.SECPRD2021.
+NOTE: The data set WORK.STOCK has 2325868 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.75 seconds
+      cpu time            0.62 seconds
+      
+
+
+NOTE: There were 2325868 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.STOCK has 2325868 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.24 seconds
+      cpu time            0.62 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1233503 at 421:69   1233503 at 421:85   
+NOTE: There were 45185469 observations read from the data set WORK.SYNTHETIC.
+NOTE: There were 2325868 observations read from the data set WORK.STOCK.
+NOTE: The data set WORK.SYNTHETIC has 46384603 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           14.01 seconds
+      cpu time            9.76 seconds
+      
+
+
+NOTE: There were 46384603 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 46384603 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           23.07 seconds
+      cpu time            33.57 seconds
+      
+
+
+NOTE: There were 46384603 observations read from the data set WORK.SYNTHETIC.
+NOTE: 41971375 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNTHETIC has 4413228 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           8.90 seconds
+      cpu time            17.20 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.SYNRATES created, with 17466 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.89 seconds
+      cpu time            1.66 seconds
+      
+
+
+NOTE: There were 17466 observations read from the data set WORK.SYNRATES.
+NOTE: 10730 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SYNRATES has 6736 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.SYNTHETIC created, with 4413228 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.22 seconds
+      cpu time            3.63 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1199134 at 421:214   
+NOTE: There were 4413228 observations read from the data set WORK.SYNTHETIC.
+NOTE: The data set WORK.SYNTHETIC has 4413228 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.21 seconds
+      cpu time            0.74 seconds
+      
+
+NOTE: Table WORK.SYNTHETICNAME created, with 66643 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.92 seconds
+      cpu time            1.56 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.SYNTHETICNAME2 created, with 8765 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+
+NOTE: There were 163 observations read from the data set WORK.SYNTHETICNAME2.
+      WHERE (permno2 not = .) and (nlap=mnlap);
+NOTE: The data set WORK.SYNTHETICNAME2 has 163 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 57919 observations read from the data set WORK.SYNTHETICNAME.
+      WHERE permno not = .;
+NOTE: There were 163 observations read from the data set WORK.SYNTHETICNAME2.
+NOTE: The data set WORK.SYNTHETICNAME has 58082 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.SYNTHETICSTORE2021 created, with 3154068 rows and 12 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.27 seconds
+      cpu time            3.65 seconds
+      
+
+
+NOTE: There were 817369 observations read from the data set 
+      WORK.SYNTHETICSTORE1996.
+NOTE: There were 1174642 observations read from the data set 
+      WORK.SYNTHETICSTORE1997.
+NOTE: There were 1347297 observations read from the data set 
+      WORK.SYNTHETICSTORE1998.
+NOTE: There were 1361359 observations read from the data set 
+      WORK.SYNTHETICSTORE1999.
+NOTE: There were 1233090 observations read from the data set 
+      WORK.SYNTHETICSTORE2000.
+NOTE: There were 1092041 observations read from the data set 
+      WORK.SYNTHETICSTORE2001.
+NOTE: There were 1066919 observations read from the data set 
+      WORK.SYNTHETICSTORE2002.
+NOTE: There were 996022 observations read from the data set 
+      WORK.SYNTHETICSTORE2003.
+NOTE: There were 1086242 observations read from the data set 
+      WORK.SYNTHETICSTORE2004.
+NOTE: There were 1122746 observations read from the data set 
+      WORK.SYNTHETICSTORE2005.
+NOTE: There were 1254503 observations read from the data set 
+      WORK.SYNTHETICSTORE2006.
+NOTE: There were 1397397 observations read from the data set 
+      WORK.SYNTHETICSTORE2007.
+NOTE: There were 1467238 observations read from the data set 
+      WORK.SYNTHETICSTORE2008.
+NOTE: There were 1428918 observations read from the data set 
+      WORK.SYNTHETICSTORE2009.
+NOTE: There were 1435035 observations read from the data set 
+      WORK.SYNTHETICSTORE2010.
+NOTE: There were 1510430 observations read from the data set 
+      WORK.SYNTHETICSTORE2011.
+NOTE: There were 1429866 observations read from the data set 
+      WORK.SYNTHETICSTORE2012.
+NOTE: There were 1704552 observations read from the data set 
+      WORK.SYNTHETICSTORE2013.
+NOTE: There were 2065010 observations read from the data set 
+      WORK.SYNTHETICSTORE2014.
+NOTE: There were 2180123 observations read from the data set 
+      WORK.SYNTHETICSTORE2015.
+NOTE: There were 2230518 observations read from the data set 
+      WORK.SYNTHETICSTORE2016.
+NOTE: There were 2270634 observations read from the data set 
+      WORK.SYNTHETICSTORE2017.
+NOTE: There were 2418297 observations read from the data set 
+      WORK.SYNTHETICSTORE2018.
+NOTE: There were 2442408 observations read from the data set 
+      WORK.SYNTHETICSTORE2019.
+NOTE: There were 2654919 observations read from the data set 
+      WORK.SYNTHETICSTORE2020.
+NOTE: There were 3154068 observations read from the data set 
+      WORK.SYNTHETICSTORE2021.
+NOTE: The data set STORAGE.SYNTHETICDAILY has 42341643 observations and 12 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           10.28 seconds
+      cpu time            5.27 seconds
+      
+
+422        
+423        
+424        
+425        
+426        
+427        
+428        
+429        
+430        
+431        
+432        
+433        
+434        
+435        
+436        
+437        
+438        
+439        
+440        
+441        
+442        
+443        
+444        
+445        
+446        
+447        OPTIONS NOSYNTAXCHECK;
+448        &GRAPHTERM; ;*';*";*/;RUN;QUIT;
+449        ODS HTML5 (ID=WEB) CLOSE;
+450        

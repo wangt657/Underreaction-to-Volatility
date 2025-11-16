@@ -1,0 +1,239 @@
+﻿NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+5          OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+                                              ____________
+                                              36
+WARNING 36-12: SAS option VALIDVARNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+5        ! OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+5        ! VALIDMEMNAME=EXTEND;
+           ____________
+           36
+WARNING 36-12: SAS option VALIDMEMNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+6          
+7          OPTIONS NOSYNTAXCHECK;
+8          DATA _NULL_;
+9          RC=DLGCDIR('/home/ou/wangt657/Underreaction to volatility');
+10         RUN;
+
+NOTE: The current working directory is now "/home/ou/wangt657/Underreaction to 
+      volatility".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+11         OPTIONS NOSYNTAXCHECK;
+12         
+13         FILENAME _HTMLOUT %NRSTR("/home/ou/wangt657/Underreaction to
+13       ! volatility/calculate option returns.html");
+14         
+15         FILENAME _GSFNAME TEMP;
+16         DATA _NULL_;
+17         CALL SYMPUT("GRAPHINIT","");
+18         CALL SYMPUT("GRAPHTERM","");
+19         RC=TSLVL('SASXGOPT','N');
+20         _ERROR_=0;
+21         IF (RC^=' ') THEN DO;
+22         CALL SYMPUT("GRAPHINIT","GOPTIONS RESET=ALL GSFNAME=_GSFNAME;");
+23         CALL SYMPUT("GRAPHTERM","GOPTIONS NOACCESSIBLE;");
+24         END;
+25         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         DATA _NULL_;
+27         RC=SYSPROD("PRODNUM002");
+28         IF (RC^=1) THEN DO;
+29         CALL SYMPUT("GRAPHINIT","");
+30         CALL SYMPUT("GRAPHTERM","");
+31         END;
+32         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         %LET SYSCC=0;
+34         %LET _CLIENTAPP='SAS Studio';
+35         %LET _CLIENTAPPABREV=Studio;
+36         %LET _CLIENTAPPVERSION=3.81;
+37         %LET _CLIENTVERSION=3.81;
+38         %LET _CLIENTMODE=background;
+39         %LET _SASSERVERNAME=%BQUOTE(localhost);
+40         %LET _SASHOSTNAME=%BQUOTE(wrds-sas9-w);
+41         %LET _SASPROGRAMFILEHOST=%BQUOTE(wrds-sas9-w);
+42         %LET _CLIENTUSERID=%BQUOTE(wangt657);
+43         %LET _CLIENTUSERNAME=%BQUOTE(tong wang);
+44         %LET CLIENTMACHINE=%BQUOTE(CAMPUS-VPN-PAT.FW-CORP-BZ.OU.EDU);
+45         %LET _CLIENTMACHINE=%BQUOTE(CAMPUS-VPN-PAT.FW-CORP-BZ.OU.EDU);
+46         %let SASWORKLOCATION="%sysfunc(getoption(work))/";
+47         FILENAME _CWD '.';
+48         DATA _NULL_;
+49         CALL SYMPUT('_SASWORKINGDIR',PATHNAME('_CWD'));
+50         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         FILENAME _CWD;
+NOTE: Fileref _CWD has been deassigned.
+52         
+53         %LET _SASPROGRAMFILE =
+53       ! %NRQUOTE(%NRSTR(/home/ou/wangt657/Underreaction to
+53       ! volatility/calculate option returns.sas));
+54         %LET _EXECENV=SASStudio Background;
+55         %LET _SASWS_ = %BQUOTE(/home/ou/wangt657);
+56         %LET _SASWSTEMP_=%BQUOTE();
+57         ODS LISTING CLOSE;
+58         ODS AUTONAVIGATE OFF;
+59         ODS GRAPHICS ON;
+60         ODS HTML5 (ID=WEB) DEVICE=PNG GPATH="&_SASWSTEMP_" ENCODING=utf8
+60       ! FILE=_HTMLOUT (TITLE='Results: calculate option returns.sas')
+60       ! STYLE=Htmlblue OPTIONS(BITMAP_MODE='INLINE' OUTLINE='ON'
+60       ! SVG_MODE='INLINE'
+60       ! CSS_PREFIX='.ods_9eb38c9e-bd64-43ec-925e-b369ce1f1637'
+60       ! BODY_ID='div_9eb38c9e-bd64-43ec-925e-b369ce1f1637' );
+NOTE: Writing HTML5(WEB) Body file: _HTMLOUT
+61         &GRAPHINIT;
+62         OPTIONS FILELOCKS=( '/' FAIL );
+63         libname storage '/scratch/ou/wangtong';
+NOTE: Libref STORAGE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /scratch/ou/wangtong
+64         %include '/home/ou/wangt657/OptionMetrics/combineoptdata.sas';
+107        %include '/home/ou/wangt657/OptionMetrics/expfridays.sas';
+205        
+206        
+207        %expfridays();
+NOTE: Format DOW has been output.
+
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The data set WORK.CALENDAR has 35046 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 5007 observations read from the data set WORK.CALENDAR.
+      WHERE WEEKDAY(date)=6;
+NOTE: The data set WORK.FRIDAYLIST has 5007 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1151 observations read from the data set WORK.FRIDAYLIST.
+      WHERE ind=3;
+NOTE: The data set WORK.EXPFRIDAYS has 1151 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.TMP created, with 25105 rows and 1 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 25105 observations read from the data set WORK.TMP.
+NOTE: The data set WORK.TMP has 25105 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.EXPFRIDAYS created, with 1151 rows and 6 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.EXPFRIDAYS created, with 1151 rows and 7 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 311 observations read from the data set WORK.EXPFRIDAYS.
+      WHERE expdate>='01JAN1996'D;
+NOTE: The data set WORK.EXPFRIDAYS has 311 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.CALENDAR has been dropped.
+NOTE: Table WORK.FRIDAYLIST has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+208        *%combineoptdata(1996,2020,call,maxterm=2);
+209        *%combineoptdata(1996,2020,put,maxterm=2);
+210        
+211        
+212        proc sql;
+213        create table storage.optdata
+214        as select a.secid, a.date, a.strike, a.expdate,
+214      ! (a.best_bid+a.best_offer)/2 as callprc,
+215        (b.best_bid+b.best_offer)/2 as putprc, a.open_interest as callopen,
+215      ! b.open_interest as putopen,
+216        a.best_offer-a.best_bid as csprd, b.best_offer-b.best_bid as psprd
+217        from storage.calldata(where=(best_bid>.1 and open_interest>0 and
+217      ! best_offer-best_bid<5)) a
+218        inner join storage.putdata(where=(best_bid>.1 and open_interest>0 and
+218      !  best_offer-best_bid<5)) b
+219        on a.secid=b.secid
+220        and a.date=b.date
+221        and a.strike=b.strike
+222        and a.expdate=b.expdate;
+NOTE: Table STORAGE.OPTDATA created, with 88557172 rows and 10 columns.
+
+223        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           4:12:13.60
+      cpu time            4:09:11.06
+      
+
+224        
+225        
+226        
+227        OPTIONS NOSYNTAXCHECK;
+228        &GRAPHTERM; ;*';*";*/;RUN;QUIT;
+229        ODS HTML5 (ID=WEB) CLOSE;
+230        

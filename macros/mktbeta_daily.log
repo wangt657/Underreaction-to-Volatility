@@ -1,0 +1,563 @@
+﻿NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+5          OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+                                              ____________
+                                              36
+WARNING 36-12: SAS option VALIDVARNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+5        ! OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+5        ! VALIDMEMNAME=EXTEND;
+           ____________
+           36
+WARNING 36-12: SAS option VALIDMEMNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+6          
+7          OPTIONS NOSYNTAXCHECK;
+8          DATA _NULL_;
+9          RC=DLGCDIR('/home/ou/wangt657/Underreaction to volatility/macros');
+10         RUN;
+
+NOTE: The current working directory is now "/home/ou/wangt657/Underreaction to 
+      volatility/macros".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+11         OPTIONS NOSYNTAXCHECK;
+12         
+13         FILENAME _HTMLOUT %NRSTR("/home/ou/wangt657/Underreaction to
+13       ! volatility/macros/mktbeta_daily.html");
+14         
+15         FILENAME _GSFNAME TEMP;
+16         DATA _NULL_;
+17         CALL SYMPUT("GRAPHINIT","");
+18         CALL SYMPUT("GRAPHTERM","");
+19         RC=TSLVL('SASXGOPT','N');
+20         _ERROR_=0;
+21         IF (RC^=' ') THEN DO;
+22         CALL SYMPUT("GRAPHINIT","GOPTIONS RESET=ALL GSFNAME=_GSFNAME;");
+23         CALL SYMPUT("GRAPHTERM","GOPTIONS NOACCESSIBLE;");
+24         END;
+25         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         DATA _NULL_;
+27         RC=SYSPROD("PRODNUM002");
+28         IF (RC^=1) THEN DO;
+29         CALL SYMPUT("GRAPHINIT","");
+30         CALL SYMPUT("GRAPHTERM","");
+31         END;
+32         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         %LET SYSCC=0;
+34         %LET _CLIENTAPP='SAS Studio';
+35         %LET _CLIENTAPPABREV=Studio;
+36         %LET _CLIENTAPPVERSION=3.81;
+37         %LET _CLIENTVERSION=3.81;
+38         %LET _CLIENTMODE=background;
+39         %LET _SASSERVERNAME=%BQUOTE(localhost);
+40         %LET _SASHOSTNAME=%BQUOTE(wrds-sas9-w);
+41         %LET _SASPROGRAMFILEHOST=%BQUOTE(wrds-sas9-w);
+42         %LET _CLIENTUSERID=%BQUOTE(wangt657);
+43         %LET _CLIENTUSERNAME=%BQUOTE(tong wang);
+44         %LET
+44       ! CLIENTMACHINE=%BQUOTE(104-7-187-57.LIGHTSPEED.OKCBOK.SBCGLOBAL.NET);
+45         %LET
+45       ! _CLIENTMACHINE=%BQUOTE(104-7-187-57.LIGHTSPEED.OKCBOK.SBCGLOBAL.NET);
+46         %let SASWORKLOCATION="%sysfunc(getoption(work))/";
+47         FILENAME _CWD '.';
+48         DATA _NULL_;
+49         CALL SYMPUT('_SASWORKINGDIR',PATHNAME('_CWD'));
+50         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         FILENAME _CWD;
+NOTE: Fileref _CWD has been deassigned.
+52         
+53         %LET _SASPROGRAMFILE =
+53       ! %NRQUOTE(%NRSTR(/home/ou/wangt657/Underreaction to
+53       ! volatility/macros/mktbeta_daily.sas));
+54         %LET _EXECENV=SASStudio Background;
+55         %LET _SASWS_ = %BQUOTE(/home/ou/wangt657);
+56         %LET _SASWSTEMP_=%BQUOTE();
+57         ODS LISTING CLOSE;
+58         ODS AUTONAVIGATE OFF;
+59         ODS GRAPHICS ON;
+60         ODS HTML5 (ID=WEB) DEVICE=PNG GPATH="&_SASWSTEMP_" ENCODING=utf8
+60       ! FILE=_HTMLOUT (TITLE='Results: mktbeta_daily.sas') STYLE=Htmlblue
+60       ! OPTIONS(BITMAP_MODE='INLINE' OUTLINE='ON' SVG_MODE='INLINE'
+60       ! CSS_PREFIX='.ods_a6ab3c39-3e32-4616-8ca9-4c6682af5718'
+60       ! BODY_ID='div_a6ab3c39-3e32-4616-8ca9-4c6682af5718' );
+NOTE: Writing HTML5(WEB) Body file: _HTMLOUT
+61         &GRAPHINIT;
+62         OPTIONS FILELOCKS=( '/' FAIL );
+63         %macro mktbeta_daily(beginyear, endyear,T=365, NMIN=17, nm=11,
+63       ! term=3);
+64         libname storage '/scratch/ou/wangtong';
+65         ods exclude all;
+66         ods noresults;
+67         
+68         options sasautos=('/wrds/wrdsmacros/', SASAUTOS) MAUTOSOURCE;
+69         
+70         %let beginyear0=%eval(&beginyear-1);
+71         %let START2=01JAN&beginyear0;
+72         %let START=01JAN&beginyear;
+73         %let END  =31DEC&endyear;
+74         
+75         %let sfilter = (exchcd in (1 2 3) and shrcd in (10,11));
+76         %let msfvars = permno date;
+77         %let msevars = exchcd shrcd;
+78         
+79         %crspmerge(s=m,start=&START,
+79       ! end=&END.,sfvars=&msfvars,sevars=&msevars,filters=&sfilter);
+80         
+81         proc sort data=crsp_m; by permno date; run;
+82         
+83         data firstandlastdates;
+84              set crsp_m(keep=permno date);
+85         	 where "&START."D<=date<="&END."D;
+86              by permno date;
+87              retain firstdate;
+88              date=intnx('month', date, 0, 'E');
+89              if first.permno then firstdate=date;
+90              if last.permno then do;
+91                  lastdate=date;
+92         	 output;
+93              end;
+94         	 format firstdate yymmdd10. lastdate yymmdd10.;
+95          run;
+96         
+97           /* Fill in all the month ends between the first and the last date;
+97       ! */
+98         data permnosrankdates(drop=firstdate lastdate rename=(date=rankdate))
+98       ! ;
+99               set firstandlastdates;
+100              date=firstdate;
+101              do while(date<=lastdate);
+102                 output;
+103        	 date=intnx('month', date, 1, 'E');
+104              end;
+105        run;
+106        
+107         /* Obtain all lagged dates for each month end*/
+108        data permnosrankdates(drop=i);
+109             set permnosrankdates;
+110             date=rankdate;
+111             i=1;
+112             do while(i<=&T);
+113                 output;
+114                 date=date-1;
+115        	 i=i+1;
+116             end;
+117        	 format date yymmdd10.;
+118        run;
+119        
+120        proc sql;
+121        delete from permnosrankdates
+122        where intck('month',date,rankdate)>&nm;
+123        quit;
+124        
+125        proc sql;
+126        create table permnosrankdates
+127        as select a.*
+128        from permnosrankdates a, (select date from crsp.dsi where
+128      ! "&START2"d<=date<="&END"d) b
+129        where a.date=b.date;
+130        quit;
+131        
+132        %let msfvars = permno date ret;
+133        
+134        %crspmerge(s=d,start=&START,end=&END,sfvars=&msfvars,sevars=&msevars,
+134      ! filters=&sfilter);
+135        
+136        proc sql;
+137        create table _crsp2
+138        as select a.*, intnx('month',a.date,0,'E') as rankdate, b.mktrf,
+138      ! a.ret-b.rf as exret
+139        from crsp_d(where=(not missing(ret) and ret>=-1)) a left join
+139      ! ff.factors_daily b
+140        on a.date=b.date;
+141        quit;
+142        
+143        
+144        proc sql;
+145        create table permnosrankdates2
+146        as select a.permno, a.rankdate, a.date, b.exret, b.mktrf
+147        from permnosrankdates a , _crsp2 b
+148        where a.permno=b.permno
+149        and a.date=b.date
+150        order by a.permno,a.rankdate;
+151        quit;
+152        
+153        
+154        	proc reg
+154      ! data=permnosrankdates2(where=(intck('month',date,rankdate)<&term))
+154      ! noprint edf tableout outest=mktbeta;
+155        	      model exret=mktrf;
+156        		  by permno rankdate;
+157                      output out=ivol residual=res;		
+158        	run;
+159        	
+160        	proc means data=ivol noprint; by permno rankdate; var res; output
+160      ! out=capmivol std=ivol; run;
+161        	
+162        	data vixbetacoef;
+163        	set mktbeta(where=(_type_="PARMS") keep=permno rankdate mktrf _type_
+163      !  _edf_) ;
+164        	
+165        	run;
+166        	
+167        	data vixbetavar;
+168        	set mktbeta(where=(_type_="STDERR") keep=permno rankdate mktrf
+168      ! _type_) ;
+169        	
+170        	run;
+171        	
+172        	data vixbetavar;
+173        	set vixbetavar;
+174        	mkterr=mktrf**2;
+175        	keep permno rankdate mkterr;
+176        	run;
+177        	
+178        	proc sql;
+179        	create table vixbetacoef
+180        	as select a.*, 1/b.mkterr as mkterr
+181        	from vixbetacoef a left join vixbetavar b
+182        	on a.permno=b.permno
+183        	and a.rankdate=b.rankdate;
+184        	quit;
+185        	
+186        	proc sql;
+187        	create table rankdatelist
+188        	as select distinct rankdate
+189        	from vixbetacoef;
+190        	quit;
+191        	
+192        	proc sql;
+193        	create table rankdatelist
+194        	as select distinct a.rankdate, mean(b.mktrf) as meanmktrf,
+194      ! var(b.mktrf) as varmktrf
+195        	from rankdatelist a left join
+195      ! vixbetacoef(where=(_edf_>=&term.*&NMIN.-3)) b
+196        	on b.rankdate=a.rankdate
+197        	group by a.rankdate;
+198        	quit;
+199        	
+200        	proc sql;
+201        	create table vixbetacoef
+202        	as select a.*,
+203        	b.meanmktrf, 1/b.varmktrf as varmktrf 	
+204        	from vixbetacoef a left join rankdatelist b
+205        	on a.rankdate=b.rankdate;
+206        	quit;
+207        	
+208        	data storage.mktbeta&term.m(keep=rankdate permno mktrf mktbeta nobs)
+208      ! ;
+209        	
+210        	set vixbetacoef;
+211        	where _edf_>=&term.*&NMIN.-3;	
+212        	mktbeta=mktrf*mkterr/(mkterr+varmktrf)+meanmktrf*varmktrf/(mkterr+va
+212      ! rmktrf);
+213        	nobs=_edf_+3;
+214        	run;
+215        	
+216        	
+217        %let sfilter = (exchcd in (1 2 3) and shrcd in (10,11));
+218        %let msfvars = permno date prc shrout;
+219        %let msevars = exchcd shrcd;
+220        
+221        %crspmerge(s=m,start=&START,end=&END,sfvars=&msfvars,sevars=&msevars,
+221      ! filters=&sfilter);
+222        
+223        proc sql;
+224        create table storage.mktbeta&term.m
+225        as select distinct a.*, abs(b.prc*b.shrout) as meone, abs(b.prc) as
+225      ! filterprc, b.exchcd
+226        from storage.mktbeta&term.m a left join (select *,
+226      ! intnx('month',date,0,'E') as monthend from crsp_m) b
+227        on a.permno=b.permno
+228        and a.rankdate=b.monthend;
+229        quit;
+230        
+231        proc sql;
+232        create table storage.mktbeta&term.m
+233        as select a.*, b.ivol, a.mktbeta/b.ivol as spec
+234        from storage.mktbeta&term.m a left join capmivol b
+235        on a.permno=b.permno
+236        and a.rankdate=b.rankdate;
+237        quit;
+238        
+239        ods exclude none;
+240        ods results;
+241        
+242        PROC DATASETS LIB=work NOlist MEMTYPE=view kill;RUN; QUIT;
+243        PROC DATASETS LIB=work NOlist MEMTYPE=data kill;RUN; QUIT;
+244        
+245        %mend;
+246        
+247        %mktbeta_daily(1985, 2019,T=366, NMIN=17, nm=11, term=12);
+NOTE: Libref STORAGE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /scratch/ou/wangtong
+
+#### START. Merging CRSP Stock File (msf) and Event File (mse)
+#### DONE . Dataset crsp_m Created!
+
+
+NOTE: Input data set is already sorted, no sorting done.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 2214641 observations read from the data set WORK.CRSP_M.
+      WHERE (date>='01JAN1985'D and date<='31DEC2019'D);
+NOTE: The data set WORK.FIRSTANDLASTDATES has 20024 observations and 4 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.91 seconds
+      cpu time            0.91 seconds
+      
+
+
+NOTE: There were 20024 observations read from the data set 
+      WORK.FIRSTANDLASTDATES.
+NOTE: The data set WORK.PERMNOSRANKDATES has 2249765 observations and 2 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.64 seconds
+      cpu time            0.65 seconds
+      
+
+
+NOTE: There were 2249765 observations read from the data set 
+      WORK.PERMNOSRANKDATES.
+NOTE: The data set WORK.PERMNOSRANKDATES has 823413990 observations and 3 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           47.38 seconds
+      cpu time            32.32 seconds
+      
+
+NOTE: 1722580 rows were deleted from WORK.PERMNOSRANKDATES.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           7:13.61
+      cpu time            6:50.90
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.PERMNOSRANKDATES created, with 567259367 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2:27.12
+      cpu time            2:15.77
+      
+
+
+#### START. Merging CRSP Stock File (dsf) and Event File (dse)
+#### DONE . Dataset crsp_d Created!
+
+NOTE: Table WORK._CRSP2 created, with 46195883 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           39.75 seconds
+      cpu time            49.65 seconds
+      
+
+NOTE: Table WORK.PERMNOSRANKDATES2 created, with 528576673 rows and 5 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           8:13.18
+      cpu time            9:11.32
+      
+
+
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=17819 Date of Observation=20180531
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77368 Date of Observation=19920229
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=85962 Date of Observation=19980430
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=86804 Date of Observation=19990430
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           26:24.46
+      cpu time            22:54.84
+      
+NOTE: The data set WORK.MKTBETA has 13326330 observations and 13 variables.
+NOTE: The data set WORK.IVOL has 528576673 observations and 6 variables.
+
+
+NOTE: There were 528576673 observations read from the data set WORK.IVOL.
+NOTE: The data set WORK.CAPMIVOL has 2221055 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           2:10.38
+      cpu time            36.82 seconds
+      
+
+
+NOTE: There were 2221055 observations read from the data set WORK.MKTBETA.
+      WHERE _type_='PARMS';
+NOTE: The data set WORK.VIXBETACOEF has 2221055 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           7.99 seconds
+      cpu time            1.03 seconds
+      
+
+
+NOTE: There were 2221055 observations read from the data set WORK.MKTBETA.
+      WHERE _type_='STDERR';
+NOTE: The data set WORK.VIXBETAVAR has 2221055 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.85 seconds
+      cpu time            0.85 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1514 at 247:97   
+NOTE: There were 2221055 observations read from the data set WORK.VIXBETAVAR.
+NOTE: The data set WORK.VIXBETAVAR has 2221055 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.16 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.VIXBETACOEF created, with 2221055 rows and 6 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.29 seconds
+      cpu time            1.90 seconds
+      
+
+NOTE: Table WORK.RANKDATELIST created, with 420 rows and 1 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.31 seconds
+      cpu time            0.58 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.RANKDATELIST created, with 420 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.53 seconds
+      cpu time            0.96 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.VIXBETACOEF created, with 2221055 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.73 seconds
+      cpu time            1.14 seconds
+      
+
+
+NOTE: There were 2021199 observations read from the data set WORK.VIXBETACOEF.
+      WHERE _edf_>=201;
+NOTE: The data set STORAGE.MKTBETA12M has 2021199 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.35 seconds
+      cpu time            0.27 seconds
+      
+
+
+#### START. Merging CRSP Stock File (msf) and Event File (mse)
+#### DONE . Dataset crsp_m Created!
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table STORAGE.MKTBETA12M created, with 2021199 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.45 seconds
+      cpu time            3.77 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table STORAGE.MKTBETA12M created, with 2021199 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.13 seconds
+      cpu time            1.33 seconds
+      
+
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Deleting WORK.CAPMIVOL (memtype=DATA).
+NOTE: Deleting WORK.CRSP_D (memtype=DATA).
+NOTE: Deleting WORK.CRSP_M (memtype=DATA).
+NOTE: Deleting WORK.FIRSTANDLASTDATES (memtype=DATA).
+NOTE: Deleting WORK.IVOL (memtype=DATA).
+NOTE: Deleting WORK.MKTBETA (memtype=DATA).
+NOTE: Deleting WORK.PERMNOSRANKDATES (memtype=DATA).
+NOTE: Deleting WORK.PERMNOSRANKDATES2 (memtype=DATA).
+NOTE: Deleting WORK.RANKDATELIST (memtype=DATA).
+NOTE: Deleting WORK.VIXBETACOEF (memtype=DATA).
+NOTE: Deleting WORK.VIXBETAVAR (memtype=DATA).
+NOTE: Deleting WORK._CRSP2 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           5.50 seconds
+      cpu time            3.48 seconds
+      
+
+248        
+249        
+250        OPTIONS NOSYNTAXCHECK;
+251        &GRAPHTERM; ;*';*";*/;RUN;QUIT;
+252        ODS HTML5 (ID=WEB) CLOSE;
+253        

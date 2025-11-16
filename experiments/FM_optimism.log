@@ -1,0 +1,1815 @@
+﻿NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+5          OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+                                              ____________
+                                              36
+WARNING 36-12: SAS option VALIDVARNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+5        ! OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+5        ! VALIDMEMNAME=EXTEND;
+           ____________
+           36
+WARNING 36-12: SAS option VALIDMEMNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+6          
+7          OPTIONS NOSYNTAXCHECK;
+8          DATA _NULL_;
+9          RC=DLGCDIR('/home/ou/wangt657/Underreaction to
+9        ! volatility/experiments');
+10         RUN;
+
+NOTE: The current working directory is now "/home/ou/wangt657/Underreaction to 
+      volatility/experiments".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+11         OPTIONS NOSYNTAXCHECK;
+12         
+13         FILENAME _HTMLOUT %NRSTR("/home/ou/wangt657/Underreaction to
+13       ! volatility/experiments/FM_optimism.html");
+14         
+15         FILENAME _GSFNAME TEMP;
+16         DATA _NULL_;
+17         CALL SYMPUT("GRAPHINIT","");
+18         CALL SYMPUT("GRAPHTERM","");
+19         RC=TSLVL('SASXGOPT','N');
+20         _ERROR_=0;
+21         IF (RC^=' ') THEN DO;
+22         CALL SYMPUT("GRAPHINIT","GOPTIONS RESET=ALL GSFNAME=_GSFNAME;");
+23         CALL SYMPUT("GRAPHTERM","GOPTIONS NOACCESSIBLE;");
+24         END;
+25         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         DATA _NULL_;
+27         RC=SYSPROD("PRODNUM002");
+28         IF (RC^=1) THEN DO;
+29         CALL SYMPUT("GRAPHINIT","");
+30         CALL SYMPUT("GRAPHTERM","");
+31         END;
+32         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         %LET SYSCC=0;
+34         %LET _CLIENTAPP='SAS Studio';
+35         %LET _CLIENTAPPABREV=Studio;
+36         %LET _CLIENTAPPVERSION=3.81;
+37         %LET _CLIENTVERSION=3.81;
+38         %LET _CLIENTMODE=background;
+39         %LET _SASSERVERNAME=%BQUOTE(localhost);
+40         %LET _SASHOSTNAME=%BQUOTE(wrds-sbd-06-w);
+41         %LET _SASPROGRAMFILEHOST=%BQUOTE(wrds-sbd-06-w);
+42         %LET _CLIENTUSERID=%BQUOTE(wangt657);
+43         %LET _CLIENTUSERNAME=%BQUOTE(tong wang);
+44         %LET CLIENTMACHINE=%BQUOTE(IP-129-15-65-246.WIRELESS-PAT.OU.EDU);
+45         %LET _CLIENTMACHINE=%BQUOTE(IP-129-15-65-246.WIRELESS-PAT.OU.EDU);
+46         %let SASWORKLOCATION="%sysfunc(getoption(work))/";
+47         FILENAME _CWD '.';
+48         DATA _NULL_;
+49         CALL SYMPUT('_SASWORKINGDIR',PATHNAME('_CWD'));
+50         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         FILENAME _CWD;
+NOTE: Fileref _CWD has been deassigned.
+52         
+53         %LET _SASPROGRAMFILE =
+53       ! %NRQUOTE(%NRSTR(/home/ou/wangt657/Underreaction to
+53       ! volatility/experiments/FM_optimism.sas));
+54         %LET _EXECENV=SASStudio Background;
+55         %LET _SASWS_ = %BQUOTE(/home/ou/wangt657);
+56         %LET _SASWSTEMP_=%BQUOTE();
+57         ODS LISTING CLOSE;
+58         ODS AUTONAVIGATE OFF;
+59         ODS GRAPHICS ON;
+60         ODS HTML5 (ID=WEB) DEVICE=PNG GPATH="&_SASWSTEMP_" ENCODING=utf8
+60       ! FILE=_HTMLOUT (TITLE='Results: FM_optimism.sas') STYLE=Htmlblue
+60       ! OPTIONS(BITMAP_MODE='INLINE' OUTLINE='ON' SVG_MODE='INLINE'
+60       ! CSS_PREFIX='.ods_063f7646-db8d-4ec5-bdbf-4d1409507fd7'
+60       ! BODY_ID='div_063f7646-db8d-4ec5-bdbf-4d1409507fd7' );
+NOTE: Writing HTML5(WEB) Body file: _HTMLOUT
+61         &GRAPHINIT;
+62         OPTIONS FILELOCKS=( '/' FAIL );
+63         libname storage '/scratch/ou/wangtong';
+NOTE: Libref STORAGE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /scratch/ou/wangtong
+64         %global workpath;
+65         %let workpath=/home/ou/wangt657/Underreaction to volatility;
+66         
+67         %let beginyear=1986;
+68         %let endyear=2020;
+69         
+70         %include "&workpath/macros/readdata.sas";
+206        %include "&workpath/macros/vixfactor.sas";
+229        %include "&workpath/macros/vixbeta.sas";
+400        %include "&workpath/macros/stockreturns.sas";
+521        
+522        
+523        %readdata;
+
+NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update 
+mode. Temporary parameter values will be saved to WORK.PARMS.PARMS.SLIST.
+524         /*******************************************************************
+524      ! ***
+525         *   PRODUCT:   SAS
+526         *   VERSION:   9.4
+527         *   CREATOR:   External File Interface
+528         *   DATE:      03SEP23
+529         *   DESC:      Generated SAS Datastep Code
+530         *   TEMPLATE SOURCE:  (None Specified.)
+531         ********************************************************************
+531      ! ***/
+532            data STORAGE.SPXRV    ;
+533            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+534            infile '/home/ou/wangt657/Underreaction to
+534      ! volatility/Data/SPX_RV_Clean.csv' delimiter = ',' MISSOVER DSD
+534      ! lrecl=32767 firstobs=2 ;
+535               informat rv5 best32. ;
+536               informat Year best32. ;
+537               informat Month best32. ;
+538               informat Day best32. ;
+539               format rv5 best12. ;
+540               format Year best12. ;
+541               format Month best12. ;
+542               format Day best12. ;
+543            input
+544                        rv5
+545                        Year
+546                        Month
+547                        Day
+548            ;
+549            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR
+549      ! detection macro variable */
+550            run;
+
+NOTE: The infile '/home/ou/wangt657/Underreaction to 
+      volatility/Data/SPX_RV_Clean.csv' is:
+      
+      Filename=/home/ou/wangt657/Underreaction to 
+      volatility/Data/SPX_RV_Clean.csv,
+      Owner Name=wangt657,Group Name=ou,
+      Access Permission=-rw-------,
+      Last Modified=19Jun2022:21:04:12,
+      File Size (bytes)=133979
+
+NOTE: 6486 records were read from the infile '/home/ou/wangt657/Underreaction 
+      to volatility/Data/SPX_RV_Clean.csv'.
+      The minimum record length was 17.
+      The maximum record length was 22.
+NOTE: The data set STORAGE.SPXRV has 6486 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+6486 rows created in STORAGE.SPXRV from /home/ou/wangt657/Underreaction to 
+volatility/Data/SPX_RV_Clean.csv.
+  
+  
+  
+NOTE: STORAGE.SPXRV data set was successfully created.
+NOTE: The data set STORAGE.SPXRV has 6486 observations and 4 variables.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.26 seconds
+      cpu time            0.09 seconds
+      
+
+NOTE: There were 6486 observations read from the data set STORAGE.SPXRV.
+NOTE: The data set STORAGE.SPXRV has 6486 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 6486 observations read from the data set STORAGE.SPXRV.
+NOTE: The data set STORAGE.SPXRV has 6486 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 8823 observations read from the data set CRSP.DSI.
+      WHERE (date>='01JAN1986'D and date<='31DEC2020'D);
+NOTE: The data set WORK.DATES has 8823 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.EOMDATES created, with 420 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table STORAGE.SPXRV created, with 6249 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2528 observations read from the data set FF.FACTORS_DAILY.
+      WHERE (date>='01JAN1986'D and date<'01JAN1996'D);
+NOTE: The data set WORK.RVEARLY has 2528 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 2528 observations read from the data set WORK.RVEARLY.
+NOTE: There were 6249 observations read from the data set STORAGE.SPXRV.
+NOTE: The data set STORAGE.SPXRV has 8777 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update 
+mode. Temporary parameter values will be saved to WORK.PARMS.PARMS.SLIST.
+551         /*******************************************************************
+551      ! ***
+552         *   PRODUCT:   SAS
+553         *   VERSION:   9.4
+554         *   CREATOR:   External File Interface
+555         *   DATE:      03SEP23
+556         *   DESC:      Generated SAS Datastep Code
+557         *   TEMPLATE SOURCE:  (None Specified.)
+558         ********************************************************************
+558      ! ***/
+559            data STORAGE.FF5F    ;
+560            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+561            infile '/home/ou/wangt657/Underreaction to
+561      ! volatility/Data/FF_5factors.csv' delimiter = ',' MISSOVER DSD
+561      ! lrecl=32767 firstobs=2 ;
+562               informat yyyymm best32. ;
+563               informat Mkt_RF best32. ;
+564               informat SMB best32. ;
+565               informat HML best32. ;
+566               informat RMW best32. ;
+567               informat CMA best32. ;
+568               informat RF best32. ;
+569               format yyyymm best12. ;
+570               format Mkt_RF best12. ;
+571               format SMB best12. ;
+572               format HML best12. ;
+573               format RMW best12. ;
+574               format CMA best12. ;
+575               format RF best12. ;
+576            input
+577                        yyyymm
+578                        Mkt_RF
+579                        SMB
+580                        HML
+581                        RMW
+582                        CMA
+583                        RF
+584            ;
+585            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR
+585      ! detection macro variable */
+586            run;
+
+NOTE: The infile '/home/ou/wangt657/Underreaction to 
+      volatility/Data/FF_5factors.csv' is:
+      
+      Filename=/home/ou/wangt657/Underreaction to 
+      volatility/Data/FF_5factors.csv,
+      Owner Name=wangt657,Group Name=ou,
+      Access Permission=-rw-------,
+      Last Modified=04Jan2022:16:49:22,
+      File Size (bytes)=27612
+
+NOTE: 701 records were read from the infile '/home/ou/wangt657/Underreaction to 
+      volatility/Data/FF_5factors.csv'.
+      The minimum record length was 29.
+      The maximum record length was 42.
+NOTE: The data set STORAGE.FF5F has 701 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+701 rows created in STORAGE.FF5F from /home/ou/wangt657/Underreaction to 
+volatility/Data/FF_5factors.csv.
+  
+  
+  
+NOTE: STORAGE.FF5F data set was successfully created.
+NOTE: The data set STORAGE.FF5F has 701 observations and 7 variables.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.06 seconds
+      
+
+
+NOTE: There were 701 observations read from the data set STORAGE.FF5F.
+NOTE: The data set STORAGE.FF5F has 701 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update 
+mode. Temporary parameter values will be saved to WORK.PARMS.PARMS.SLIST.
+587         /*******************************************************************
+587      ! ***
+588         *   PRODUCT:   SAS
+589         *   VERSION:   9.4
+590         *   CREATOR:   External File Interface
+591         *   DATE:      03SEP23
+592         *   DESC:      Generated SAS Datastep Code
+593         *   TEMPLATE SOURCE:  (None Specified.)
+594         ********************************************************************
+594      ! ***/
+595            data STORAGE.VSWAP    ;
+596            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+597            infile '/home/ou/wangt657/Underreaction to
+597      ! volatility/Data/Giglio_VarianceSwap.csv' delimiter = ',' MISSOVER DSD
+597      !  lrecl=32767 firstobs=2 ;
+598               informat VSR best32. ;
+599               informat yyyymm best32. ;
+600               format VSR best12. ;
+601               format yyyymm best12. ;
+602            input
+603                        VSR
+604                        yyyymm
+605            ;
+606            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR
+606      ! detection macro variable */
+607            run;
+
+NOTE: The infile '/home/ou/wangt657/Underreaction to 
+      volatility/Data/Giglio_VarianceSwap.csv' is:
+      
+      Filename=/home/ou/wangt657/Underreaction to 
+      volatility/Data/Giglio_VarianceSwap.csv,
+      Owner Name=wangt657,Group Name=ou,
+      Access Permission=-rw-------,
+      Last Modified=04Jan2022:17:51:24,
+      File Size (bytes)=4419
+
+NOTE: 213 records were read from the infile '/home/ou/wangt657/Underreaction to 
+      volatility/Data/Giglio_VarianceSwap.csv'.
+      The minimum record length was 16.
+      The maximum record length was 19.
+NOTE: The data set STORAGE.VSWAP has 213 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+213 rows created in STORAGE.VSWAP from /home/ou/wangt657/Underreaction to 
+volatility/Data/Giglio_VarianceSwap.csv.
+  
+  
+  
+NOTE: STORAGE.VSWAP data set was successfully created.
+NOTE: The data set STORAGE.VSWAP has 213 observations and 2 variables.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.05 seconds
+      
+
+
+NOTE: There were 213 observations read from the data set STORAGE.VSWAP.
+NOTE: The data set STORAGE.VSWAP has 213 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update 
+mode. Temporary parameter values will be saved to WORK.PARMS.PARMS.SLIST.
+608         /*******************************************************************
+608      ! ***
+609         *   PRODUCT:   SAS
+610         *   VERSION:   9.4
+611         *   CREATOR:   External File Interface
+612         *   DATE:      03SEP23
+613         *   DESC:      Generated SAS Datastep Code
+614         *   TEMPLATE SOURCE:  (None Specified.)
+615         ********************************************************************
+615      ! ***/
+616            data STORAGE.EARLYVIX    ;
+617            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+618            infile '/home/ou/wangt657/Underreaction to
+618      ! volatility/Data/BDBG_vix.csv' delimiter = ',' MISSOVER DSD
+618      ! lrecl=32767 firstobs=2 ;
+619               informat dates best32. ;
+620               informat VIX1 best32. ;
+621               informat VIX6 best32. ;
+622               format dates best12. ;
+623               format VIX1 best12. ;
+624               format VIX6 best12. ;
+625            input
+626                        dates
+627                        VIX1
+628                        VIX6
+629            ;
+630            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR
+630      ! detection macro variable */
+631            run;
+
+NOTE: The infile '/home/ou/wangt657/Underreaction to 
+      volatility/Data/BDBG_vix.csv' is:
+      Filename=/home/ou/wangt657/Underreaction to volatility/Data/BDBG_vix.csv,
+      Owner Name=wangt657,Group Name=ou,
+      Access Permission=-rw-------,
+      Last Modified=05Jan2022:13:12:23,
+      File Size (bytes)=9133
+
+NOTE: 383 records were read from the infile '/home/ou/wangt657/Underreaction to 
+      volatility/Data/BDBG_vix.csv'.
+      The minimum record length was 19.
+      The maximum record length was 22.
+NOTE: The data set STORAGE.EARLYVIX has 383 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+383 rows created in STORAGE.EARLYVIX from /home/ou/wangt657/Underreaction to 
+volatility/Data/BDBG_vix.csv.
+  
+  
+  
+NOTE: STORAGE.EARLYVIX data set was successfully created.
+NOTE: The data set STORAGE.EARLYVIX has 383 observations and 3 variables.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.05 seconds
+      
+
+
+NOTE: There were 383 observations read from the data set STORAGE.EARLYVIX.
+NOTE: The data set STORAGE.EARLYVIX has 383 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update 
+mode. Temporary parameter values will be saved to WORK.PARMS.PARMS.SLIST.
+632         /*******************************************************************
+632      ! ***
+633         *   PRODUCT:   SAS
+634         *   VERSION:   9.4
+635         *   CREATOR:   External File Interface
+636         *   DATE:      03SEP23
+637         *   DESC:      Generated SAS Datastep Code
+638         *   TEMPLATE SOURCE:  (None Specified.)
+639         ********************************************************************
+639      ! ***/
+640            data STORAGE.VRP    ;
+641            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+642            infile '/home/ou/wangt657/Underreaction to
+642      ! volatility/Data/VRPtable.csv' delimiter = ',' MISSOVER DSD
+642      ! lrecl=32767 firstobs=2 ;
+643               informat Year best32. ;
+644               informat Month best32. ;
+645               informat VRP best32. ;
+646               informat EVRP best32. ;
+647               informat IV best32. ;
+648               informat RV best32. ;
+649               informat ERV best32. ;
+650               format Year best12. ;
+651               format Month best12. ;
+652               format VRP best12. ;
+653               format EVRP best12. ;
+654               format IV best12. ;
+655               format RV best12. ;
+656               format ERV best12. ;
+657            input
+658                        Year
+659                        Month
+660                        VRP
+661                        EVRP
+662                        IV
+663                        RV
+664                        ERV
+665            ;
+666            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR
+666      ! detection macro variable */
+667            run;
+
+NOTE: The infile '/home/ou/wangt657/Underreaction to 
+      volatility/Data/VRPtable.csv' is:
+      Filename=/home/ou/wangt657/Underreaction to volatility/Data/VRPtable.csv,
+      Owner Name=wangt657,Group Name=ou,
+      Access Permission=-rw-------,
+      Last Modified=19Dec2021:12:02:53,
+      File Size (bytes)=17215
+
+NOTE: 372 records were read from the infile '/home/ou/wangt657/Underreaction to 
+      volatility/Data/VRPtable.csv'.
+      The minimum record length was 38.
+      The maximum record length was 52.
+NOTE: The data set STORAGE.VRP has 372 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+372 rows created in STORAGE.VRP from /home/ou/wangt657/Underreaction to 
+volatility/Data/VRPtable.csv.
+  
+  
+  
+NOTE: STORAGE.VRP data set was successfully created.
+NOTE: The data set STORAGE.VRP has 372 observations and 7 variables.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.17 seconds
+      cpu time            0.05 seconds
+      
+
+
+NOTE: There were 372 observations read from the data set STORAGE.VRP.
+NOTE: The data set STORAGE.VRP has 372 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 372 observations read from the data set STORAGE.VRP.
+NOTE: The data set STORAGE.VRP has 372 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update 
+mode. Temporary parameter values will be saved to WORK.PARMS.PARMS.SLIST.
+668         /*******************************************************************
+668      ! ***
+669         *   PRODUCT:   SAS
+670         *   VERSION:   9.4
+671         *   CREATOR:   External File Interface
+672         *   DATE:      03SEP23
+673         *   DESC:      Generated SAS Datastep Code
+674         *   TEMPLATE SOURCE:  (None Specified.)
+675         ********************************************************************
+675      ! ***/
+676            data STORAGE.DISAGREE_MACRO    ;
+677            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+678            infile '/home/ou/wangt657/data/Raw/disagree_macro.csv' delimiter
+678      ! = ',' MISSOVER DSD lrecl=32767 firstobs=2 ;
+679               informat date mmddyy10. ;
+680               informat invst_disp best32. ;
+681               informat invst_cons best32. ;
+682               informat ip_disp best32. ;
+683               informat ip_cons best32. ;
+684               informat rgdp_disp best32. ;
+685               informat rgdp_cons best32. ;
+686               informat unemp_disp best32. ;
+687               informat unemp_cons best32. ;
+688               informat avg_disp best32. ;
+689               informat avg_cons best32. ;
+690               informat avg_disp_diff best32. ;
+691               informat avg_cons_diff best32. ;
+692               format date mmddyy10. ;
+693               format invst_disp best12. ;
+694               format invst_cons best12. ;
+695               format ip_disp best12. ;
+696               format ip_cons best12. ;
+697               format rgdp_disp best12. ;
+698               format rgdp_cons best12. ;
+699               format unemp_disp best12. ;
+700               format unemp_cons best12. ;
+701               format avg_disp best12. ;
+702               format avg_cons best12. ;
+703               format avg_disp_diff best12. ;
+704               format avg_cons_diff best12. ;
+705            input
+706                        date
+707                        invst_disp
+708                        invst_cons
+709                        ip_disp
+710                        ip_cons
+711                        rgdp_disp
+712                        rgdp_cons
+713                        unemp_disp
+714                        unemp_cons
+715                        avg_disp
+716                        avg_cons
+717                        avg_disp_diff
+718                        avg_cons_diff
+719            ;
+720            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR
+720      ! detection macro variable */
+721            run;
+
+NOTE: The infile '/home/ou/wangt657/data/Raw/disagree_macro.csv' is:
+      Filename=/home/ou/wangt657/data/Raw/disagree_macro.csv,
+      Owner Name=wangt657,Group Name=ou,
+      Access Permission=-rw-------,
+      Last Modified=26Mar2022:22:59:41,
+      File Size (bytes)=56590
+
+NOTE: 366 records were read from the infile 
+      '/home/ou/wangt657/data/Raw/disagree_macro.csv'.
+      The minimum record length was 128.
+      The maximum record length was 159.
+NOTE: The data set STORAGE.DISAGREE_MACRO has 366 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+366 rows created in STORAGE.DISAGREE_MACRO from 
+/home/ou/wangt657/data/Raw/disagree_macro.csv.
+  
+  
+  
+NOTE: STORAGE.DISAGREE_MACRO data set was successfully created.
+NOTE: The data set STORAGE.DISAGREE_MACRO has 366 observations and 13 variables.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.06 seconds
+      
+
+
+NOTE: The import data set has 430 observations and 2 variables.
+NOTE: STORAGE.RA_BEX data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 430 observations read from the data set STORAGE.RA_BEX.
+NOTE: The data set STORAGE.RA_BEX has 430 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update 
+mode. Temporary parameter values will be saved to WORK.PARMS.PARMS.SLIST.
+722         /*******************************************************************
+722      ! ***
+723         *   PRODUCT:   SAS
+724         *   VERSION:   9.4
+725         *   CREATOR:   External File Interface
+726         *   DATE:      03SEP23
+727         *   DESC:      Generated SAS Datastep Code
+728         *   TEMPLATE SOURCE:  (None Specified.)
+729         ********************************************************************
+729      ! ***/
+730            data STORAGE.FF49IND    ;
+731            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+732            infile
+732      ! '/home/ou/wangt657/data/Raw/49_Industry_Portfolios_Daily.csv'
+732      ! delimiter = ',' MISSOVER DSD lrecl=32767 firstobs=2 ;
+733               informat yyyymmdd best32. ;
+734               informat Agric best32. ;
+735               informat Food best32. ;
+736               informat Soda best32. ;
+737               informat Beer best32. ;
+738               informat Smoke best32. ;
+739               informat Toys best32. ;
+740               informat Fun best32. ;
+741               informat Books best32. ;
+742               informat Hshld best32. ;
+743               informat Clths best32. ;
+744               informat Hlth best32. ;
+745               informat MedEq best32. ;
+746               informat Drugs best32. ;
+747               informat Chems best32. ;
+748               informat Rubbr best32. ;
+749               informat Txtls best32. ;
+750               informat BldMt best32. ;
+751               informat Cnstr best32. ;
+752               informat Steel best32. ;
+753               informat FabPr best32. ;
+754               informat Mach best32. ;
+755               informat ElcEq best32. ;
+756               informat Autos best32. ;
+757               informat Aero best32. ;
+758               informat Ships best32. ;
+759               informat Guns best32. ;
+760               informat Gold best32. ;
+761               informat Mines best32. ;
+762               informat Coal best32. ;
+763               informat Oil best32. ;
+764               informat Util best32. ;
+765               informat Telcm best32. ;
+766               informat PerSv best32. ;
+767               informat BusSv best32. ;
+768               informat Hardw best32. ;
+769               informat Softw best32. ;
+770               informat Chips best32. ;
+771               informat LabEq best32. ;
+772               informat Paper best32. ;
+773               informat Boxes best32. ;
+774               informat Trans best32. ;
+775               informat Whlsl best32. ;
+776               informat Rtail best32. ;
+777               informat Meals best32. ;
+778               informat Banks best32. ;
+779               informat Insur best32. ;
+780               informat RlEst best32. ;
+781               informat Fin best32. ;
+782               informat Other best32. ;
+783               format yyyymmdd best12. ;
+784               format Agric best12. ;
+785               format Food best12. ;
+786               format Soda best12. ;
+787               format Beer best12. ;
+788               format Smoke best12. ;
+789               format Toys best12. ;
+790               format Fun best12. ;
+791               format Books best12. ;
+792               format Hshld best12. ;
+793               format Clths best12. ;
+794               format Hlth best12. ;
+795               format MedEq best12. ;
+796               format Drugs best12. ;
+797               format Chems best12. ;
+798               format Rubbr best12. ;
+799               format Txtls best12. ;
+800               format BldMt best12. ;
+801               format Cnstr best12. ;
+802               format Steel best12. ;
+803               format FabPr best12. ;
+804               format Mach best12. ;
+805               format ElcEq best12. ;
+806               format Autos best12. ;
+807               format Aero best12. ;
+808               format Ships best12. ;
+809               format Guns best12. ;
+810               format Gold best12. ;
+811               format Mines best12. ;
+812               format Coal best12. ;
+813               format Oil best12. ;
+814               format Util best12. ;
+815               format Telcm best12. ;
+816               format PerSv best12. ;
+817               format BusSv best12. ;
+818               format Hardw best12. ;
+819               format Softw best12. ;
+820               format Chips best12. ;
+821               format LabEq best12. ;
+822               format Paper best12. ;
+823               format Boxes best12. ;
+824               format Trans best12. ;
+825               format Whlsl best12. ;
+826               format Rtail best12. ;
+827               format Meals best12. ;
+828               format Banks best12. ;
+829               format Insur best12. ;
+830               format RlEst best12. ;
+831               format Fin best12. ;
+832               format Other best12. ;
+833            input
+834                        yyyymmdd
+835                        Agric
+836                        Food
+837                        Soda
+838                        Beer
+839                        Smoke
+840                        Toys
+841                        Fun
+842                        Books
+843                        Hshld
+844                        Clths
+845                        Hlth
+846                        MedEq
+847                        Drugs
+848                        Chems
+849                        Rubbr
+850                        Txtls
+851                        BldMt
+852                        Cnstr
+853                        Steel
+854                        FabPr
+855                        Mach
+856                        ElcEq
+857                        Autos
+858                        Aero
+859                        Ships
+860                        Guns
+861                        Gold
+862                        Mines
+863                        Coal
+864                        Oil
+865                        Util
+866                        Telcm
+867                        PerSv
+868                        BusSv
+869                        Hardw
+870                        Softw
+871                        Chips
+872                        LabEq
+873                        Paper
+874                        Boxes
+875                        Trans
+876                        Whlsl
+877                        Rtail
+878                        Meals
+879                        Banks
+880                        Insur
+881                        RlEst
+882                        Fin
+883                        Other
+884            ;
+885            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR
+885      ! detection macro variable */
+886            run;
+
+NOTE: The infile '/home/ou/wangt657/data/Raw/49_Industry_Portfolios_Daily.csv' 
+      is:
+      Filename=/home/ou/wangt657/data/Raw/49_Industry_Portfolios_Daily.csv,
+      Owner Name=wangt657,Group Name=ou,
+      Access Permission=-rw-------,
+      Last Modified=20May2023:02:18:14,
+      File Size (bytes)=7030616
+
+NOTE: 25461 records were read from the infile 
+      '/home/ou/wangt657/data/Raw/49_Industry_Portfolios_Daily.csv'.
+      The minimum record length was 236.
+      The maximum record length was 338.
+NOTE: The data set STORAGE.FF49IND has 25461 observations and 50 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.53 seconds
+      cpu time            0.08 seconds
+      
+
+25461 rows created in STORAGE.FF49IND from 
+/home/ou/wangt657/data/Raw/49_Industry_Portfolios_Daily.csv.
+  
+  
+  
+NOTE: STORAGE.FF49IND data set was successfully created.
+NOTE: The data set STORAGE.FF49IND has 25461 observations and 50 variables.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.71 seconds
+      cpu time            0.16 seconds
+      
+
+
+NOTE: There were 25461 observations read from the data set STORAGE.FF49IND.
+NOTE: The data set STORAGE.FF49IND has 25461 observations and 51 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 25461 observations read from the data set STORAGE.FF49IND.
+NOTE: The data set STORAGE.FF49IND has 1180403 observations and 3 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.27 seconds
+      cpu time            0.16 seconds
+      
+
+NOTE: Deleting WORK.DATES (memtype=DATA).
+NOTE: Deleting WORK.EOMDATES (memtype=DATA).
+NOTE: Deleting WORK.RVEARLY (memtype=DATA).
+
+
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+887        %vixfactor(&beginyear, &endyear);
+NOTE: Table STORAGE.VIXFACTORDAY1 created, with 8823 rows and 5 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1020 at 887:132   19 at 887:151     
+NOTE: There were 8823 observations read from the data set STORAGE.VIXFACTORDAY1.
+NOTE: The data set STORAGE.VIXFACTORDAY1 has 8823 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+888        %vixbeta(&beginyear, &endyear);
+
+#### START. Merging CRSP Stock File (dsf) and Event File (dse)
+#### DONE . Dataset crsp_d Created!
+
+NOTE: Table WORK._CRSP2 created, with 45665271 rows and 9 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           36.38 seconds
+      cpu time            48.12 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 888:221   
+NOTE: There were 8823 observations read from the data set STORAGE.VIXFACTORDAY1.
+NOTE: The data set WORK.VIX has 8823 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 8823 observations read from the data set WORK.VIX.
+NOTE: The data set WORK.VIX has 8823 observations and 13 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 8823 observations read from the data set WORK.VIX.
+NOTE: The data set WORK.VIXCOUNT has 421 observations and 4 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK._CRSP2 created, with 45665271 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           11.62 seconds
+      cpu time            11.41 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      21901 at 888:181   21901 at 888:204   
+NOTE: There were 45665271 observations read from the data set WORK._CRSP2.
+NOTE: The data set WORK._CRSP2 has 45665271 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           7.70 seconds
+      cpu time            7.44 seconds
+      
+
+
+NOTE: There were 45665271 observations read from the data set WORK._CRSP2.
+NOTE: The data set WORK._CRSP2 has 45665271 observations and 14 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           16.72 seconds
+      cpu time            38.40 seconds
+      
+
+
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11545 rankdate=15371
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=13858 rankdate=20300
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=17819 rankdate=21335
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=72055 rankdate=10988
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76085 rankdate=17256
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77368 rankdate=11747
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77461 rankdate=19782
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=82465 rankdate=10988
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=83152 rankdate=20057
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=85962 rankdate=13999
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=86804 rankdate=14364
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87065 rankdate=15095
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90110 rankdate=20361
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90137 rankdate=17928
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90459 rankdate=17197
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           1:24.07
+      cpu time            1:23.79
+      
+NOTE: The data set STORAGE.VIXBETA has 2187949 observations and 14 variables.
+
+
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11545 rankdate=15371
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=13858 rankdate=20300
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=17819 rankdate=21335
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=72055 rankdate=10988
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76085 rankdate=17256
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77368 rankdate=11747
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77461 rankdate=19782
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=82465 rankdate=10988
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=83152 rankdate=20057
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=85962 rankdate=13999
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=86804 rankdate=14364
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87065 rankdate=15095
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90110 rankdate=20361
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90137 rankdate=17928
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90459 rankdate=17197
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           1:19.46
+      cpu time            1:19.29
+      
+NOTE: The data set WORK.VIXBETAJOINT has 2187949 observations and 15 variables.
+
+
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=10233 rankdate=9527
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11545 rankdate=15371
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=13858 rankdate=20300
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=17819 rankdate=21335
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=72055 rankdate=10988
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76085 rankdate=17256
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77368 rankdate=11747
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77461 rankdate=19782
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=82465 rankdate=10988
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=83152 rankdate=20057
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=85962 rankdate=13999
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=86804 rankdate=14364
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87065 rankdate=15095
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90110 rankdate=20361
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90137 rankdate=17928
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90459 rankdate=17197
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           1:14.93
+      cpu time            1:14.75
+      
+NOTE: The data set WORK.MKTBETA has 2187954 observations and 13 variables.
+
+
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11545 rankdate=15371
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=13858 rankdate=20300
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=17819 rankdate=21335
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=72055 rankdate=10988
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76085 rankdate=17256
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77368 rankdate=11747
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77461 rankdate=19782
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=82465 rankdate=10988
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=83152 rankdate=20057
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=85962 rankdate=13999
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=86804 rankdate=14364
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87065 rankdate=15095
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90110 rankdate=20361
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90137 rankdate=17928
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90459 rankdate=17197
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           1:19.75
+      cpu time            1:19.58
+      
+NOTE: The data set WORK.VIXBETASINGLE has 2187949 observations and 13 variables.
+
+
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11545 rankdate=15371
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=13858 rankdate=20300
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=17819 rankdate=21335
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=72055 rankdate=10988
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76085 rankdate=17256
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77368 rankdate=11747
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77461 rankdate=19782
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=82465 rankdate=10988
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=83152 rankdate=20057
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=85962 rankdate=13999
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=86804 rankdate=14364
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87065 rankdate=15095
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90110 rankdate=20361
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90137 rankdate=17928
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90459 rankdate=17197
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           1:22.78
+      cpu time            1:22.59
+      
+NOTE: The data set WORK.VIXBETA3F has 2187949 observations and 15 variables.
+
+
+WARNING: The range of variable mktrfsc is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=10153 rankdate=10592
+WARNING: The range of variable mktrfsc is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=10617 rankdate=10592
+WARNING: The range of variable mktrfsc is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11487 rankdate=10592
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11545 rankdate=15371
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=13858 rankdate=20300
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=17819 rankdate=21335
+WARNING: The range of variable dvixsc is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=24118 rankdate=9708
+WARNING: The range of variable dvixsc is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=63547 rankdate=9708
+WARNING: The range of variable mktrfsc is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=71933 rankdate=10592
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=72055 rankdate=10988
+WARNING: The range of variable dvixsc is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=75599 rankdate=9708
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76085 rankdate=17256
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77368 rankdate=11747
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77461 rankdate=19782
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=82465 rankdate=10988
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=83152 rankdate=20057
+WARNING: The range of variable dvixsc is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=84335 rankdate=14975
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=85962 rankdate=13999
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=86804 rankdate=14364
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87065 rankdate=15095
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90110 rankdate=20361
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90137 rankdate=17928
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90459 rankdate=17197
+WARNING: The range of variable dvixsc is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=92317 rankdate=18627
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           1:38.38
+      cpu time            1:38.15
+      
+NOTE: The data set WORK.VIXBETA3FSC has 2187949 observations and 15 variables.
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table STORAGE.VIXBETA created, with 2187949 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           6.00 seconds
+      cpu time            2.78 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table STORAGE.VIXBETA created, with 2187949 rows and 16 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           4.62 seconds
+      cpu time            1.67 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table STORAGE.VIXBETA created, with 2187949 rows and 19 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           8.20 seconds
+      cpu time            1.82 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table STORAGE.VIXBETA created, with 2187949 rows and 22 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           6.01 seconds
+      cpu time            1.80 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table STORAGE.VIXBETA created, with 2187949 rows and 25 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           5.38 seconds
+      cpu time            1.97 seconds
+      
+
+
+NOTE: There were 2158607 observations read from the data set STORAGE.VIXBETA.
+      WHERE _edf_>=14;
+NOTE: The data set STORAGE.VIXBETA has 2158607 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           3.96 seconds
+      cpu time            0.69 seconds
+      
+
+
+#### START. Merging CRSP Stock File (msf) and Event File (mse)
+#### DONE . Dataset crsp_m Created!
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table STORAGE.VIXBETA created, with 2158607 rows and 17 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           4.87 seconds
+      cpu time            5.14 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table STORAGE.VIXBETA created, with 2158607 rows and 19 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.94 seconds
+      cpu time            1.87 seconds
+      
+
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Deleting WORK.CRSP_D (memtype=DATA).
+NOTE: Deleting WORK.CRSP_M (memtype=DATA).
+NOTE: Deleting WORK.MKTBETA (memtype=DATA).
+NOTE: Deleting WORK.VIX (memtype=DATA).
+NOTE: Deleting WORK.VIXBETA3F (memtype=DATA).
+NOTE: Deleting WORK.VIXBETA3FSC (memtype=DATA).
+NOTE: Deleting WORK.VIXBETAJOINT (memtype=DATA).
+NOTE: Deleting WORK.VIXBETASINGLE (memtype=DATA).
+NOTE: Deleting WORK.VIXCOUNT (memtype=DATA).
+NOTE: Deleting WORK._CRSP2 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           1.11 seconds
+      cpu time            1.11 seconds
+      
+
+889        %stockreturns(0, 1, &beginyear, &endyear);
+
+#### START. Merging CRSP Stock File (msf) and Event File (mse)
+WARNING: The variable lag_dlret in the DROP, KEEP, or RENAME list has never 
+         been referenced.
+WARNING: The variable lag_dlstcd in the DROP, KEEP, or RENAME list has never 
+         been referenced.
+#### DONE . Dataset crsp_m Created!
+
+NOTE: There were 3257065 observations read from the data set WORK.CRSP_M.
+NOTE: The data set WORK.CRSP_M has 3257065 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.38 seconds
+      cpu time            0.38 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      18505 at 5725:144   18505 at 5725:152   
+NOTE: There were 3161079 observations read from the data set WORK.CRSP_M.
+      WHERE (not MISSING(ret2)) or (not MISSING(dlret));
+NOTE: The data set WORK.CRSP_M has 3161079 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.45 seconds
+      cpu time            2.44 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.CRSP_M created, with 3161079 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.70 seconds
+      cpu time            2.84 seconds
+      
+
+NOTE: Invalid (or missing) arguments to the INTNX function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the INTCK function have caused the 
+      function to return a missing value.
+NOTE: Table STORAGE.MSFRET created, with 25059992 rows and 6 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2:21.25
+      cpu time            2:26.10
+      
+
+
+
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Deleting WORK.CRSP_M (memtype=DATA).
+
+
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.03 seconds
+      
+
+890        OPTIONS NOSYNTAXCHECK;
+891        &GRAPHTERM; ;*';*";*/;RUN;QUIT;
+892        ODS HTML5 (ID=WEB) CLOSE;
+893        

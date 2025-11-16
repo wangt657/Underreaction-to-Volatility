@@ -1,0 +1,550 @@
+﻿NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+5          OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+                                              ____________
+                                              36
+WARNING 36-12: SAS option VALIDVARNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+5        ! OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+5        ! VALIDMEMNAME=EXTEND;
+           ____________
+           36
+WARNING 36-12: SAS option VALIDMEMNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+6          
+7          OPTIONS NOSYNTAXCHECK;
+8          DATA _NULL_;
+9          RC=DLGCDIR('/home/ou/wangt657/Underreaction to
+9        ! volatility/experiments');
+10         RUN;
+
+NOTE: The current working directory is now "/home/ou/wangt657/Underreaction to 
+      volatility/experiments".
+NOTE: DATA statement used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.01 seconds
+      
+
+11         OPTIONS NOSYNTAXCHECK;
+12         
+13         FILENAME _HTMLOUT %NRSTR("/home/ou/wangt657/Underreaction to
+13       ! volatility/experiments/test_shell.html");
+14         
+15         FILENAME _GSFNAME TEMP;
+16         DATA _NULL_;
+17         CALL SYMPUT("GRAPHINIT","");
+18         CALL SYMPUT("GRAPHTERM","");
+19         RC=TSLVL('SASXGOPT','N');
+20         _ERROR_=0;
+21         IF (RC^=' ') THEN DO;
+22         CALL SYMPUT("GRAPHINIT","GOPTIONS RESET=ALL GSFNAME=_GSFNAME;");
+23         CALL SYMPUT("GRAPHTERM","GOPTIONS NOACCESSIBLE;");
+24         END;
+25         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.00 seconds
+      
+
+26         DATA _NULL_;
+27         RC=SYSPROD("PRODNUM002");
+28         IF (RC^=1) THEN DO;
+29         CALL SYMPUT("GRAPHINIT","");
+30         CALL SYMPUT("GRAPHTERM","");
+31         END;
+32         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.00 seconds
+      
+
+33         %LET SYSCC=0;
+34         %LET _CLIENTAPP='SAS Studio';
+35         %LET _CLIENTAPPABREV=Studio;
+36         %LET _CLIENTAPPVERSION=3.81;
+37         %LET _CLIENTVERSION=3.81;
+38         %LET _CLIENTMODE=background;
+39         %LET _SASSERVERNAME=%BQUOTE(localhost);
+40         %LET _SASHOSTNAME=%BQUOTE(wrds-sbd-06-w);
+41         %LET _SASPROGRAMFILEHOST=%BQUOTE(wrds-sbd-06-w);
+42         %LET _CLIENTUSERID=%BQUOTE(wangt657);
+43         %LET _CLIENTUSERNAME=%BQUOTE(tong wang);
+44         %LET CLIENTMACHINE=%BQUOTE(IP-129-15-65-246.WIRELESS-PAT.OU.EDU);
+45         %LET _CLIENTMACHINE=%BQUOTE(IP-129-15-65-246.WIRELESS-PAT.OU.EDU);
+46         %let SASWORKLOCATION="%sysfunc(getoption(work))/";
+47         FILENAME _CWD '.';
+48         DATA _NULL_;
+49         CALL SYMPUT('_SASWORKINGDIR',PATHNAME('_CWD'));
+50         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         FILENAME _CWD;
+NOTE: Fileref _CWD has been deassigned.
+52         
+53         %LET _SASPROGRAMFILE =
+53       ! %NRQUOTE(%NRSTR(/home/ou/wangt657/Underreaction to
+53       ! volatility/experiments/test_shell.sas));
+54         %LET _EXECENV=SASStudio Background;
+55         %LET _SASWS_ = %BQUOTE(/home/ou/wangt657);
+56         %LET _SASWSTEMP_=%BQUOTE();
+57         ODS LISTING CLOSE;
+58         ODS AUTONAVIGATE OFF;
+59         ODS GRAPHICS ON;
+60         ODS HTML5 (ID=WEB) DEVICE=PNG GPATH="&_SASWSTEMP_" ENCODING=utf8
+60       ! FILE=_HTMLOUT (TITLE='Results: test_shell.sas') STYLE=Htmlblue
+60       ! OPTIONS(BITMAP_MODE='INLINE' OUTLINE='ON' SVG_MODE='INLINE'
+60       ! CSS_PREFIX='.ods_363eadb7-268a-4d1c-b262-f5e7b1ecca63'
+60       ! BODY_ID='div_363eadb7-268a-4d1c-b262-f5e7b1ecca63' );
+NOTE: Writing HTML5(WEB) Body file: _HTMLOUT
+61         &GRAPHINIT;
+62         OPTIONS FILELOCKS=( '/' FAIL );
+63         libname storage '/scratch/ou/wangtong';
+NOTE: Libref STORAGE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /scratch/ou/wangtong
+64         %global workpath;
+65         %let workpath=/home/ou/wangt657/Underreaction to volatility;
+66         
+67         
+68         options sasautos=('/wrds/wrdsmacros/', SASAUTOS) MAUTOSOURCE;
+69         
+70         %let START=01JAN1984;
+71         %let END  =31DEC2020;
+72         %let sfilter = (exchcd in (1 2 3) and shrcd in (10,11));
+73         %let msfvars = permno date ret;
+74         %let msevars = exchcd shrcd ;
+75         
+76         %crspmerge(s=m,start=&START,end=&END,sfvars=&msfvars,sevars=&msevars,
+76       ! filters=&sfilter);
+
+#### START. Merging CRSP Stock File (msf) and Event File (mse)
+#### DONE . Dataset crsp_m Created!
+
+77         
+78         proc sql;
+79         create table crsp_mreg
+80         as select a.permno, intnx('month',a.date,0,'E') as rankdate, b.ret,
+80       ! intnx('month',b.date,0,'E') as monthend
+81         from crsp_m(where=(exchcd in (1 2 3) and shrcd in (10,11))) a left
+81       ! join crsp_m(keep=permno date ret) b
+82         on a.permno=b.permno
+83         and 0<=intck('month',b.date,a.date)<=11;
+NOTE: Table WORK.CRSP_MREG created, with 26530110 rows and 4 columns.
+
+84         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2:28.59
+      cpu time            2:28.21
+      
+
+85         
+86         data mktret;
+87         set ff.factors_monthly;
+88         where date>'1jan1984'd;
+89         monthend=intnx('month',date,0,'E');
+90         keep monthend mktrf;
+91         run;
+
+NOTE: There were 474 observations read from the data set FF.FACTORS_MONTHLY.
+      WHERE date>'01JAN1984'D;
+NOTE: The data set WORK.MKTRET has 474 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.28 seconds
+      cpu time            0.00 seconds
+      
+
+92         
+93         proc sql;
+94         create table crsp_mreg
+95         as select a.*, b.mktrf
+96         from crsp_mreg a left join mktret b
+97         on a.monthend=b.monthend;
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.CRSP_MREG created, with 26530110 rows and 5 columns.
+
+98         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           6.41 seconds
+      cpu time            12.33 seconds
+      
+
+99         
+100        proc sort data=crsp_mreg; by permno rankdate; run;
+
+NOTE: There were 26530110 observations read from the data set WORK.CRSP_MREG.
+NOTE: The data set WORK.CRSP_MREG has 26530110 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           4.70 seconds
+      cpu time            12.05 seconds
+      
+
+101        
+102        proc reg data=crsp_mreg(where=(rankdate>'1jan1985'd and not
+102      ! missing(ret))) outest=storage.mktbetam noprint;
+103        by permno rankdate;
+104        model ret=mktrf;
+105        run;
+
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=10078 rankdate=9647
+WARNING: The range of variable mktrf is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11161 rankdate=15948
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11477 rankdate=10439
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=12922 rankdate=18900
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=14421 rankdate=19843
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=15538 rankdate=20361
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=19137 rankdate=21974
+WARNING: The range of variable mktrf is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=33567 rankdate=15948
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=75222 rankdate=9920
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=75494 rankdate=9616
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76703 rankdate=11565
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=82523 rankdate=13148
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=82591 rankdate=13179
+WARNING: The range of variable mktrf is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=83139 rankdate=15948
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=83959 rankdate=13483
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=84115 rankdate=13514
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=84805 rankdate=13726
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=84817 rankdate=13726
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88632 rankdate=14944
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=89715 rankdate=15886
+WARNING: The range of variable mktrf is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=89752 rankdate=15948
+WARNING: The range of variable mktrf is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=89753 rankdate=15948
+WARNING: The range of variable mktrf is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=89754 rankdate=15948
+WARNING: The range of variable mktrf is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=89756 rankdate=15948
+WARNING: The range of variable mktrf is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=89757 rankdate=15948
+WARNING: The range of variable mktrf is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=89758 rankdate=15948
+WARNING: The range of variable mktrf is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=89761 rankdate=15948
+WARNING: The range of variable mktrf is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=89767 rankdate=15948
+WARNING: The range of variable mktrf is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=89769 rankdate=15948
+WARNING: The range of variable mktrf is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=89770 rankdate=15948
+WARNING: The range of variable mktrf is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=89775 rankdate=15948
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90949 rankdate=16801
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=91669 rankdate=17225
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=92475 rankdate=17591
+WARNING: The range of variable RET is so small relative to its mean that there 
+         may be loss of accuracy in the computations. You may need to rescale 
+         the variable to have a larger value of RANGE/abs(MEAN), for example, 
+         by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=92596 rankdate=17683
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           1:12.35
+      cpu time            1:10.74
+      
+NOTE: The data set STORAGE.MKTBETAM has 2242193 observations and 9 variables.
+
+106        
+107        
+108        %include "&workpath/macros/dimsonbeta.sas";
+246        
+247        %dimsonbeta;
+
+#### START. Merging CRSP Stock File (msf) and Event File (mse)
+#### DONE . Dataset crsp_m Created!
+
+
+NOTE: There were 2258147 observations read from the data set WORK.CRSP_M.
+      WHERE (date>='01JAN1985'D and date<='31DEC2020'D);
+NOTE: The data set WORK.FIRSTANDLASTDATES has 20344 observations and 4 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.06 seconds
+      cpu time            0.96 seconds
+      
+
+
+NOTE: There were 20344 observations read from the data set 
+      WORK.FIRSTANDLASTDATES.
+NOTE: The data set WORK.PERMNOSRANKDATES has 2294725 observations and 2 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.82 seconds
+      cpu time            0.77 seconds
+      
+
+
+NOTE: There were 2294725 observations read from the data set 
+      WORK.PERMNOSRANKDATES.
+NOTE: The data set WORK.PERMNOSRANKDATES has 826101000 observations and 3 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           38.95 seconds
+      cpu time            36.52 seconds
+      
+
+
+#### START. Merging CRSP Stock File (dsf) and Event File (dse)
+#### DONE . Dataset crsp_d Created!
+
+
+NOTE: There were 48564763 observations read from the data set WORK.CRSP_D.
+      WHERE (not MISSING(ret)) and (ret>=-1);
+NOTE: The data set WORK._CRSP1 has 48564763 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           11.09 seconds
+      cpu time            10.91 seconds
+      
+
+
+NOTE: There were 25543 observations read from the data set FF.FACTORS_DAILY.
+NOTE: The data set WORK.FACTORS has 25543 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.47 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK._CRSP2 created, with 48564763 rows and 9 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           20.05 seconds
+      cpu time            31.77 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.PERMNOSRANKDATES2 created, with 530902950 rows and 10 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           3:12:09.08
+      cpu time            3:15:00.87
+      
+
+
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           8:16.48
+      cpu time            8:11.74
+      
+NOTE: The data set STORAGE.DIMSONBETA has 2151412 observations and 13 variables.
+NOTE: The data set WORK.OUTPUTDATA has 530902950 observations and 11 variables.
+
+
+NOTE: There were 530902950 observations read from the data set WORK.OUTPUTDATA.
+NOTE: The data set WORK.OUTPUTDATA has 530902950 observations and 11 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           2:47.31
+      cpu time            5:16.17
+      
+
+
+NOTE: There were 530902950 observations read from the data set WORK.OUTPUTDATA.
+NOTE: The data set WORK.IDIOVOL has 2151412 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           40.45 seconds
+      cpu time            40.35 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table STORAGE.DIMSONBETA created, with 2151412 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           3.48 seconds
+      cpu time            2.42 seconds
+      
+
+
+NOTE: There were 2151412 observations read from the data set STORAGE.DIMSONBETA.
+NOTE: The data set STORAGE.DIMSONBETA has 2151412 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.59 seconds
+      cpu time            0.37 seconds
+      
+
+NOTE: Table WORK.PERMNOSRANKDATES has been dropped.
+NOTE: Table WORK.PERMNOSRANKDATES2 has been dropped.
+NOTE: Table WORK.FIRSTANDLASTDATES has been dropped.
+NOTE: Table WORK._CRSP2 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.52 seconds
+      cpu time            2.43 seconds
+      
+
+248        
+249        
+250        
+251        OPTIONS NOSYNTAXCHECK;
+252        &GRAPHTERM; ;*';*";*/;RUN;QUIT;
+253        ODS HTML5 (ID=WEB) CLOSE;
+254        

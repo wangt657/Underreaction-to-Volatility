@@ -1,0 +1,1469 @@
+﻿NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+5          OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+                                              ____________
+                                              36
+WARNING 36-12: SAS option VALIDVARNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+5        ! OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+5        ! VALIDMEMNAME=EXTEND;
+           ____________
+           36
+WARNING 36-12: SAS option VALIDMEMNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+6          
+7          OPTIONS NOSYNTAXCHECK;
+8          DATA _NULL_;
+9          RC=DLGCDIR('/home/ou/wangt657/Underreaction to volatility/macros');
+10         RUN;
+
+NOTE: The current working directory is now "/home/ou/wangt657/Underreaction to 
+      volatility/macros".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+11         OPTIONS NOSYNTAXCHECK;
+12         
+13         FILENAME _HTMLOUT %NRSTR("/home/ou/wangt657/Underreaction to
+13       ! volatility/macros/vixbeta_noevent_corr.html");
+14         
+15         FILENAME _GSFNAME TEMP;
+16         DATA _NULL_;
+17         CALL SYMPUT("GRAPHINIT","");
+18         CALL SYMPUT("GRAPHTERM","");
+19         RC=TSLVL('SASXGOPT','N');
+20         _ERROR_=0;
+21         IF (RC^=' ') THEN DO;
+22         CALL SYMPUT("GRAPHINIT","GOPTIONS RESET=ALL GSFNAME=_GSFNAME;");
+23         CALL SYMPUT("GRAPHTERM","GOPTIONS NOACCESSIBLE;");
+24         END;
+25         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         DATA _NULL_;
+27         RC=SYSPROD("PRODNUM002");
+28         IF (RC^=1) THEN DO;
+29         CALL SYMPUT("GRAPHINIT","");
+30         CALL SYMPUT("GRAPHTERM","");
+31         END;
+32         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         %LET SYSCC=0;
+34         %LET _CLIENTAPP='SAS Studio';
+35         %LET _CLIENTAPPABREV=Studio;
+36         %LET _CLIENTAPPVERSION=3.82;
+37         %LET _CLIENTVERSION=3.82;
+38         %LET _CLIENTMODE=background;
+39         %LET _SASSERVERNAME=%BQUOTE(localhost);
+40         %LET _SASHOSTNAME=%BQUOTE(wrds-sas38-w);
+41         %LET _SASPROGRAMFILEHOST=%BQUOTE(wrds-sas38-w);
+42         %LET _CLIENTUSERID=%BQUOTE(wangt657);
+43         %LET _CLIENTUSERNAME=%BQUOTE(tong wang);
+44         %LET CLIENTMACHINE=%BQUOTE(66.210.81.90);
+45         %LET _CLIENTMACHINE=%BQUOTE(66.210.81.90);
+46         %let SASWORKLOCATION="%sysfunc(getoption(work))/";
+47         FILENAME _CWD '.';
+48         DATA _NULL_;
+49         CALL SYMPUT('_SASWORKINGDIR',PATHNAME('_CWD'));
+50         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
+      
+
+51         FILENAME _CWD;
+NOTE: Fileref _CWD has been deassigned.
+52         
+53         %LET _SASPROGRAMFILE =
+53       ! %NRQUOTE(%NRSTR(/home/ou/wangt657/Underreaction to
+53       ! volatility/macros/vixbeta_noevent_corr.sas));
+54         %LET _EXECENV=SASStudio Background;
+55         %LET _SASWS_ = %BQUOTE(/home/ou/wangt657);
+56         %LET _SASWSTEMP_=%BQUOTE();
+57         ODS LISTING CLOSE;
+58         ODS AUTONAVIGATE OFF;
+59         ODS GRAPHICS ON;
+60         ODS HTML5 (ID=WEB) DEVICE=PNG GPATH="&_SASWSTEMP_" ENCODING=utf8
+60       ! FILE=_HTMLOUT (TITLE='Results: vixbeta_noevent_corr.sas')
+60       ! STYLE=Htmlblue OPTIONS(BITMAP_MODE='INLINE' OUTLINE='ON'
+60       ! SVG_MODE='INLINE'
+60       ! CSS_PREFIX='.ods_b2fb0064-5b44-4ae7-8006-a438ae7b2478'
+60       ! BODY_ID='div_b2fb0064-5b44-4ae7-8006-a438ae7b2478' );
+NOTE: Writing HTML5(WEB) Body file: _HTMLOUT
+61         &GRAPHINIT;
+62         OPTIONS FILELOCKS=( '/' FAIL );
+63         %include '/home/ou/wangt657/mymacros/suefinal.sas';
+473        libname storage '/scratch/ou/wangtong';
+NOTE: Libref STORAGE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /scratch/ou/wangtong
+474        
+475        proc import dbms=csv datafile="/home/ou/wangt657/Underreaction to
+475      ! volatility/Python/pairwise_correlations_june.csv"
+476        out=corr_june replace;
+476      !                       run;
+
+NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update 
+mode. Temporary parameter values will be saved to WORK.PARMS.PARMS.SLIST.
+477         /*******************************************************************
+477      ! ***
+478         *   PRODUCT:   SAS
+479         *   VERSION:   9.4
+480         *   CREATOR:   External File Interface
+481         *   DATE:      12AUG24
+482         *   DESC:      Generated SAS Datastep Code
+483         *   TEMPLATE SOURCE:  (None Specified.)
+484         ********************************************************************
+484      ! ***/
+485            data WORK.CORR_JUNE    ;
+486            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+487            infile '/home/ou/wangt657/Underreaction to
+487      ! volatility/Python/pairwise_correlations_june.csv' delimiter = ','
+487      ! MISSOVER DSD lrecl=32767 firstobs=2 ;
+488               informat Date yymmdd10. ;
+489               informat Permno1 best32. ;
+490               informat Permno2 best32. ;
+491               informat Correlation best32. ;
+492               format Date yymmdd10. ;
+493               format Permno1 best12. ;
+494               format Permno2 best12. ;
+495               format Correlation best12. ;
+496            input
+497                        Date
+498                        Permno1
+499                        Permno2
+500                        Correlation
+501            ;
+502            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR
+502      ! detection macro variable */
+503            run;
+
+NOTE: The infile '/home/ou/wangt657/Underreaction to 
+      volatility/Python/pairwise_correlations_june.csv' is:
+      
+      Filename=/home/ou/wangt657/Underreaction to 
+      volatility/Python/pairwise_correlations_june.csv,
+      Owner Name=wangt657,Group Name=ou,
+      Access Permission=-rw-r--r--,
+      Last Modified=10Aug2024:13:57:12,
+      File Size (bytes)=295700871
+
+NOTE: 7070860 records were read from the infile 
+      '/home/ou/wangt657/Underreaction to 
+      volatility/Python/pairwise_correlations_june.csv'.
+      The minimum record length was 23.
+      The maximum record length was 42.
+NOTE: The data set WORK.CORR_JUNE has 7070860 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           3.83 seconds
+      cpu time            3.09 seconds
+      
+
+7070860 rows created in WORK.CORR_JUNE from /home/ou/wangt657/Underreaction to 
+volatility/Python/pairwise_correlations_june.csv.
+  
+  
+  
+NOTE: WORK.CORR_JUNE data set was successfully created.
+NOTE: The data set WORK.CORR_JUNE has 7070860 observations and 4 variables.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           4.20 seconds
+      cpu time            3.21 seconds
+      
+
+504        
+505        proc import dbms=csv datafile="/home/ou/wangt657/Underreaction to
+505      ! volatility/Python/pairwise_correlations_march.csv"
+506        out=corr_mar replace;
+506      !                      run;
+
+NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update 
+mode. Temporary parameter values will be saved to WORK.PARMS.PARMS.SLIST.
+507         /*******************************************************************
+507      ! ***
+508         *   PRODUCT:   SAS
+509         *   VERSION:   9.4
+510         *   CREATOR:   External File Interface
+511         *   DATE:      12AUG24
+512         *   DESC:      Generated SAS Datastep Code
+513         *   TEMPLATE SOURCE:  (None Specified.)
+514         ********************************************************************
+514      ! ***/
+515            data WORK.CORR_MAR    ;
+516            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+517            infile '/home/ou/wangt657/Underreaction to
+517      ! volatility/Python/pairwise_correlations_march.csv' delimiter = ','
+517      ! MISSOVER DSD lrecl=32767 firstobs=2 ;
+518               informat Date yymmdd10. ;
+519               informat Permno1 best32. ;
+520               informat Permno2 best32. ;
+521               informat Correlation best32. ;
+522               format Date yymmdd10. ;
+523               format Permno1 best12. ;
+524               format Permno2 best12. ;
+525               format Correlation best12. ;
+526            input
+527                        Date
+528                        Permno1
+529                        Permno2
+530                        Correlation
+531            ;
+532            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR
+532      ! detection macro variable */
+533            run;
+
+NOTE: The infile '/home/ou/wangt657/Underreaction to 
+      volatility/Python/pairwise_correlations_march.csv' is:
+      
+      Filename=/home/ou/wangt657/Underreaction to 
+      volatility/Python/pairwise_correlations_march.csv,
+      Owner Name=wangt657,Group Name=ou,
+      Access Permission=-rw-r--r--,
+      Last Modified=10Aug2024:13:44:59,
+      File Size (bytes)=291532391
+
+NOTE: 6971980 records were read from the infile 
+      '/home/ou/wangt657/Underreaction to 
+      volatility/Python/pairwise_correlations_march.csv'.
+      The minimum record length was 23.
+      The maximum record length was 42.
+NOTE: The data set WORK.CORR_MAR has 6971980 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           3.86 seconds
+      cpu time            3.24 seconds
+      
+
+6971980 rows created in WORK.CORR_MAR from /home/ou/wangt657/Underreaction to 
+volatility/Python/pairwise_correlations_march.csv.
+  
+  
+  
+NOTE: WORK.CORR_MAR data set was successfully created.
+NOTE: The data set WORK.CORR_MAR has 6971980 observations and 4 variables.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           4.16 seconds
+      cpu time            3.35 seconds
+      
+
+534        
+535        data allcorr;
+536        set corr_june corr_mar;
+537        run;
+
+NOTE: There were 7070860 observations read from the data set WORK.CORR_JUNE.
+NOTE: There were 6971980 observations read from the data set WORK.CORR_MAR.
+NOTE: The data set WORK.ALLCORR has 14042840 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.96 seconds
+      cpu time            0.95 seconds
+      
+
+538        
+539        proc sort data=allcorr;
+540            by date permno1 descending correlation;
+541        run;
+
+NOTE: There were 14042840 observations read from the data set WORK.ALLCORR.
+NOTE: The data set WORK.ALLCORR has 14042840 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.65 seconds
+      cpu time            5.23 seconds
+      
+
+542        
+543        data allcorr10(drop=count);
+544            set allcorr;
+545            by date permno1;
+546            if first.permno1 then count=0;
+547            count+1;
+548            if count=11 then do; permno2=permno1; correlation=1; end;
+549            if count <= 11;
+550        run;
+
+NOTE: There were 14042840 observations read from the data set WORK.ALLCORR.
+NOTE: The data set WORK.ALLCORR10 has 7723562 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.21 seconds
+      cpu time            1.20 seconds
+      
+
+551        
+552        data allcorr10;
+553        set allcorr10;
+554        qend=intnx('qtr',date,0,'E');
+555        run;
+
+NOTE: There were 7723562 observations read from the data set WORK.ALLCORR10.
+NOTE: The data set WORK.ALLCORR10 has 7723562 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.53 seconds
+      cpu time            2.46 seconds
+      
+
+556        
+557        
+558        %suefinal;
+NOTE: Libref STORAGE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /scratch/ou/wangtong
+
+### START. Creating IBES-CRSP Link Table: ICLINK
+## IBES NAMES (ID) Dataset Used:  ibes.id
+## CRSP NAMES (ID) Dataset Used:  crsp.stocknames
+## Step1: Linking using CUSIPs...
+## Step2: Linking using TICKERs...
+## Step3: Finalizing Links and Scores...
+## Step4: Link Table work.iclink Ready...
+### DONE .
+
+NOTE: There were 628 observations read from the data set COMP.IDXCST_HIS.
+NOTE: The data set WORK.TMP has 628 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.GVKEYS created, with 33318 rows and 6 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.28 seconds
+      cpu time            0.18 seconds
+      
+
+
+NOTE: There were 33318 observations read from the data set WORK.GVKEYS.
+NOTE: The data set WORK.GVKEYS has 32495 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: SQL view WORK.IBES_TEMP has been defined.
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.IBES created, with 7402918 rows and 24 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           44.72 seconds
+      cpu time            28.86 seconds
+      
+
+
+NOTE: There were 7402918 observations read from the data set WORK.IBES.
+NOTE: The data set WORK.IBES has 3613855 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.58 seconds
+      cpu time            1.54 seconds
+      
+
+NOTE: Table WORK.IBES1 created, with 2351367 rows and 13 columns.
+
+NOTE: Table WORK.IBES_ANNDATS created, with 2129364 rows and 2 columns.
+
+NOTE: SQL view WORK.TRADEDATES has been defined.
+NOTE: The execution of this query involves performing one or more Cartesian 
+      product joins that can not be optimized.
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.IBES_ANNDATS created, with 2129364 rows and 3 columns.
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.IBES1 created, with 2351367 rows and 14 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2:29.01
+      cpu time            57.20 seconds
+      
+
+
+NOTE: There were 2351367 observations read from the data set WORK.IBES1.
+NOTE: 375 observations with duplicate key values were deleted.
+NOTE: The data set WORK.IBES1 has 2350992 observations and 14 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.56 seconds
+      cpu time            1.25 seconds
+      
+
+
+NOTE: There were 2350992 observations read from the data set WORK.IBES1.
+NOTE: The data set WORK.MEDEST has 484263 observations and 11 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           1.33 seconds
+      cpu time            1.33 seconds
+      
+
+WARNING: Variable gvkey already exists on file WORK.COMP.
+WARNING: Variable TICKER already exists on file WORK.COMP.
+NOTE: Table WORK.COMP created, with 1141177 rows and 34 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1:51.82
+      cpu time            1:01.09
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.COMP created, with 1141327 rows and 36 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           3.08 seconds
+      cpu time            3.42 seconds
+      
+
+
+NOTE: There were 1141327 observations read from the data set WORK.COMP.
+NOTE: 404 observations with duplicate key values were deleted.
+NOTE: The data set WORK.COMP has 1140923 observations and 36 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.82 seconds
+      cpu time            1.34 seconds
+      
+
+
+NOTE: DATA STEP view saved on file WORK.SUE.
+NOTE: A stored DATA STEP view cannot run under a different operating system.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: SQL view WORK.EADS1 has been defined.
+NOTE: The execution of this query involves performing one or more Cartesian 
+      product joins that can not be optimized.
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=001245 datadate=19890331 fyearq=1989 fqtr=2 fyr=9 conm=AMERISOURCE CORP
+ajexq=1.000000000000 datafqtr=1989Q2 rdq=. atq=733.5250 cshfdq=. cshoq=0.0000
+cshprq=. epsfxq=. epspxq=. pstkq=0.0000 pstkrq=0.0000 saleq=573.5090
+seqq=25.8310 spiq=0.0000 txditcq=0.0000 prccq=25.250000000000 ticker=AAHS
+FPEDATS=. basis=  repdats=. act=. permno=. medest=. numest=. stdest=. maxest=.
+minest=. mcap=0 ANNTIMS=. ANNDATS=. FIRST.gvkey=0 LAST.gvkey=0 FIRST.fqtr=0
+LAST.fqtr=1 FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=0.43 lageps_d=0.38
+lagshr_p=12.667 lagshr_d=. lagspiq=0 actual1=. expected1=0.43 actual2=.
+expected2=0.43 sue1=. sue2=. be=25.831 sue3=. sue4=1 disp=. bm=. _ERROR_=1
+_N_=11155
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=001245 datadate=19890630 fyearq=1989 fqtr=3 fyr=9 conm=AMERISOURCE CORP
+ajexq=1.000000000000 datafqtr=1989Q3 rdq=. atq=764.6660 cshfdq=. cshoq=0.0000
+cshprq=. epsfxq=. epspxq=. pstkq=0.0000 pstkrq=0.0000 saleq=580.0020
+seqq=21.6770 spiq=-0.0680 txditcq=0.0000 prccq=23.500000000000 ticker=AAHS
+FPEDATS=. basis=  repdats=. act=. permno=. medest=. numest=. stdest=. maxest=.
+minest=. mcap=0 ANNTIMS=. ANNDATS=. FIRST.gvkey=0 LAST.gvkey=0 FIRST.fqtr=0
+LAST.fqtr=1 FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=0.31 lageps_d=0.3
+lagshr_p=12.802 lagshr_d=. lagspiq=-2.9 actual1=. expected1=0.31 actual2=.
+expected2=0.4572426183 sue1=. sue2=. be=21.677 sue3=. sue4=1 disp=. bm=.
+_ERROR_=1 _N_=11159
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=001245 datadate=19890930 fyearq=1989 fqtr=4 fyr=9 conm=AMERISOURCE CORP
+ajexq=1.000000000000 datafqtr=1989Q4 rdq=. atq=768.3620 cshfdq=. cshoq=0.0000
+cshprq=. epsfxq=. epspxq=. pstkq=0.0000 pstkrq=0.0000 saleq=591.3930
+seqq=15.5550 spiq=0.0680 txditcq=0.0000 prccq=23.250000000000 ticker=AAHS
+FPEDATS=. basis=  repdats=. act=. permno=. medest=. numest=. stdest=. maxest=.
+minest=. mcap=0 ANNTIMS=. ANNDATS=. FIRST.gvkey=0 LAST.gvkey=1 FIRST.fqtr=0
+LAST.fqtr=1 FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=0.37 lageps_d=0.35
+lagshr_p=13.98 lagshr_d=. lagspiq=-0.4 actual1=. expected1=0.37 actual2=.
+expected2=0.3885979971 sue1=. sue2=. be=15.555 sue3=. sue4=1 disp=. bm=.
+_ERROR_=1 _N_=11164
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=001623 datadate=19860630 fyearq=1986 fqtr=3 fyr=9 conm=AMSTED INDUSTRIES
+ajexq=1.000000000000 datafqtr=1986Q3 rdq=. atq=681.0510 cshfdq=. cshoq=0.0000
+cshprq=10.0000 epsfxq=-0.3400 epspxq=-0.3400 pstkq=55.7530 pstkrq=55.7530
+saleq=224.2840 seqq=52.9790 spiq=0.0000 txditcq=3.9690 prccq=48.125000000000
+ticker=AD FPEDATS=. basis=  repdats=. act=. permno=. medest=. numest=. stdest=.
+maxest=. minest=. mcap=0 ANNTIMS=. ANNDATS=. FIRST.gvkey=0 LAST.gvkey=0
+FIRST.fqtr=0 LAST.fqtr=1 FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=0.83
+lageps_d=0.83 lagshr_p=10.964 lagshr_d=. lagspiq=0 actual1=-0.34 expected1=0.83
+actual2=-0.34 expected2=0.83 sue1=(2.43%) sue2=(2.43%) be=1.195 sue3=. sue4=1
+disp=. bm=. _ERROR_=1 _N_=29358
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=002185 datadate=19890430 fyearq=1989 fqtr=1 fyr=1 conm=BEST PRODUCTS
+ajexq=1.000000000000 datafqtr=1989Q1 rdq=30MAY1989 atq=1505.2520 cshfdq=.
+cshoq=0.0000 cshprq=. epsfxq=. epspxq=. pstkq=0.0000 pstkrq=0.0000
+saleq=391.2490 seqq=90.0550 spiq=0.0000 txditcq=0.0000 prccq=. ticker=BES
+FPEDATS=. basis=  repdats=. act=. permno=. medest=. numest=. stdest=. maxest=.
+minest=. mcap=. ANNTIMS=. ANNDATS=. FIRST.gvkey=0 LAST.gvkey=0 FIRST.fqtr=0
+LAST.fqtr=0 FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=-0.34 lageps_d=-0.34
+lagshr_p=24.837 lagshr_d=. lagspiq=0 actual1=. expected1=-0.34 actual2=.
+expected2=-0.34 sue1=. sue2=. be=90.055 sue3=. sue4=1 disp=. bm=. _ERROR_=1
+_N_=58298
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=002185 datadate=19900430 fyearq=1990 fqtr=1 fyr=1 conm=BEST PRODUCTS
+ajexq=1.000000000000 datafqtr=1990Q1 rdq=22JUN1990 atq=1445.1340 cshfdq=.
+cshoq=0.0000 cshprq=. epsfxq=. epspxq=. pstkq=0.0000 pstkrq=0.0000
+saleq=407.8590 seqq=44.9580 spiq=0.0000 txditcq=. prccq=. ticker=BES FPEDATS=.
+basis=  repdats=. act=. permno=. medest=. numest=. stdest=. maxest=. minest=.
+mcap=. ANNTIMS=. ANNDATS=. FIRST.gvkey=0 LAST.gvkey=0 FIRST.fqtr=0 LAST.fqtr=0
+FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=. lageps_d=. lagshr_p=.
+lagshr_d=. lagspiq=0 actual1=. expected1=. actual2=. expected2=. sue1=. sue2=.
+be=44.958 sue3=. sue4=1 disp=. bm=. _ERROR_=1 _N_=58299
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=002185 datadate=19890731 fyearq=1989 fqtr=2 fyr=1 conm=BEST PRODUCTS
+ajexq=1.000000000000 datafqtr=1989Q2 rdq=19SEP1989 atq=1483.9700 cshfdq=.
+cshoq=0.0000 cshprq=. epsfxq=. epspxq=. pstkq=0.0000 pstkrq=0.0000
+saleq=429.6110 seqq=62.8420 spiq=0.0000 txditcq=0.0000 prccq=. ticker=BES
+FPEDATS=. basis=  repdats=. act=. permno=. medest=. numest=. stdest=. maxest=.
+minest=. mcap=. ANNTIMS=. ANNDATS=. FIRST.gvkey=0 LAST.gvkey=0 FIRST.fqtr=0
+LAST.fqtr=0 FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=-0.16 lageps_d=-0.16
+lagshr_p=24.872 lagshr_d=. lagspiq=0.9 actual1=. expected1=-0.16 actual2=.
+expected2=-0.183520425 sue1=. sue2=. be=62.842 sue3=. sue4=1 disp=. bm=.
+_ERROR_=1 _N_=58320
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=002185 datadate=19900731 fyearq=1990 fqtr=2 fyr=1 conm=BEST PRODUCTS
+ajexq=1.000000000000 datafqtr=1990Q2 rdq=19SEP1990 atq=1363.9660 cshfdq=.
+cshoq=0.0000 cshprq=. epsfxq=. epspxq=. pstkq=0.0000 pstkrq=0.0000
+saleq=442.8320 seqq=11.3090 spiq=0.0000 txditcq=. prccq=. ticker=BES FPEDATS=.
+basis=  repdats=. act=. permno=. medest=. numest=. stdest=. maxest=. minest=.
+mcap=. ANNTIMS=. ANNDATS=. FIRST.gvkey=0 LAST.gvkey=0 FIRST.fqtr=0 LAST.fqtr=0
+FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=. lageps_d=. lagshr_p=.
+lagshr_d=. lagspiq=0 actual1=. expected1=. actual2=. expected2=. sue1=. sue2=.
+be=11.309 sue3=. sue4=1 disp=. bm=. _ERROR_=1 _N_=58321
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=002185 datadate=19891031 fyearq=1989 fqtr=3 fyr=1 conm=BEST PRODUCTS
+ajexq=1.000000000000 datafqtr=1989Q3 rdq=. atq=1695.6510 cshfdq=. cshoq=0.0000
+cshprq=. epsfxq=. epspxq=. pstkq=0.0000 pstkrq=0.0000 saleq=415.2590
+seqq=31.9710 spiq=0.0000 txditcq=0.0000 prccq=. ticker=BES FPEDATS=. basis= 
+repdats=. act=. permno=. medest=. numest=. stdest=. maxest=. minest=. mcap=.
+ANNTIMS=. ANNDATS=. FIRST.gvkey=0 LAST.gvkey=0 FIRST.fqtr=0 LAST.fqtr=0
+FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=-0.23 lageps_d=-0.23
+lagshr_p=24.921 lagshr_d=. lagspiq=0 actual1=. expected1=-0.23 actual2=.
+expected2=-0.23 sue1=. sue2=. be=31.971 sue3=. sue4=1 disp=. bm=. _ERROR_=1
+_N_=58342
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=002185 datadate=19900131 fyearq=1989 fqtr=4 fyr=1 conm=BEST PRODUCTS
+ajexq=1.000000000000 datafqtr=1989Q4 rdq=04MAY1990 atq=1438.2080 cshfdq=.
+cshoq=0.0000 cshprq=. epsfxq=. epspxq=. pstkq=0.0000 pstkrq=0.0000
+saleq=858.4510 seqq=71.2340 spiq=0.0000 txditcq=. prccq=. ticker=BES FPEDATS=.
+basis=  repdats=. act=. permno=. medest=. numest=. stdest=. maxest=. minest=.
+mcap=. ANNTIMS=. ANNDATS=. FIRST.gvkey=0 LAST.gvkey=0 FIRST.fqtr=0 LAST.fqtr=0
+FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=. lageps_d=. lagshr_p=.
+lagshr_d=. lagspiq=-31.996 actual1=. expected1=. actual2=. expected2=. sue1=.
+sue2=. be=71.234 sue3=. sue4=1 disp=. bm=. _ERROR_=1 _N_=58363
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=002185 datadate=19910131 fyearq=1990 fqtr=4 fyr=1 conm=BEST PRODUCTS
+ajexq=1.000000000000 datafqtr=1990Q4 rdq=. atq=1351.7230 cshfdq=. cshoq=0.0000
+cshprq=. epsfxq=. epspxq=. pstkq=0.0000 pstkrq=0.0000 saleq=599.4940
+seqq=-261.7340 spiq=-235.9210 txditcq=109.7940 prccq=. ticker=BES FPEDATS=.
+basis=  repdats=. act=. permno=. medest=. numest=. stdest=. maxest=. minest=.
+mcap=. ANNTIMS=. ANNDATS=. FIRST.gvkey=0 LAST.gvkey=0 FIRST.fqtr=0 LAST.fqtr=0
+FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=. lageps_d=. lagshr_p=.
+lagshr_d=. lagspiq=0 actual1=. expected1=. actual2=. expected2=. sue1=. sue2=.
+be=-151.94 sue3=. sue4=1 disp=. bm=. _ERROR_=1 _N_=58364
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=002185 datadate=19920131 fyearq=1991 fqtr=4 fyr=1 conm=BEST PRODUCTS
+ajexq=1.000000000000 datafqtr=1991Q4 rdq=. atq=1157.8400 cshfdq=. cshoq=0.0000
+cshprq=. epsfxq=. epspxq=. pstkq=0.0000 pstkrq=0.0000 saleq=1438.4840
+seqq=-347.4940 spiq=-73.7380 txditcq=80.7800 prccq=. ticker=BES FPEDATS=.
+basis=  repdats=. act=. permno=. medest=. numest=. stdest=. maxest=. minest=.
+mcap=. ANNTIMS=. ANNDATS=. FIRST.gvkey=0 LAST.gvkey=0 FIRST.fqtr=0 LAST.fqtr=0
+FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=. lageps_d=. lagshr_p=.
+lagshr_d=. lagspiq=-235.921 actual1=. expected1=. actual2=. expected2=. sue1=.
+sue2=. be=-266.714 sue3=. sue4=1 disp=. bm=. _ERROR_=1 _N_=58365
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=002185 datadate=19930131 fyearq=1992 fqtr=4 fyr=1 conm=BEST PRODUCTS
+ajexq=1.000000000000 datafqtr=1992Q4 rdq=. atq=1114.7400 cshfdq=. cshoq=0.0000
+cshprq=. epsfxq=. epspxq=. pstkq=0.0000 pstkrq=0.0000 saleq=1407.6040
+seqq=-376.8150 spiq=0.0000 txditcq=75.0750 prccq=. ticker=BES FPEDATS=. basis= 
+repdats=. act=. permno=. medest=. numest=. stdest=. maxest=. minest=. mcap=.
+ANNTIMS=. ANNDATS=. FIRST.gvkey=0 LAST.gvkey=0 FIRST.fqtr=0 LAST.fqtr=0
+FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=. lageps_d=. lagshr_p=.
+lagshr_d=. lagspiq=-73.738 actual1=. expected1=. actual2=. expected2=. sue1=.
+sue2=. be=-301.74 sue3=. sue4=1 disp=. bm=. _ERROR_=1 _N_=58366
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=002185 datadate=19940131 fyearq=1993 fqtr=4 fyr=1 conm=BEST PRODUCTS
+ajexq=1.000000000000 datafqtr=1993Q4 rdq=11MAR1994 atq=1141.0740 cshfdq=.
+cshoq=0.0000 cshprq=. epsfxq=. epspxq=. pstkq=0.0000 pstkrq=0.0000
+saleq=576.6030 seqq=-397.4560 spiq=0.0000 txditcq=90.2610 prccq=. ticker=BES
+FPEDATS=. basis=  repdats=. act=. permno=. medest=. numest=. stdest=. maxest=.
+minest=. mcap=. ANNTIMS=0:00:00 ANNDATS=17JUN1994 FIRST.gvkey=0 LAST.gvkey=0
+FIRST.fqtr=0 LAST.fqtr=0 FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=.
+lageps_d=. lagshr_p=. lagshr_d=. lagspiq=0 actual1=. expected1=. actual2=.
+expected2=. sue1=. sue2=. be=-307.195 sue3=. sue4=1 disp=. bm=. _ERROR_=1
+_N_=58367
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=002612 datadate=19830331 fyearq=1983 fqtr=1 fyr=12
+conm=CALIFORNIA FED BANCORP INC ajexq=0.199999990000 datafqtr=1983Q1 rdq=.
+atq=12223.8010 cshfdq=. cshoq=0.0000 cshprq=20.3900 epsfxq=0.2700 epspxq=0.2700
+pstkq=0.0000 pstkrq=0.0000 saleq=334.4980 seqq=307.1190 spiq=0.0000 txditcq=.
+prccq=21.124998740000 ticker=CALF FPEDATS=. basis=  repdats=. act=. permno=.
+medest=. numest=. stdest=. maxest=. minest=. mcap=0 ANNTIMS=. ANNDATS=.
+FIRST.gvkey=1 LAST.gvkey=0 FIRST.fqtr=1 LAST.fqtr=0 FIRST.fyearq=1 LAST.fyearq=1
+lagadj=. lageps_p=. lageps_d=. lagshr_p=. lagshr_d=. lagspiq=.
+actual1=1.3500000675 expected1=. actual2=1.3500000675 expected2=. sue1=. sue2=.
+be=307.119 sue3=. sue4=1 disp=. bm=. _ERROR_=1 _N_=78630
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=002820 datadate=20020331 fyearq=2001 fqtr=4 fyr=3
+conm=CAVCO INDUSTRIES INC ajexq=2.000000000000 datafqtr=2001Q4 rdq=.
+atq=117.0900 cshfdq=. cshoq=0.0000 cshprq=. epsfxq=. epspxq=. pstkq=0.0000
+pstkrq=0.0000 saleq=25.9410 seqq=56.9730 spiq=0.0000 txditcq=0.0000 prccq=.
+ticker=CVCO FPEDATS=. basis=  repdats=. act=. permno=. medest=. numest=.
+stdest=. maxest=. minest=. mcap=. ANNTIMS=. ANNDATS=. FIRST.gvkey=0 LAST.gvkey=0
+FIRST.fqtr=0 LAST.fqtr=0 FIRST.fyearq=1 LAST.fyearq=1 lagadj=. lageps_p=.
+lageps_d=. lagshr_p=. lagshr_d=. lagspiq=. actual1=. expected1=. actual2=.
+expected2=. sue1=. sue2=. be=56.973 sue3=. sue4=1 disp=. bm=. _ERROR_=1
+_N_=86874
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=002820 datadate=20030331 fyearq=2002 fqtr=4 fyr=3
+conm=CAVCO INDUSTRIES INC ajexq=2.000000000000 datafqtr=2002Q4 rdq=20JUN2003
+atq=111.6120 cshfdq=. cshoq=0.0000 cshprq=. epsfxq=. epspxq=. pstkq=0.0000
+pstkrq=0.0000 saleq=27.9710 seqq=92.3460 spiq=0.0000 txditcq=0.0000 prccq=.
+ticker=CVCO FPEDATS=. basis=  repdats=. act=. permno=. medest=. numest=.
+stdest=. maxest=. minest=. mcap=. ANNTIMS=10:48:00 ANNDATS=15MAY2003
+FIRST.gvkey=0 LAST.gvkey=0 FIRST.fqtr=0 LAST.fqtr=0 FIRST.fyearq=1 LAST.fyearq=1
+lagadj=2 lageps_p=0.73 lageps_d=0.73 lagshr_p=3.383 lagshr_d=. lagspiq=0
+actual1=. expected1=0.365 actual2=. expected2=0.365 sue1=. sue2=. be=92.346
+sue3=. sue4=1 disp=. bm=. _ERROR_=1 _N_=86875
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=003200 datadate=19890331 fyearq=1989 fqtr=1 fyr=12 conm=COLTEC INDUSTRIES
+ajexq=1.000000000000 datafqtr=1989Q1 rdq=. atq=1000.5420 cshfdq=. cshoq=0.0000
+cshprq=. epsfxq=. epspxq=. pstkq=0.0000 pstkrq=0.0000 saleq=386.7110
+seqq=-827.3230 spiq=. txditcq=59.6960 prccq=. ticker=COT3 FPEDATS=. basis= 
+repdats=. act=. permno=. medest=. numest=. stdest=. maxest=. minest=. mcap=.
+ANNTIMS=. ANNDATS=. FIRST.gvkey=0 LAST.gvkey=0 FIRST.fqtr=0 LAST.fqtr=0
+FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=0.64 lageps_d=0.62 lagshr_p=37.21
+lagshr_d=. lagspiq=9.232 actual1=. expected1=0.64 actual2=.
+expected2=0.4787315238 sue1=. sue2=. be=-767.627 sue3=. sue4=1 disp=. bm=.
+_ERROR_=1 _N_=105727
+NOTE: Division by zero detected at line 5085 column 168.
+gvkey=003200 datadate=19900331 fyearq=1990 fqtr=1 fyr=12 conm=COLTEC INDUSTRIES
+ajexq=1.000000000000 datafqtr=1990Q1 rdq=. atq=934.7390 cshfdq=. cshoq=0.0000
+cshprq=. epsfxq=. epspxq=. pstkq=0.0000 pstkrq=0.0000 saleq=369.8520
+seqq=-682.5180 spiq=0.0000 txditcq=66.7120 prccq=. ticker=COT3 FPEDATS=. basis= 
+repdats=. act=. permno=. medest=. numest=. stdest=. maxest=. minest=. mcap=.
+ANNTIMS=. ANNDATS=. FIRST.gvkey=0 LAST.gvkey=0 FIRST.fqtr=0 LAST.fqtr=0
+FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=. lageps_d=. lagshr_p=.
+lagshr_d=. lagspiq=. actual1=. expected1=. actual2=. expected2=. sue1=. sue2=.
+be=-615.806 sue3=. sue4=1 disp=. bm=. _ERROR_=1 _N_=105728
+NOTE: Division by zero detected at line 5085 column 168.
+WARNING: Limit set by ERRORS= option reached.  Further errors of this type will 
+         not be printed.
+gvkey=003200 datadate=19910331 fyearq=1991 fqtr=1 fyr=12 conm=COLTEC INDUSTRIES
+ajexq=1.000000000000 datafqtr=1991Q1 rdq=. atq=877.4180 cshfdq=. cshoq=0.0000
+cshprq=. epsfxq=. epspxq=. pstkq=0.0000 pstkrq=0.0000 saleq=337.0870
+seqq=-572.5030 spiq=. txditcq=73.3540 prccq=. ticker=COT3 FPEDATS=. basis= 
+repdats=. act=. permno=. medest=. numest=. stdest=. maxest=. minest=. mcap=.
+ANNTIMS=0:00:00 ANNDATS=06MAY1992 FIRST.gvkey=0 LAST.gvkey=0 FIRST.fqtr=0
+LAST.fqtr=0 FIRST.fyearq=1 LAST.fyearq=1 lagadj=1 lageps_p=. lageps_d=.
+lagshr_p=. lagshr_d=. lagspiq=0 actual1=. expected1=. actual2=. expected2=.
+sue1=. sue2=. be=-499.149 sue3=. sue4=1 disp=. bm=. _ERROR_=1 _N_=105729
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      150 at 5079:17       8716 at 5079:43      146 at 5079:67
+      8963 at 5079:83      9007 at 5079:88      146 at 5079:96
+      8710 at 5079:121     17944 at 5079:139    17996 at 5079:147
+      8710 at 5079:157     1242 at 5079:223     23281 at 5081:20
+      1197 at 5081:45      8110 at 5081:61      32710 at 5081:66
+      1198 at 5081:74      23242 at 5081:100    29981 at 5081:118
+      61078 at 5081:126    23243 at 5081:136    5000 at 5081:184
+      76124 at 5081:210    4795 at 5081:235     93595 at 5084:7
+      95055 at 5084:12     4797 at 5084:20      75965 at 5084:46
+      151752 at 5084:64    152845 at 5084:72    75967 at 5084:82
+      111288 at 5084:112   5470 at 5084:130     110946 at 5084:156
+      5472 at 5084:174     53819 at 5084:232    58116 at 5085:3
+      664802 at 5085:25    212 at 5085:33       780921 at 5085:151
+      74869 at 5085:168    6146 at 5085:174     
+NOTE: Mathematical operations could not be performed at the following places. 
+      The results of the operations have been set to missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      16 at 5084:12     9 at 5084:72      251 at 5085:168   
+NOTE: View WORK.SUE.VIEW used (Total process time):
+      real time           15.70 seconds
+      cpu time            17.28 seconds
+      
+NOTE: There were 1140923 observations read from the data set WORK.COMP.
+NOTE: Table WORK.SUE_FINAL created, with 1140923 rows and 26 columns.
+
+NOTE: At least one W.D format was too small for the number to be printed. The 
+      decimal may be shifted by the "BEST" format.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           15.77 seconds
+      cpu time            17.34 seconds
+      
+
+
+NOTE: There were 1140923 observations read from the data set WORK.SUE_FINAL.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SUE_FINAL has 1140923 observations and 26 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.64 seconds
+      cpu time            1.04 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      9548 at 558:99      520897 at 558:251   520897 at 558:2
+NOTE: There were 1140923 observations read from the data set WORK.SUE_FINAL.
+NOTE: The data set STORAGE.SUE_FINAL has 836778 observations and 25 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.96 seconds
+      cpu time            0.50 seconds
+      
+
+WARNING: File WORK.CRSPRETS.VIEW does not exist.
+WARNING: View WORK.CRSPRETS has not been dropped.
+NOTE: View WORK.IBES_TEMP has been dropped.
+WARNING: File WORK.TEMP.VIEW does not exist.
+WARNING: View WORK.TEMP has not been dropped.
+NOTE: View WORK.TRADEDATES has been dropped.
+NOTE: View WORK.SUE has been dropped.
+NOTE: View WORK.EADS1 has been dropped.
+NOTE: Table WORK.ICLINK has been dropped.
+NOTE: Table WORK.MEDEST has been dropped.
+NOTE: Table WORK.IBES has been dropped.
+NOTE: Table WORK.IBES1 has been dropped.
+NOTE: Table WORK.COMP has been dropped.
+NOTE: Table WORK.IBES_ANNDATS has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.15 seconds
+      
+
+559        
+560        data dates;
+561        set crsp.dsi;
+562        where date>'1jan1986'd;
+563        keep date;
+564        run;
+
+NOTE: There were 9576 observations read from the data set CRSP.DSI.
+      WHERE date>'01JAN1986'D;
+NOTE: The data set WORK.DATES has 9576 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+565        
+566        proc sort data=dates; by date; run;
+
+NOTE: There were 9576 observations read from the data set WORK.DATES.
+NOTE: The data set WORK.DATES has 9576 observations and 1 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+567        data dates ;set dates; ind=_n_;run;
+
+NOTE: There were 9576 observations read from the data set WORK.DATES.
+NOTE: The data set WORK.DATES has 9576 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+568        
+569        
+570        options sasautos=('/wrds/wrdsmacros/', SASAUTOS) MAUTOSOURCE;
+571        
+572        %let START=01JAN1986;
+573        %let END  =31DEC2022;
+574        %let sfilter = (exchcd in (1 2 3) and shrcd in (10,11));
+575        %let msfvars = permno date ret;
+576        %let msevars = exchcd shrcd;
+577        
+578        %crspmerge(s=d,start=&START,end=&END,sfvars=&msfvars,sevars=&msevars,
+578      ! filters=&sfilter);
+
+#### START. Merging CRSP Stock File (dsf) and Event File (dse)
+#### DONE . Dataset crsp_d Created!
+
+579        
+580        
+581        proc sql;
+582        create table permnodate
+583        as select distinct permno,date,intnx('qtr',date,-1,'E') as lagqend
+584        from crsp_d(keep=permno date);
+NOTE: Table WORK.PERMNODATE created, with 47844444 rows and 3 columns.
+
+585        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           22.34 seconds
+      cpu time            30.10 seconds
+      
+
+586        
+587        proc sql;
+588        create table permnodate
+589        as select a.*, b.ind
+590        from permnodate a left join dates b
+591        on a.date=b.date;
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.PERMNODATE created, with 47844444 rows and 4 columns.
+
+592        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           13.18 seconds
+      cpu time            24.11 seconds
+      
+
+593        
+594        proc sql;
+595        create table sue_final
+596        as select distinct permno, rdq1, b.ind
+597        from storage.sue_final(where=(rdq1>'1jan1986'd and permno^=. and not
+597      ! missing(rdq1)) keep=permno rdq1) a left join dates b
+598        on a.rdq1=b.date;
+NOTE: Table WORK.SUE_FINAL created, with 434283 rows and 3 columns.
+
+599        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.23 seconds
+      cpu time            1.13 seconds
+      
+
+600        
+601        proc sql;
+602        create table permnodate
+603        as select a.*, b.rdq1
+604        from permnodate a left join allcorr10(keep=permno1 permno2 qend) c
+605        on a.permno=c.permno1
+606        and a.lagqend=c.qend
+607        left join sue_final b
+608        on c.permno2=b.permno
+609        and -1<=a.ind-b.ind<=1;
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.PERMNODATE created, with 472147891 rows and 5 columns.
+
+610        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           17:32.72
+      cpu time            19:54.77
+      
+
+611        
+612        proc sort data=permnodate nodupkey; by permno date; run;
+
+NOTE: There were 472147891 observations read from the data set WORK.PERMNODATE.
+NOTE: 424303447 observations with duplicate key values were deleted.
+NOTE: The data set WORK.PERMNODATE has 47844444 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1:12.89
+      cpu time            3:04.87
+      
+
+613        
+614        
+615        %iclink (ibesid=ibes.id, crspid=crsp.stocknames, outset=work.iclink);
+
+### START. Creating IBES-CRSP Link Table: ICLINK
+## IBES NAMES (ID) Dataset Used:  ibes.id
+## CRSP NAMES (ID) Dataset Used:  crsp.stocknames
+## Step1: Linking using CUSIPs...
+## Step2: Linking using TICKERs...
+## Step3: Finalizing Links and Scores...
+## Step4: Link Table work.iclink Ready...
+### DONE .
+
+616        
+617        proc sql;
+618        create table recddet
+619        as select a.*, b.permno, b.score
+620        from ibes.recddet a left join iclink b
+621        on a.ticker=b.ticker;
+NOTE: Table WORK.RECDDET created, with 3203704 rows and 21 columns.
+
+622        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           3.14 seconds
+      cpu time            2.19 seconds
+      
+
+623        
+624        proc sql;
+625        create table recddet
+626        as select a.*, b.ind
+627        from recddet(where=(score<=2)) a left join dates b
+628        on a.anndats=b.date;
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.RECDDET created, with 3200613 rows and 22 columns.
+
+629        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.91 seconds
+      cpu time            4.77 seconds
+      
+
+630        
+631        
+632        proc sort data=recddet(where=(not missing(permno) and not
+632      ! missing(anndats))) nodupkey; by permno anndats; run;
+
+NOTE: There were 883931 observations read from the data set WORK.RECDDET.
+      WHERE (not MISSING(permno)) and (not MISSING(anndats));
+NOTE: 64443 observations with duplicate key values were deleted.
+NOTE: The data set WORK.RECDDET has 819488 observations and 22 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1.05 seconds
+      cpu time            1.65 seconds
+      
+
+633        
+634        
+635        proc sql;
+636        create table permnodate
+637        as select a.*, b.anndats as recd
+638        from permnodate a left join allcorr10(keep=permno1 permno2 qend) c
+639        on a.permno=c.permno1
+640        and a.lagqend=c.qend
+641        left join recddet(keep=permno ind anndats) b
+642        on c.permno2=b.permno
+643        and -1<=a.ind-b.ind<=1;
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.PERMNODATE created, with 473577705 rows and 6 columns.
+
+644        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           32:42.88
+      cpu time            34:56.97
+      
+
+645        
+646        
+647        proc sort data=permnodate nodupkey; by permno date; run;
+
+NOTE: There were 473577705 observations read from the data set WORK.PERMNODATE.
+NOTE: 425733261 observations with duplicate key values were deleted.
+NOTE: The data set WORK.PERMNODATE has 47844444 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1:10.24
+      cpu time            2:59.01
+      
+
+648        
+649        
+650        proc sql;
+651        create table _crsp2
+652        as select a.*, intnx('month',a.date,0,'E') as rankdate, b.mktrf,
+652      ! (b.mktrf+b.rf)**2 as mktsqr, a.ret-b.rf as exret
+653        from crsp_d(where=(not missing(ret) and ret>=-1)) a left join
+653      ! ff.factors_daily b
+654        on a.date=b.date;
+NOTE: Table WORK._CRSP2 created, with 47800163 rows and 9 columns.
+
+655        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           41.66 seconds
+      cpu time            59.56 seconds
+      
+
+656        
+657        
+658        data vix;
+659        set storage.vixfactorday1;
+660        if dvix>0 then dvixpos=dvix; else dvixpos=0;
+661        if dvix>0 then posind=1; else posind=0;
+662        monthend=intnx('month',date,0,'E');
+663        run;
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 662:10   
+NOTE: There were 9326 observations read from the data set STORAGE.VIXFACTORDAY1.
+NOTE: The data set WORK.VIX has 9326 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.01 seconds
+      
+
+664        
+665        proc sort data=vix; by monthend; run;
+
+NOTE: There were 9326 observations read from the data set WORK.VIX.
+NOTE: The data set WORK.VIX has 9326 observations and 13 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+666        proc means data=vix noprint; by monthend; output out=vixcount
+666      ! sum(posind)=pnum; run;
+
+NOTE: There were 9326 observations read from the data set WORK.VIX.
+NOTE: The data set WORK.VIXCOUNT has 445 observations and 4 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+667        
+668        proc sql;
+669        create table _crsp2
+670        as select a.*, b.dvix, b.dvixpos
+671        from _crsp2 a left join vix b
+672        on a.date=b.futdate;
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK._CRSP2 created, with 47800163 rows and 11 columns.
+
+673        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           10.51 seconds
+      cpu time            9.33 seconds
+      
+
+674        
+675        data _crsp2;
+676        set _crsp2;
+677        exret=exret*100;
+678        mktrf=mktrf*100;
+679        run;
+
+NOTE: There were 47800163 observations read from the data set WORK._CRSP2.
+NOTE: The data set WORK._CRSP2 has 47800163 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           8.02 seconds
+      cpu time            6.76 seconds
+      
+
+680        
+681        
+682        proc sql;
+683        create table _crsp2
+684        as select a.*, b.recd, b.rdq1
+685        from _crsp2 a left join permnodate b
+686        on a.permno=b.permno
+687        and a.date=b.date;
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK._CRSP2 created, with 47800163 rows and 13 columns.
+
+688        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           28.74 seconds
+      cpu time            43.25 seconds
+      
+
+689        
+690        data storage.crspeventsave;
+691        set _crsp2;
+692        run;
+
+NOTE: There were 47800163 observations read from the data set WORK._CRSP2.
+NOTE: The data set STORAGE.CRSPEVENTSAVE has 47800163 observations and 13 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           12.13 seconds
+      cpu time            6.09 seconds
+      
+
+693        
+694        proc sort data=storage.crspeventsave; by permno rankdate; run;
+
+NOTE: There were 47800163 observations read from the data set 
+      STORAGE.CRSPEVENTSAVE.
+NOTE: The data set STORAGE.CRSPEVENTSAVE has 47800163 observations and 13 
+      variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           57.92 seconds
+      cpu time            47.07 seconds
+      
+
+695        proc reg data=storage.crspeventsave(where=(missing(recd) and
+695      ! missing(rdq1) and not missing (exret) and not missing(mktrf) and not
+695      ! missing(dvix)))
+696        noprint edf outest=storage.vixbetanoevent;
+697              model exret=mktrf dvix;
+698        	  by permno rankdate;
+699        run;
+
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11545 rankdate=15371
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=13858 rankdate=20300
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=17819 rankdate=21335
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=72055 rankdate=10988
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76085 rankdate=17256
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77368 rankdate=11747
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77461 rankdate=19782
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=79376 rankdate=15491
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=82465 rankdate=10988
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=83152 rankdate=20057
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=85962 rankdate=13999
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=86804 rankdate=14364
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87049 rankdate=17225
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90110 rankdate=20361
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90137 rankdate=17928
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90459 rankdate=17197
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           1:53.16
+      cpu time            1:40.40
+      
+NOTE: The data set STORAGE.VIXBETANOEVENT has 2290397 observations and 14 
+      variables.
+
+700        
+701        proc reg data=storage.crspeventsave(where=(missing(recd) and
+701      ! missing(rdq1) and not missing (exret) and not missing(mktrf) and not
+701      ! missing(dvix)))
+702        noprint edf outest=storage.vixbetaasymnoevent;
+703              model exret=mktrf dvix dvixpos;
+704        	  by permno rankdate;
+705        run;
+
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11545 rankdate=15371
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=13858 rankdate=20300
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=17819 rankdate=21335
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=72055 rankdate=10988
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76085 rankdate=17256
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77368 rankdate=11747
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77461 rankdate=19782
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=79376 rankdate=15491
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=82465 rankdate=10988
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=83152 rankdate=20057
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=85962 rankdate=13999
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=86804 rankdate=14364
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87049 rankdate=17225
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90110 rankdate=20361
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90137 rankdate=17928
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=90459 rankdate=17197
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           1:53.45
+      cpu time            1:41.32
+      
+NOTE: The data set STORAGE.VIXBETAASYMNOEVENT has 2290397 observations and 15 
+      variables.
+
+706        
+707        proc sql;
+708        create table storage.vixbetaasymnoevent
+709        as select a.*, b.meone, b.filterprc, b.pnum, b.nnum
+710        from storage.vixbetaasymnoevent a left join storage.vixbeta b
+711        on a.permno=b.permno
+712        and a.rankdate=b.rankdate;
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table STORAGE.VIXBETAASYMNOEVENT created, with 2290397 rows and 19 
+      columns.
+
+713        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           8.64 seconds
+      cpu time            4.04 seconds
+      
+
+714        
+715        proc sql;
+716        create table storage.vixbetaasymnoevent
+717        as select a.*, b.dvix as vixbeta, b._edf_+3 as nobs
+718        from storage.vixbetaasymnoevent a left join storage.vixbetanoevent b
+719        on a.permno=b.permno
+720        and a.rankdate=b.rankdate;
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table STORAGE.VIXBETAASYMNOEVENT created, with 2290397 rows and 21 
+      columns.
+
+721        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           5.62 seconds
+      cpu time            3.29 seconds
+      
+
+722        
+723        
+724        
+725        %let START=01JAN1985;
+726        %let END  =31DEC2022;
+727        %let sfilter = (exchcd in (1 2 3) and shrcd in (10,11));
+728        %let msfvars = permno date prc shrout;
+729        %let msevars = exchcd shrcd;
+730        
+731        %crspmerge(s=m,start=&START,end=&END,sfvars=&msfvars,sevars=&msevars,
+731      ! filters=&sfilter);
+
+#### START. Merging CRSP Stock File (msf) and Event File (mse)
+#### DONE . Dataset crsp_m Created!
+
+732        
+733        proc sql;
+734        create table storage.vixbetaasymnoevent
+735        as select distinct a.*, abs(b.prc*b.shrout) as meone, abs(b.prc) as
+735      ! filterprc, b.exchcd
+736        from storage.vixbetaasymnoevent a left join (select *,
+736      ! intnx('month',date,0,'E') as monthend from crsp_m) b
+737        on a.permno=b.permno
+738        and a.rankdate=b.monthend;
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+WARNING: Variable meone already exists on file STORAGE.VIXBETAASYMNOEVENT.
+WARNING: Variable filterprc already exists on file STORAGE.VIXBETAASYMNOEVENT.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table STORAGE.VIXBETAASYMNOEVENT created, with 2290397 rows and 22 
+      columns.
+
+739        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           5.85 seconds
+      cpu time            6.52 seconds
+      
+
+740        
+741        
+742        proc sort data=crsp_m; by date; run;
+
+NOTE: There were 2360681 observations read from the data set WORK.CRSP_M.
+NOTE: The data set WORK.CRSP_M has 2360681 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.30 seconds
+      cpu time            0.97 seconds
+      
+
+743        data crsp_m; set crsp_m; me=abs(prc)*shrout;
+743      ! monthend=intnx('month',date,0,'E');run;
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      16281 at 743:29   16281 at 743:37   
+NOTE: There were 2360681 observations read from the data set WORK.CRSP_M.
+NOTE: The data set WORK.CRSP_M has 2360681 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.84 seconds
+      cpu time            0.84 seconds
+      
+
+744        
+745        proc univariate data=crsp_m(where=(exchcd=1)) noprint;
+746           by monthend;
+747           var me;
+748           output out=nysebp pctlpts=20  pctlpre=me_
+749           pctlname=P20;
+750        run;
+
+NOTE: The data set WORK.NYSEBP has 456 observations and 2 variables.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.28 seconds
+      cpu time            0.27 seconds
+      
+
+751        
+752         proc sql;
+753         create table storage.vixbetaasymnoevent
+754         as select a.*, b.me_p20
+755         from storage.vixbetaasymnoevent a left join nysebp b
+756         on a.rankdate=b.monthend;
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table STORAGE.VIXBETAASYMNOEVENT created, with 2290397 rows and 23 
+      columns.
+
+757         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           5.15 seconds
+      cpu time            3.29 seconds
+      
+
+758        
+759         data storage.vixbetaasymnoevent;
+760         set storage.vixbetaasymnoevent;
+761         vixbetapos=dvix+dvixpos;
+762         vixbetaneg=dvix;
+763         run;
+
+NOTE: There were 2290397 observations read from the data set 
+      STORAGE.VIXBETAASYMNOEVENT.
+NOTE: The data set STORAGE.VIXBETAASYMNOEVENT has 2290397 observations and 25 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           5.22 seconds
+      cpu time            1.20 seconds
+      
+
+764        
+765        
+766        OPTIONS NOSYNTAXCHECK;
+767        &GRAPHTERM; ;*';*";*/;RUN;QUIT;
+768        ODS HTML5 (ID=WEB) CLOSE;
+769        

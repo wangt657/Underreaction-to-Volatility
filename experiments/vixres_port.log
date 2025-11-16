@@ -1,0 +1,268 @@
+﻿NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+5          OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+                                              ____________
+                                              36
+WARNING 36-12: SAS option VALIDVARNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+5        ! OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+5        ! VALIDMEMNAME=EXTEND;
+           ____________
+           36
+WARNING 36-12: SAS option VALIDMEMNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+6          
+7          OPTIONS NOSYNTAXCHECK;
+8          DATA _NULL_;
+9          RC=DLGCDIR('/home/ou/wangt657/Underreaction to
+9        ! volatility/experiments');
+10         RUN;
+
+NOTE: The current working directory is now "/home/ou/wangt657/Underreaction to 
+      volatility/experiments".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+11         OPTIONS NOSYNTAXCHECK;
+12         
+13         FILENAME _HTMLOUT %NRSTR("/home/ou/wangt657/Underreaction to
+13       ! volatility/experiments/vixres_port.html");
+14         
+15         FILENAME _GSFNAME TEMP;
+16         DATA _NULL_;
+17         CALL SYMPUT("GRAPHINIT","");
+18         CALL SYMPUT("GRAPHTERM","");
+19         RC=TSLVL('SASXGOPT','N');
+20         _ERROR_=0;
+21         IF (RC^=' ') THEN DO;
+22         CALL SYMPUT("GRAPHINIT","GOPTIONS RESET=ALL GSFNAME=_GSFNAME;");
+23         CALL SYMPUT("GRAPHTERM","GOPTIONS NOACCESSIBLE;");
+24         END;
+25         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         DATA _NULL_;
+27         RC=SYSPROD("PRODNUM002");
+28         IF (RC^=1) THEN DO;
+29         CALL SYMPUT("GRAPHINIT","");
+30         CALL SYMPUT("GRAPHTERM","");
+31         END;
+32         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         %LET SYSCC=0;
+34         %LET _CLIENTAPP='SAS Studio';
+35         %LET _CLIENTAPPABREV=Studio;
+36         %LET _CLIENTAPPVERSION=3.81;
+37         %LET _CLIENTVERSION=3.81;
+38         %LET _CLIENTMODE=background;
+39         %LET _SASSERVERNAME=%BQUOTE(localhost);
+40         %LET _SASHOSTNAME=%BQUOTE(wrds-sbd-05-w);
+41         %LET _SASPROGRAMFILEHOST=%BQUOTE(wrds-sbd-05-w);
+42         %LET _CLIENTUSERID=%BQUOTE(wangt657);
+43         %LET _CLIENTUSERNAME=%BQUOTE(tong wang);
+44         %LET CLIENTMACHINE=%BQUOTE(MC-UPPER-1.WIRELESS-PAT.OU.EDU);
+45         %LET _CLIENTMACHINE=%BQUOTE(MC-UPPER-1.WIRELESS-PAT.OU.EDU);
+46         %let SASWORKLOCATION="%sysfunc(getoption(work))/";
+47         FILENAME _CWD '.';
+48         DATA _NULL_;
+49         CALL SYMPUT('_SASWORKINGDIR',PATHNAME('_CWD'));
+50         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         FILENAME _CWD;
+NOTE: Fileref _CWD has been deassigned.
+52         
+53         %LET _SASPROGRAMFILE =
+53       ! %NRQUOTE(%NRSTR(/home/ou/wangt657/Underreaction to
+53       ! volatility/experiments/vixres_port.sas));
+54         %LET _EXECENV=SASStudio Background;
+55         %LET _SASWS_ = %BQUOTE(/home/ou/wangt657);
+56         %LET _SASWSTEMP_=%BQUOTE();
+57         ODS LISTING CLOSE;
+58         ODS AUTONAVIGATE OFF;
+59         ODS GRAPHICS ON;
+60         ODS HTML5 (ID=WEB) DEVICE=PNG GPATH="&_SASWSTEMP_" ENCODING=utf8
+60       ! FILE=_HTMLOUT (TITLE='Results: vixres_port.sas') STYLE=Htmlblue
+60       ! OPTIONS(BITMAP_MODE='INLINE' OUTLINE='ON' SVG_MODE='INLINE'
+60       ! CSS_PREFIX='.ods_cf7a2b04-d05c-4409-9fdc-131ba75a2925'
+60       ! BODY_ID='div_cf7a2b04-d05c-4409-9fdc-131ba75a2925' );
+NOTE: Writing HTML5(WEB) Body file: _HTMLOUT
+61         &GRAPHINIT;
+62         OPTIONS FILELOCKS=( '/' FAIL );
+63         
+64         *%include "&workpath/experiments/vixbeta_res.sas";
+65         libname storage '/scratch/ou/wangtong';
+NOTE: Libref STORAGE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /scratch/ou/wangtong
+66         %global workpath;
+67         %let workpath=/home/ou/wangt657/Underreaction to volatility;
+68         
+69         
+70         %include "&workpath/macros/simplebeta.sas";
+196        %simplebeta();
+
+#### START. Merging CRSP Stock File (msf) and Event File (mse)
+#### DONE . Dataset crsp_m Created!
+
+
+NOTE: There were 2258147 observations read from the data set WORK.CRSP_M.
+      WHERE (date>='01JAN1985'D and date<='31DEC2020'D);
+NOTE: The data set WORK.FIRSTANDLASTDATES has 20344 observations and 4 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.84 seconds
+      cpu time            0.83 seconds
+      
+
+
+NOTE: There were 20344 observations read from the data set 
+      WORK.FIRSTANDLASTDATES.
+NOTE: The data set WORK.PERMNOSRANKDATES has 2294725 observations and 2 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.60 seconds
+      cpu time            0.60 seconds
+      
+
+
+NOTE: There were 2294725 observations read from the data set 
+      WORK.PERMNOSRANKDATES.
+NOTE: The data set WORK.PERMNOSRANKDATES has 826101000 observations and 3 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           36.91 seconds
+      cpu time            33.40 seconds
+      
+
+
+#### START. Merging CRSP Stock File (dsf) and Event File (dse)
+#### DONE . Dataset crsp_d Created!
+
+
+NOTE: There were 48564763 observations read from the data set WORK.CRSP_D.
+      WHERE (not MISSING(ret)) and (ret>=-1);
+NOTE: The data set WORK._CRSP1 has 48564763 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           10.10 seconds
+      cpu time            10.08 seconds
+      
+
+NOTE: There were 25438 observations read from the data set FF.FACTORS_DAILY.
+NOTE: The data set WORK.FACTORS has 25438 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK._CRSP2 created, with 48564763 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           14.32 seconds
+      cpu time            25.73 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original 
+      data.
+NOTE: Table WORK.PERMNOSRANKDATES2 created, with 530902950 rows and 5 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           3:01:31.13
+      cpu time            3:03:42.88
+      
+
+
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           6:17.46
+      cpu time            6:16.38
+      
+NOTE: The data set STORAGE.SIMPLEBETA has 2151412 observations and 8 variables.
+NOTE: The data set WORK.OUTPUTDATA has 530902950 observations and 6 variables.
+
+
+NOTE: There were 530902950 observations read from the data set WORK.OUTPUTDATA.
+NOTE: The data set WORK.OUTPUTDATA has 530902950 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           1:31.55
+      cpu time            3:37.53
+      
+
+
+NOTE: There were 530902950 observations read from the data set WORK.OUTPUTDATA.
+NOTE: The data set WORK.IDIOVOL has 2151412 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           34.00 seconds
+      cpu time            33.92 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table STORAGE.SIMPLEBETA created, with 2151412 rows and 9 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.74 seconds
+      cpu time            2.14 seconds
+      
+
+
+NOTE: There were 2151412 observations read from the data set STORAGE.SIMPLEBETA.
+NOTE: The data set STORAGE.SIMPLEBETA has 2151412 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.69 seconds
+      cpu time            0.27 seconds
+      
+
+NOTE: Table WORK.PERMNOSRANKDATES has been dropped.
+NOTE: Table WORK.PERMNOSRANKDATES2 has been dropped.
+NOTE: Table WORK.FIRSTANDLASTDATES has been dropped.
+NOTE: Table WORK._CRSP2 has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           6.13 seconds
+      cpu time            6.12 seconds
+      
+
+197        /*
+198        proc sgplot data=storage.vixfactorday1;
+199        scatter x=mktrf y=dvix;
+200        run;
+201        
+202        proc reg data=storage.vixfactorday1 noprint;
+203        model dvix=mktrf;
+204          output out=storage.vixres
+205          r=dvixres;
+206        run;
+207        
+208        %vixbeta_res(1986, 2005);
+209        
+210        %portrettable(vixbeta_res, vixbeta_res, storage.vixoutres, ng=5,
+210      ! keepportret=1, portretname=vixportm,
+211        begindate='1Jan1986'd,enddate='31Dec2005'd, datafilter=filterprc>5
+211      ! and exchcd^=3,
+212        betalist=vixbeta_res ,longterm=6, charnw=1);
+213        
+214        */
+215        OPTIONS NOSYNTAXCHECK;
+216        &GRAPHTERM; ;*';*";*/;RUN;QUIT;
+217        ODS HTML5 (ID=WEB) CLOSE;
+218        
