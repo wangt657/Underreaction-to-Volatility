@@ -19,9 +19,13 @@ quit;
 data spy; set spy; if not missing(qret) then ret=qret; run;
 */
 
+data spxprcall;
+set storage.spxprc(where=(year(date)<2023)) storage.spxprc2324(where=(year(date)=2023));
+run;
+
 data options(rename=(strike=StrikePrice expdate=ExpirationDay call_vega=CallVega 
 put_vega=PutVega call_delta=CallDelta put_delta=PutDelta));
-set storage.spxprc;
+set spxprcall;
 where am_settlement=1 and intck('month',date,expdate)<=1 and date<'1jan2023'd and call_ask>call_bid and put_ask>put_bid
  and call_bid>0 and put_bid>0;
 CallPrice=mean(call_bid, call_ask);

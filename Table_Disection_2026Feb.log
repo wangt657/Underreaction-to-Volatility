@@ -1,0 +1,505 @@
+﻿NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+5          OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+                                              ____________
+                                              36
+WARNING 36-12: SAS option VALIDVARNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+5        ! OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+5        ! VALIDMEMNAME=EXTEND;
+           ____________
+           36
+WARNING 36-12: SAS option VALIDMEMNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+6          
+7          OPTIONS NOSYNTAXCHECK;
+8          DATA _NULL_;
+9          RC=DLGCDIR('/home/ou/wangt657/Underreaction to volatility');
+10         RUN;
+
+NOTE: The current working directory is now "/home/ou/wangt657/Underreaction to 
+      volatility".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+11         OPTIONS NOSYNTAXCHECK;
+12         
+13         FILENAME _HTMLOUT %NRSTR("/home/ou/wangt657/Underreaction to
+13       ! volatility/Table_Disection_2026Feb.html");
+14         
+15         FILENAME _GSFNAME TEMP;
+16         DATA _NULL_;
+17         CALL SYMPUT("GRAPHINIT","");
+18         CALL SYMPUT("GRAPHTERM","");
+19         RC=TSLVL('SASXGOPT','N');
+20         _ERROR_=0;
+21         IF (RC^=' ') THEN DO;
+22         CALL SYMPUT("GRAPHINIT","GOPTIONS RESET=ALL GSFNAME=_GSFNAME;");
+23         CALL SYMPUT("GRAPHTERM","GOPTIONS NOACCESSIBLE;");
+24         END;
+25         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         DATA _NULL_;
+27         RC=SYSPROD("PRODNUM002");
+28         IF (RC^=1) THEN DO;
+29         CALL SYMPUT("GRAPHINIT","");
+30         CALL SYMPUT("GRAPHTERM","");
+31         END;
+32         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         %LET SYSCC=0;
+34         %LET _CLIENTAPP='SAS Studio';
+35         %LET _CLIENTAPPABREV=Studio;
+36         %LET _CLIENTAPPVERSION=3.82;
+37         %LET _CLIENTVERSION=3.82;
+38         %LET _CLIENTMODE=background;
+39         %LET _SASSERVERNAME=%BQUOTE(localhost);
+40         %LET _SASHOSTNAME=%BQUOTE(wrds-sas9-w);
+41         %LET _SASPROGRAMFILEHOST=%BQUOTE(wrds-sas9-w);
+42         %LET _CLIENTUSERID=%BQUOTE(wangt657);
+43         %LET _CLIENTUSERNAME=%BQUOTE(Tong Wang);
+44         %LET CLIENTMACHINE=%BQUOTE(COX-66-210-81-90-STATIC.COXINET.NET);
+45         %LET _CLIENTMACHINE=%BQUOTE(COX-66-210-81-90-STATIC.COXINET.NET);
+46         %let SASWORKLOCATION="%sysfunc(getoption(work))/";
+47         FILENAME _CWD '.';
+48         DATA _NULL_;
+49         CALL SYMPUT('_SASWORKINGDIR',PATHNAME('_CWD'));
+50         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         FILENAME _CWD;
+NOTE: Fileref _CWD has been deassigned.
+52         
+53         %LET _SASPROGRAMFILE =
+53       ! %NRQUOTE(%NRSTR(/home/ou/wangt657/Underreaction to
+53       ! volatility/Table_Disection_2026Feb.sas));
+54         %LET _EXECENV=SASStudio Background;
+55         %LET _SASWS_ = %BQUOTE(/home/ou/wangt657);
+56         %LET _SASWSTEMP_=%BQUOTE();
+57         ODS LISTING CLOSE;
+58         ODS AUTONAVIGATE OFF;
+59         ODS GRAPHICS ON;
+60         ODS HTML5 (ID=WEB) DEVICE=PNG GPATH="&_SASWSTEMP_" ENCODING=utf8
+60       ! FILE=_HTMLOUT (TITLE='Results: Table_Disection_2026Feb.sas')
+60       ! STYLE=Htmlblue OPTIONS(BITMAP_MODE='INLINE' OUTLINE='ON'
+60       ! SVG_MODE='INLINE'
+60       ! CSS_PREFIX='.ods_27e3d14a-5498-4142-bd44-af4aeada769a'
+60       ! BODY_ID='div_27e3d14a-5498-4142-bd44-af4aeada769a' );
+NOTE: Writing HTML5(WEB) Body file: _HTMLOUT
+61         &GRAPHINIT;
+62         OPTIONS FILELOCKS=( '/' FAIL );
+63                libname storage '/scratch/ou/wangtong';
+NOTE: Libref STORAGE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /scratch/ou/wangtong
+64                libname mydata '/home/ou/wangt657/data';
+NOTE: Libref MYDATA was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /home/ou/wangt657/data
+65         
+66                %global workpath g_beginyear g_endyear;
+67                %let workpath=/home/ou/wangt657/Underreaction to volatility;
+68         
+69                %let g_beginyear=1986;
+70                %let g_endyear=2025;
+71         
+72                %include "&workpath/macros/readdata.sas";
+542               %include "&workpath/macros/vixfactor.sas";
+704        
+705               %include "&workpath/macros/welchbeta.sas";
+860               %include "&workpath/macros/vixbeta_allstock.sas";
+1027              %include "&workpath/macros/fvixbeta.sas";
+1121              %include "&workpath/macros/fundamentals_annual.sas";
+1404       
+1405              %include "&workpath/experiments/portrettable_test.sas";
+1702              %include "&workpath/experiments/portreturn_test.sas";
+1965       
+1966              %include "&workpath/macros/portrettable_factorzoo.sas";
+2138              %include "&workpath/macros/portreturn_factorzoo.sas";
+2440              %include "&workpath/macros/portrettable_factorzoo_twotime.sas"
+2440     ! ;
+2587              %include "&workpath/macros/portreturn_factorzoo_twotime.sas";
+2918       
+2919              %include "&workpath/macros/portrettable_factorzoo_nyse.sas";
+3065              %include "&workpath/macros/portreturn_factorzoo_nyse.sas";
+3355       
+3356              %include "&workpath/experiments/portchar_test.sas";
+3506              %include "&workpath/macros/ffmebe.sas";
+3710              %include "&workpath/macros/postform_portbeta_v2.sas";
+4255              %include "&workpath/macros/fvix_BGL.sas";
+4569              %include "&workpath/macros/fvix.sas";
+4838              %include "&workpath/macros/stockreturns.sas";
+5006              %include "&workpath/experiments/stockreturns_test.sas";
+5157       
+5158              %include "&workpath/macros/asymmetricvixbeta_ts_v2.sas";
+5588       
+5589              %include "&workpath/macros/readfactors.sas";
+5733              %include "/home/ou/wangt657/mymacros/regression.sas";
+5840       
+5841              %include "&workpath/macros/oibregressions.sas";
+6161              %include "&workpath/macros/event_windows.sas";
+6467              %include '/home/ou/wangt657/mymacros/suefinal.sas';
+6885              %include "&workpath/macros/realoptionports.sas";
+7104              %include "&workpath/macros/portfolio_indepsorts.sas";
+7763              %include "&workpath/macros/priceofriskdata.sas";
+7832              %include "&workpath/macros/vixportsubperiod_v2.sas";
+8129              %include "&workpath/macros/winsor.sas";
+8218              %include "&workpath/macros/crsreg.sas";
+8361              %include "&workpath/macros/crs_regressions_v2.sas";
+8419              %include "&workpath/macros/expfridays.sas";
+8517              %include "&workpath/macros/spxstraddlereturn.sas";
+8646              %include "&workpath/macros/dvixmonthly.sas";
+8730              %include "&workpath/macros/anomalybyvix.sas";
+8889              %include "&workpath/macros/ff5_nyse.sas";
+9418              %include "&workpath/macros/hxz_nyse.sas";
+9721              %include "&workpath/macros/Deltahedgedstraddle_final.sas";
+10099             %include "&workpath/macros/oexstraddles.sas";
+10262             %include "&workpath/macros/sp100dataprepare.sas";
+10350             %include "&workpath/macros/oexAMoption_pre96.sas";
+10370             %include "&workpath/macros/addtospxprc.sas";
+10399             %include "&workpath/macros/Table Maker.sas";
+10833             %include "&workpath/macros/Create_Bayesian_Data.sas";
+11003             %include "&workpath/macros/Vixbeta_Decompose.sas";
+11186             %include "&workpath/macros/VIX_Decompose_OwnData.sas";
+11417             %include "&workpath/macros/LTV_beta.sas";
+11566      
+11567      
+11568           /* Upload spxprc, sp100, oexprice, spx_oex_2324,
+11568    ! correlations_june, correlations_march */
+11569      
+11570            /*%readdata;*/
+11571            %stockreturns(0, 1, &g_beginyear, &g_endyear,stkfilters=exchcd
+11571    ! in (1 2 3));
+
+#### START. Merging CRSP Stock File (msf) and Event File (mse)
+WARNING: The variable lag_dlret in the DROP, KEEP, or RENAME list has never 
+         been referenced.
+WARNING: The variable lag_dlstcd in the DROP, KEEP, or RENAME list has never 
+         been referenced.
+#### DONE . Dataset crsp_m Created!
+
+NOTE: There were 3603683 observations read from the data set WORK.CRSP_M.
+NOTE: The data set WORK.CRSP_M has 3603683 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.68 seconds
+      cpu time            0.69 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      20628 at 18737:144   20628 at 18737:152   
+NOTE: There were 3501820 observations read from the data set WORK.CRSP_M.
+      WHERE (not MISSING(ret2)) or (not MISSING(dlret));
+NOTE: The data set WORK.CRSP_M has 3501820 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.92 seconds
+      cpu time            2.92 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.CRSP_M created, with 3501820 rows and 9 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           3.25 seconds
+      cpu time            5.94 seconds
+      
+
+NOTE: Invalid (or missing) arguments to the INTNX function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the INTCK function have caused the 
+      function to return a missing value.
+NOTE: Table STORAGE.MSFRET created, with 36076620 rows and 6 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           3:27.62
+      cpu time            3:44.34
+      
+
+
+NOTE: There were 36047726 observations read from the data set STORAGE.MSFRET.
+      WHERE not MISSING(lead);
+NOTE: The data set STORAGE.MSFRET has 36047726 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           10.09 seconds
+      cpu time            8.88 seconds
+      
+
+
+
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Deleting WORK.CRSP_M (memtype=DATA).
+
+
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+11572      
+11573            /*
+11574            %vixfactor(&g_beginyear, &g_endyear);
+11575            %fundamentals_annual(1974,&g_endyear);
+11576            %readfactorzoo;
+11577            %ffmebe(&g_endyear);
+11578            %vixbeta_allstock(&g_beginyear, &g_endyear);
+11579      
+11580            %stockreturnsndl(0, 1, &g_beginyear,
+11580    ! &g_endyear,stkfilters=exchcd in (1 2 3));
+11581            %suefinal;
+11582            %dvixmonthly;
+11583          */
+11584           /*
+11585            %addtospxprc;
+11586            %spxstraddlereturn;
+11587            %deltahedgedstraddle;
+11588            %sp100dataprepare;*/
+11589            /*run qsub oexoption.sh under Underreaction to
+11589    ! Volatility/Python folder, then run the function below.*/
+11590           /* %oexamoption_pre96;
+11591            %oexstraddles;
+11592            */
+11593           /*
+11594            %let repfilter=shrcd1 in (1 2 3) and shrcd2 in (0 1 2 3);
+11595            %let repdsffilter=shrcd1 in (1 2 3) and shrcd2 in (0 1 2 3);
+11596            %let g_suffix=full;
+11597      
+11598      
+11599            %postform_portbeta(Day,vixholdbeta,keepport=1,
+11599    ! betadata=vixbetaallstk, portname=vixportd&g_suffix,
+11599    ! START=1jan&g_beginyear,
+11600            END=31dec&g_endyear, filters=&repfilter,
+11600    ! dsffilters=&repdsffilter);
+11601            %fvix(calbeta=0,endyear=&g_endyear,vintage=&g_endyear,portnamed
+11601    ! aily=vixportd&g_suffix);
+11602            %fvixbeta(&g_beginyear, &g_endyear, &g_suffix);
+11603      
+11604            %makereptable(fullfirst, 1986, 2000, &repfilter, &repdsffilter,
+11604    !  &g_suffix, msfname=msfretndl, robustfvixb=0);
+11605            %makereptable(fullsecond, 2000, 2023, &repfilter,
+11605    ! &repdsffilter, &g_suffix, robustfvixb=0);
+11606      
+11607      
+11608            %let repfilter= shrcd in (10 11) and  compme>me20 and
+11608    ! filterprc>1;
+11609            %let repdsffilter= shrcd in (10 11);
+11610            %let g_suffix=robust;
+11611      
+11612      
+11613            %postform_portbeta(Day,vixholdbeta,keepport=1,betadata=vixbetaa
+11613    ! llstk, portname=vixportd&g_suffix,START=1jan&g_beginyear,
+11614            END=31dec&g_endyear, filters=&repfilter,
+11614    ! dsffilters=&repdsffilter);
+11615            %fvix(calbeta=0,endyear=&g_endyear,vintage=&g_endyear,portnamed
+11615    ! aily=vixportd&g_suffix);
+11616            %fvixbeta(&g_beginyear, &g_endyear, &g_suffix);
+11617      
+11618      
+11619            %makereptable(robustfirst, 1986, 2000, &repfilter,
+11619    ! &repdsffilter, &g_suffix, robustfvixb=0);
+11620            %makereptable(robustsecond, 2000, 2023, &repfilter,
+11620    ! &repdsffilter, &g_suffix, robustfvixb=0);
+11621      
+11622      
+11623            %let repfilter= shrcd in (10 11) and  compme>me20 and
+11623    ! filterprc>1 and exchcd^=3;
+11624            %let repdsffilter= shrcd in (10 11) and exchcd^=3;
+11625            %let g_suffix=robustnas;
+11626      
+11627      
+11628            %postform_portbeta(Day,vixholdbeta,keepport=1,betadata=vixbetaa
+11628    ! llstk, portname=vixportd&g_suffix,START=1jan&g_beginyear,
+11629            END=31dec&g_endyear, filters=&repfilter,
+11629    ! dsffilters=&repdsffilter);
+11630            %fvix(calbeta=0,endyear=&g_endyear,vintage=&g_endyear,portnamed
+11630    ! aily=vixportd&g_suffix);
+11631            %fvixbeta(&g_beginyear, &g_endyear, &g_suffix);
+11632      
+11633      
+11634            %makereptable(nonasfirst, 1986, 2000, &repfilter,
+11634    ! &repdsffilter, &g_suffix, robustfvixb=0);
+11635            %makereptable(nonassecond, 2000, 2023, &repfilter,
+11635    ! &repdsffilter, &g_suffix, robustfvixb=0);
+11636      
+11637      
+11638      
+11639            %optionsummary;
+11640      
+11641      
+11642            %factorzooalpha(vixouta, vixbeta, 1986, 2000);
+11643            %factorzooalpha(vixoutb, vixbeta, 2000, 2023);
+11644      
+11645            */
+11646      
+11647          /*
+11648            %let repfilter=shrcd1 in (1 2 3) and shrcd2 in (0 1 2 3);
+11649            %let repdsffilter=shrcd1 in (1 2 3) and shrcd2 in (0 1 2 3);
+11650      
+11651            %makedsasymtable(fullfirst, 1986, 2000, &repfilter,
+11651    ! &repdsffilter);
+11652            %makedsasymtable(fullsecond, 2000, 2023, &repfilter,
+11652    ! &repdsffilter);
+11653      
+11654      
+11655            %let repfilter= shrcd in (10 11) and  compme>me20 and
+11655    ! filterprc>1 and exchcd^=3;
+11656            %let repdsffilter= shrcd in (10 11) and exchcd^=3;
+11657      
+11658            %makedsasymtable(nonasfirst, 1986, 2000, &repfilter,
+11658    ! &repdsffilter);
+11659            %makedsasymtable(nonassecond, 2000, 2023, &repfilter,
+11659    ! &repdsffilter);
+11660      
+11661            %let repfilter= shrcd in (10 11) and  compme>me20 and
+11661    ! filterprc>1;
+11662            %let repdsffilter= shrcd in (10 11);
+11663      
+11664            %makedsasymtable(robustfirst, 1986, 2000, &repfilter,
+11664    ! &repdsffilter);
+11665            %makedsasymtable(robustsecond, 2000, 2023, &repfilter,
+11665    ! &repdsffilter);
+11666      
+11667      
+11668            %factorzooalpha(posvixoutdsa, vixbetapos, 1986, 2000, ds=1,
+11668    ! dsvar=vixbetaneg);
+11669            %factorzooalpha(posvixoutdsb, vixbetapos, 2000, 2023, ds=1,
+11669    ! dsvar=vixbetaneg);
+11670      
+11671            %factorzooalpha(negvixoutdsa, vixbetaneg, 1986, 2000, ds=1,
+11671    ! dsvar=vixbetapos);
+11672            %factorzooalpha(negvixoutdsb, vixbetaneg, 2000, 2023, ds=1,
+11672    ! dsvar=vixbetapos);
+11673      
+11674            %factorzooalpha(vixoutdsposa, vixbeta, 1986, 2000, ds=1,
+11674    ! dsvar=vixbetapos);
+11675            %factorzooalpha(vixoutdsposb, vixbeta, 2000, 2023, ds=1,
+11675    ! dsvar=vixbetapos);
+11676      
+11677            %factorzooalpha(posvixoutnocrids, vixbetapos, 2000, 2023,
+11677    ! yearexclude=2008 2009 2020 2021, modellist=raw ff6 q bs6 m6,ds=1,
+11677    ! dsvar=vixbetaneg);
+11678            %factorzooalpha(negvixoutnocrids, vixbetaneg, 2000, 2023,
+11678    ! yearexclude=2008 2009 2020 2021, modellist=raw ff6 q bs6 m6,ds=1,
+11678    ! dsvar=vixbetapos);
+11679      
+11680      
+11681      	  %asymtsshell(1986, 2000, vixbetapos, dvix, tsdvixposdshalf1,
+11681    ! depvar=ret, dsvar=vixbetaneg, dsind=1);
+11682      	  %asymtsshell(2000, 2023, vixbetapos, dvix, tsdvixposdshalf2,
+11682    ! depvar=ret, dsvar=vixbetaneg, dsind=1);
+11683      
+11684      	  %asymtsshell(1986, 2000, vixbetaneg, dvix, tsdvixnegdshalf1,
+11684    ! depvar=ret, dsvar=vixbetapos, dsind=1);
+11685      	  %asymtsshell(2000, 2023, vixbetaneg, dvix, tsdvixnegdshalf2,
+11685    ! depvar=ret, dsvar=vixbetapos, dsind=1);
+11686      
+11687      
+11688        	  %asymtsshell(2000, 2023, vixbetapos, dvix, tsdvixposdshalf2mc,
+11688    ! dsvar=vixbetaneg, dsind=1, depvar=ret, controls=lagmktrf evrp tchi
+11688    ! shtint tby lty tms pce crdstd i_k accrul gpce eqis);
+11689       	  %asymtsshell(2000, 2023, vixbetaneg, dvix, tsdvixnegdshalf2mc,
+11689    ! dsvar=vixbetapos, dsind=1, depvar=ret, controls=lagmktrf evrp tchi
+11689    ! shtint tby lty tms pce crdstd i_k accrul gpce eqis);
+11690      
+11691      	  %asymtsshell(2000, 2023, vixbetapos, dvix,
+11691    ! tsdvixposdshalf2vs,dsvar=vixbetaneg, dsind=1, usevixshock=1,
+11691    ! depvar=ret);
+11692            %asymtsshell(2000, 2023, vixbetaneg, dvix,
+11692    ! tsdvixnegdshalf2vs,dsvar=vixbetapos, dsind=1, usevixshock=1,
+11692    ! depvar=ret);
+11693      
+11694      */
+11695      /*
+11696      
+11697      	%include "&workpath/macros/portrettable.sas";
+11698      	%include "&workpath/macros/portreturn.sas";
+11699      	%include "&workpath/macros/portchar.sas";
+11700      	
+11701      	
+11702      	  %asymmetricvixbeta_ts(dvix, mktadjret, vixbeta, vixbetaneg,
+11702    ! suffix=full, testmarket=1, startyear=1986, endyear=2023,
+11702    ! vixbetadata=vixbetaallstk, istart=6, dsind=0, filters=shrcd1 in (1 2
+11702    ! 3) and shrcd2 in (0 1 2 3), portdata=vixportm1);
+11703      	
+11704      	
+11705            proc export data=storage.mktpredsymlm
+11705    ! outfile="&workpath/tables/update2024/Dissection/TABLE5_PANEL_A.xlsx"
+11705    ! dbms=xlsx replace; run;
+11706      	
+11707         	  proc export data=storage.mktpredsym
+11707    ! outfile="&workpath/tables/update2024/Dissection/TABLE5_PANEL_A1.xlsx"
+11707    !  dbms=xlsx replace; run;
+11708      	
+11709      	  proc export data=storage.mktpredasym
+11709    ! outfile="&workpath/tables/update2024/Dissection/TABLE5_PANEL_A2.xlsx"
+11709    !  dbms=xlsx replace; run;
+11710      		
+11711      	
+11712      	  %asymmetricvixbeta_ts(dvix, mktadjret, vixbeta, vixbetaneg,
+11712    ! suffix=full, testmarket=1, startyear=1986, endyear=2000,
+11712    ! vixbetadata=vixbetaallstk, istart=6, dsind=0, filters=shrcd1 in (1 2
+11712    ! 3) and shrcd2 in (0 1 2 3), portdata=vixportm1, mktsuffix=h1);
+11713      	  %asymmetricvixbeta_ts(dvix, mktadjret, vixbeta, vixbetaneg,
+11713    ! suffix=full, testmarket=1, startyear=2001, endyear=2023,
+11713    ! vixbetadata=vixbetaallstk, istart=6, dsind=0, filters=shrcd1 in (1 2
+11713    ! 3) and shrcd2 in (0 1 2 3), portdata=vixportm1, mktsuffix=h2);
+11714      
+11715      	 data mktpredasym;
+11716      	 set storage.mktpredasymh1 storage.mktpredasymh2;
+11717      	 run;
+11718      	
+11719      	 proc export data=mktpredasym
+11719    ! outfile="&workpath/tables/update2024/Dissection/TABLE5_PANEL_A3.xlsx"
+11719    !  dbms=xlsx replace; run;
+11720      
+11721           %create_bayesian_data;*/
+11722           /*Run Calculate Change in CE Jupyter Notebook*/
+11723          /*
+11724           %Vix_Decompose;
+11725           %Vixbeta_Decompose(2004, 2023, inputdata=vixcomponents_med,
+11725    ! suffix=med);
+11726           %Vixbeta_Decompose(2004, 2023, inputdata=vixcomponents);
+11727            %ltv_beta(&g_beginyear, &g_endyear);
+11728      
+11729      
+11730      
+11731            %asymtsshell(1986, 2000, vixbetapos, dvix, tsdvixposdshalf1,
+11731    ! controls=lagmktrf evrp, depvar=ret, dsvar=vixbetaneg, dsind=1);
+11732      	  %asymtsshell(2000, 2023, vixbetapos, dvix, tsdvixposdshalf2,
+11732    ! controls=lagmktrf evrp, depvar=ret, dsvar=vixbetaneg, dsind=1);
+11733      
+11734      
+11735          */
+11736      
+11737      
+11738      OPTIONS NOSYNTAXCHECK;
+11739      &GRAPHTERM; ;*';*";*/;RUN;QUIT;
+11740      ODS HTML5 (ID=WEB) CLOSE;
+11741      

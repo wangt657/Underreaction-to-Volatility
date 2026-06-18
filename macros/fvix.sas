@@ -183,7 +183,6 @@ run;
     data storage.&fvixoutname;
     set 
     postfvixbeta;
-    
     run;
 /*
 proc reg data=vixportm1(where=(retdate<'1jan2023'd)) outest=postfvixbetafull(keep=port mimicret);

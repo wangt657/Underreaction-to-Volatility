@@ -1,0 +1,3308 @@
+1                                                          The SAS System                       Saturday, April 25, 2026 12:14:00 PM
+
+NOTE: Copyright (c) 2023 by SAS Institute Inc., Cary, NC, USA. 
+NOTE: SAS (r) Proprietary Software 9.4 (TS1M8 MBCS3170) 
+      Licensed to UNIVERSITY OF PENNSYLVANIA - SFA T&R, Site 70055201.
+NOTE: This session is executing on the Linux 5.14.0-611.16.1.el9_7.x86_64 (LIN X64) platform.
+
+
+
+NOTE: Analytical products:
+      
+      SAS/STAT 15.3
+      SAS/ETS 15.3
+      SAS/OR 15.3
+      SAS/IML 15.3
+      SAS/QC 15.3
+
+NOTE: Additional host information:
+
+ Linux LIN X64 5.14.0-611.16.1.el9_7.x86_64 #1 SMP PREEMPT_DYNAMIC Mon Dec 22 12:21:56 UTC 2025 x86_64 Rocky Linux release 9.7 
+      (Blue Onyx) 
+
+      *** Welcome to Wharton Research Data Services (WRDS) ***
+
+WRDS is developed and run by the Wharton School at the University of
+Pennsylvania. We provide access to the databases that define empirical,
+seminal research in the fields of accounting, banking, economics,
+finance, insurance, management, marketing, public policy, risk
+management, and statistics.
+
+If you are not an authorized user of this system, disconnect now.
+All activity is strictly monitored. There may be severe criminal and
+civil penalties for unauthorized access or use of computing resources.
+
+Please report any problems to wrds-support@wharton.upenn.edu.
+
+------------------------------------------------------------------------------
+
+             *** Wharton Research Data Services (WRDS) on SSRN ***
+
+Submit to the WRDS Research Paper Series (RPS) on SSRN – a searchable repository of all papers submitted to SSRN that cite WRDS 
+in their work. This RPS will elevate researchers’ visibility, increase your Eigenfactor® score, and build a specialized research 
+base for others to explore easily.
+
+  View Abstracts:            http://bit.ly/2qOrt9f
+  Submit to the WRDS RPS:    http://bit.ly/2rjrENk
+
+------------------------------------------------------------------------------
+
+  *** NEW Learning Resources for Researchers, Instructors, and Librarians ***
+
+Curated, guided, self-paced, competency-based access to our data, analytics, research, and technology solutions. In the classroom 
+or at home, for 25+ years Wharton Research Data Services (WRDS) has supported users with targeted solutions that underpin research, 
+reinforce learning, and enable discovery. Visit the WRDS website www.whartonwrds.com to view the full suite of Learning Pathways.  
+
+------------------------------------------------------------------------------
+
+                 *** Upcoming WRDS Maintenance Announcement ***
+
+      The WRDS servers will be undergoing regularly scheduled
+2                                                          The SAS System                       Saturday, April 25, 2026 12:14:00 PM
+
+      maintenance from 8:00am - 11:00am ET on Thursday, August 13, 2026.
+      This will affect the WRDS Cloud system and PC-SAS access. We will
+      be patching the systems to provide the most up-to-date
+      computing environment for your research programming needs.
+
+      You will not be able to access the servers while the
+      maintenance is in progress. WRDS Cloud jobs WILL BE
+      TERMINATED, and access to the WRDS Cloud head nodes
+      will be disabled for the duration of the maintenance window.
+      PC-SAS/CONNECT sessions and WRDS SAS/STUDIO sessions will be
+      interrupted, and will need to be restarted following the
+      completion of the maintenance window.
+
+      Please contact wrds-support@wharton.upenn.edu if you have any
+      questions or concerns. Thank you.
+
+
+
+NOTE: SAS initialization used:
+      real time           0.09 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: AUTOEXEC processing beginning; file is /home/ou/wangt657/autoexec.sas.
+
+NOTE: Libref CRLCMACR was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/eventus/pgm/crlcmacr
+NOTE: Libref VOLINDEX was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/eventus/sasdata
+NOTE: Libref AHA was successfully assigned as follows: 
+      Levels:           8
+      Engine(1):        V9 
+      Physical Name(1): /wrds/aha/sasdata/annual_survey
+      Engine(2):        V9 
+      Physical Name(2): /wrds/aha/sasdata/it_survey
+      Engine(3):        V9 
+      Physical Name(3): /wrds/aha/sasdata/hcris
+      Engine(4):        V9 
+      Physical Name(4): /wrds/aha/sasdata/annual_survey_3years
+      Engine(5):        V9 
+      Physical Name(5): /wrds/aha/sasdata/it_survey_3years
+      Engine(6):        V9 
+      Physical Name(6): /wrds/aha/sasdata/hcris_3years
+      Engine(7):        V9 
+      Physical Name(7): /wrds/aha/sasdata/annual_survey_history
+      Engine(8):        V9 
+      Physical Name(8): /wrds/aha/sasdata/common
+NOTE: Libref AHASAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/aha
+NOTE: Libref AUDIT was successfully assigned as follows: 
+      Levels:           7
+      Engine(1):        V9 
+      Physical Name(1): /wrds/audit/sasdata/common
+      Engine(2):        V9 
+      Physical Name(2): /wrds/audit/sasdata/audit_comp
+      Engine(3):        V9 
+      Physical Name(3): /wrds/audit/sasdata/acct_os
+      Engine(4):        V9 
+      Physical Name(4): /wrds/audit/sasdata/corp_legal
+      Engine(5):        V9 
+      Physical Name(5): /wrds/audit/sasdata/europe
+      Engine(6):        V9 
+      Physical Name(6): /wrds/audit/sasdata/oia
+      Engine(7):        V9 
+      Physical Name(7): /wrds/audit/sasdata/sedar
+NOTE: Libref AUDITSMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/audit
+NOTE: Libref BANK was successfully assigned as follows: 
+      Levels:           8
+      Engine(1):        V9 
+      Physical Name(1): /wrds/bank/sasdata
+      Engine(2):        V9 
+      Physical Name(2): /wrds/bank/sasdata/call
+      Engine(3):        V9 
+      Physical Name(3): /wrds/bank/sasdata/commercial
+      Engine(4):        V9 
+      Physical Name(4): /wrds/bank/sasdata/common
+      Engine(5):        V9 
+      Physical Name(5): /wrds/bank/sasdata/holding
+      Engine(6):        V9 
+      Physical Name(6): /wrds/bank/sasdata/linking
+      Engine(7):        V9 
+      Physical Name(7): /wrds/bank/sasdata/premium
+      Engine(8):        V9 
+      Physical Name(8): /wrds/bank/sasdata/structure
+NOTE: Libref BANKSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/bank/premium
+NOTE: Libref BLOCK was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/blockholders/sasdata
+NOTE: Libref BOARDEX was successfully assigned as follows: 
+      Levels:           4
+      Engine(1):        V9 
+      Physical Name(1): /wrds/boardex/sasdata/na
+      Engine(2):        V9 
+      Physical Name(2): /wrds/boardex/sasdata/eur
+      Engine(3):        V9 
+      Physical Name(3): /wrds/boardex/sasdata/uk
+      Engine(4):        V9 
+      Physical Name(4): /wrds/boardex/sasdata/row
+NOTE: Libref BOARDSMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/boardex
+NOTE: Libref BVD was successfully assigned as follows: 
+      Levels:           9
+      Engine(1):        V9 
+      Physical Name(1): /wrds/bvd/sasdata/ama_v
+      Engine(2):        V9 
+      Physical Name(2): /wrds/bvd/sasdata/ama_l
+      Engine(3):        V9 
+      Physical Name(3): /wrds/bvd/sasdata/ama_m
+      Engine(4):        V9 
+      Physical Name(4): /wrds/bvd/sasdata/ama_s
+      Engine(5):        V9 
+      Physical Name(5): /wrds/bvd/sasdata/bankf
+      Engine(6):        V9 
+      Physical Name(6): /wrds/bvd/sasdata/os
+      Engine(7):        V9 
+      Physical Name(7): /wrds/bvd/sasdata/bvdorbis/ob_l
+      Engine(8):        V9 
+      Physical Name(8): /wrds/bvd/sasdata/bvdorbis/ob_m
+      Engine(9):        V9 
+      Physical Name(9): /wrds/bvd/sasdata/bvdorbis/ob_s
+NOTE: Libref BVDSAMP was successfully assigned as follows: 
+      Levels:           3
+      Engine(1):        V9 
+      Physical Name(1): /wrds/samples/sasdata/bvd_ama
+      Engine(2):        V9 
+      Physical Name(2): /wrds/samples/sasdata/bvdbankf
+      Engine(3):        V9 
+      Physical Name(3): /wrds/samples/sasdata/bvdorbis
+NOTE: Libref CANDID was successfully assigned as follows: 
+      Levels:           3
+      Engine(1):        V9 
+      Physical Name(1): /wrds/candid/sasdata/candid_3_year
+      Engine(2):        V9 
+      Physical Name(2): /wrds/candid/sasdata/candid_6_year
+      Engine(3):        V9 
+      Physical Name(3): /wrds/candid/sasdata/candid_9_year
+NOTE: Libref CALCBNCH was successfully assigned as follows: 
+      Levels:           17
+      Engine(1):        V9 
+      Physical Name(1): /wrds/calcbench/sasdata
+      Engine(2):        V9 
+      Physical Name(2): /wrds/calcbench/sasdata/ap_ar
+      Engine(3):        V9 
+      Physical Name(3): /wrds/calcbench/sasdata/business_combinations
+      Engine(4):        V9 
+      Physical Name(4): /wrds/calcbench/sasdata/commitment_contingency
+      Engine(5):        V9 
+      Physical Name(5): /wrds/calcbench/sasdata/concentration_risk
+      Engine(6):        V9 
+      Physical Name(6): /wrds/calcbench/sasdata/common
+      Engine(7):        V9 
+      Physical Name(7): /wrds/calcbench/sasdata/derivatives_hedging
+      Engine(8):        V9 
+      Physical Name(8): /wrds/calcbench/sasdata/discontinued_ops
+      Engine(9):        V9 
+      Physical Name(9): /wrds/calcbench/sasdata/equity_investments
+      Engine(10):        V9 
+      Physical Name(10): /wrds/calcbench/sasdata/equity_compensation
+      Engine(11):        V9 
+      Physical Name(11): /wrds/calcbench/sasdata/fair_value
+      Engine(12):        V9 
+      Physical Name(12): /wrds/calcbench/sasdata/business_segments
+      Engine(13):        V9 
+      Physical Name(13): /wrds/calcbench/sasdata/goodwill
+      Engine(14):        V9 
+      Physical Name(14): /wrds/calcbench/sasdata/income_tax
+      Engine(15):        V9 
+      Physical Name(15): /wrds/calcbench/sasdata/inventory
+      Engine(16):        V9 
+      Physical Name(16): /wrds/calcbench/sasdata/leases
+      Engine(17):        V9 
+      Physical Name(17): /wrds/calcbench/sasdata/equity_repurchases
+NOTE: Libref CALCSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/calcbench
+NOTE: Libref CBOE was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/cboe/sasdata
+      Engine(2):        V9 
+      Physical Name(2): /wrds/cboe/sasdata/options_eod
+NOTE: Libref CBOESAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/cboe/options_eod
+NOTE: Libref CDDSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/candid
+NOTE: Libref CIQ was successfully assigned as follows: 
+      Levels:           7
+      Engine(1):        V9 
+      Physical Name(1): /wrds/capitaliq/sasdata/helper
+      Engine(2):        V9 
+      Physical Name(2): /wrds/capitaliq/sasdata/pplintel
+      Engine(3):        V9 
+      Physical Name(3): /wrds/capitaliq/sasdata/keydev
+      Engine(4):        V9 
+      Physical Name(4): /wrds/capitaliq/sasdata/capstructure
+      Engine(5):        V9 
+      Physical Name(5): /wrds/capitaliq/sasdata/ratings
+      Engine(6):        V9 
+      Physical Name(6): /wrds/capitaliq/sasdata/transactions
+      Engine(7):        V9 
+      Physical Name(7): /wrds/capitaliq/sasdata/transcripts
+NOTE: Libref CIQSAMP was successfully assigned as follows: 
+      Levels:           7
+      Engine(1):        V9 
+      Physical Name(1): /wrds/ciqsamp/sasdata/capstructure
+      Engine(2):        V9 
+      Physical Name(2): /wrds/ciqsamp/sasdata/helper
+      Engine(3):        V9 
+      Physical Name(3): /wrds/ciqsamp/sasdata/keydev
+      Engine(4):        V9 
+      Physical Name(4): /wrds/ciqsamp/sasdata/pplintel
+      Engine(5):        V9 
+      Physical Name(5): /wrds/ciqsamp/sasdata/ratings
+      Engine(6):        V9 
+      Physical Name(6): /wrds/ciqsamp/sasdata/transactions
+      Engine(7):        V9 
+      Physical Name(7): /wrds/ciqsamp/sasdata/transcripts
+NOTE: Libref CISDM was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/morningstar/sasdata/cisdm
+NOTE: Libref CISDMSMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/morningstar
+NOTE: Libref COMPBD was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/comp/sasdata/d_bank
+NOTE: Libref COMPB was successfully assigned as follows: 
+      Levels:           1
+      Engine(1):        V9 
+      Physical Name(1): /wrds/comp/sasdata/d_bank
+NOTE: Libref COMPGD was successfully assigned as follows: 
+      Levels:           7
+      Engine(1):        V9 
+      Physical Name(1): /wrds/comp/sasdata/d_global
+      Engine(2):        V9 
+      Physical Name(2): /wrds/comp/sasdata/d_global/company
+      Engine(3):        V9 
+      Physical Name(3): /wrds/comp/sasdata/d_global/currency
+      Engine(4):        V9 
+      Physical Name(4): /wrds/comp/sasdata/d_global/dictionary
+      Engine(5):        V9 
+      Physical Name(5): /wrds/comp/sasdata/d_global/economy
+      Engine(6):        V9 
+      Physical Name(6): /wrds/comp/sasdata/d_global/index
+      Engine(7):        V9 
+      Physical Name(7): /wrds/comp/sasdata/d_global/security
+NOTE: Libref COMPG was successfully assigned as follows: 
+      Levels:           7
+      Engine(1):        V9 
+      Physical Name(1): /wrds/comp/sasdata/d_global
+      Engine(2):        V9 
+      Physical Name(2): /wrds/comp/sasdata/d_global/company
+      Engine(3):        V9 
+      Physical Name(3): /wrds/comp/sasdata/d_global/currency
+      Engine(4):        V9 
+      Physical Name(4): /wrds/comp/sasdata/d_global/dictionary
+      Engine(5):        V9 
+      Physical Name(5): /wrds/comp/sasdata/d_global/economy
+      Engine(6):        V9 
+      Physical Name(6): /wrds/comp/sasdata/d_global/index
+      Engine(7):        V9 
+      Physical Name(7): /wrds/comp/sasdata/d_global/security
+NOTE: Libref COMPNAD was successfully assigned as follows: 
+      Levels:           14
+      Engine(1):        V9 
+      Physical Name(1): /wrds/comp/sasdata/d_na
+      Engine(2):        V9 
+      Physical Name(2): /wrds/comp/sasdata/d_na/company
+      Engine(3):        V9 
+      Physical Name(3): /wrds/comp/sasdata/d_na/currency
+      Engine(4):        V9 
+      Physical Name(4): /wrds/comp/sasdata/d_na/dictionary
+      Engine(5):        V9 
+      Physical Name(5): /wrds/comp/sasdata/d_na/economy
+      Engine(6):        V9 
+      Physical Name(6): /wrds/comp/sasdata/d_na/index
+      Engine(7):        V9 
+      Physical Name(7): /wrds/comp/sasdata/d_na/industry
+      Engine(8):        V9 
+      Physical Name(8): /wrds/comp/sasdata/d_na/insider
+      Engine(9):        V9 
+      Physical Name(9): /wrds/comp/sasdata/d_na/institution
+      Engine(10):        V9 
+      Physical Name(10): /wrds/comp/sasdata/d_na/pension
+      Engine(11):        V9 
+      Physical Name(11): /wrds/comp/sasdata/d_na/rating
+      Engine(12):        V9 
+      Physical Name(12): /wrds/comp/sasdata/d_na/security
+      Engine(13):        V9 
+      Physical Name(13): /wrds/comp/sasdata/d_na/segments_current
+      Engine(14):        V9 
+      Physical Name(14): /wrds/comp/sasdata/d_na/transparency
+NOTE: Libref COMPA was successfully assigned as follows: 
+      Levels:           14
+      Engine(1):        V9 
+      Physical Name(1): /wrds/comp/sasdata/d_na
+      Engine(2):        V9 
+      Physical Name(2): /wrds/comp/sasdata/d_na/company
+      Engine(3):        V9 
+      Physical Name(3): /wrds/comp/sasdata/d_na/currency
+      Engine(4):        V9 
+      Physical Name(4): /wrds/comp/sasdata/d_na/dictionary
+      Engine(5):        V9 
+      Physical Name(5): /wrds/comp/sasdata/d_na/economy
+      Engine(6):        V9 
+      Physical Name(6): /wrds/comp/sasdata/d_na/index
+      Engine(7):        V9 
+      Physical Name(7): /wrds/comp/sasdata/d_na/industry
+      Engine(8):        V9 
+      Physical Name(8): /wrds/comp/sasdata/d_na/insider
+      Engine(9):        V9 
+      Physical Name(9): /wrds/comp/sasdata/d_na/institution
+      Engine(10):        V9 
+      Physical Name(10): /wrds/comp/sasdata/d_na/pension
+      Engine(11):        V9 
+      Physical Name(11): /wrds/comp/sasdata/d_na/rating
+      Engine(12):        V9 
+      Physical Name(12): /wrds/comp/sasdata/d_na/security
+      Engine(13):        V9 
+      Physical Name(13): /wrds/comp/sasdata/d_na/segments_current
+      Engine(14):        V9 
+      Physical Name(14): /wrds/comp/sasdata/d_na/transparency
+NOTE: Libref COMPDCUR was successfully assigned as follows: 
+      Levels:           22
+      Engine(1):        V9 
+      Physical Name(1): /wrds/comp/sasdata/d_na
+      Engine(2):        V9 
+      Physical Name(2): /wrds/comp/sasdata/d_na/company
+      Engine(3):        V9 
+      Physical Name(3): /wrds/comp/sasdata/d_na/currency
+      Engine(4):        V9 
+      Physical Name(4): /wrds/comp/sasdata/d_na/dictionary
+      Engine(5):        V9 
+      Physical Name(5): /wrds/comp/sasdata/d_na/economy
+      Engine(6):        V9 
+      Physical Name(6): /wrds/comp/sasdata/d_na/index
+      Engine(7):        V9 
+      Physical Name(7): /wrds/comp/sasdata/d_na/industry
+      Engine(8):        V9 
+      Physical Name(8): /wrds/comp/sasdata/d_na/insider
+      Engine(9):        V9 
+      Physical Name(9): /wrds/comp/sasdata/d_na/institution
+      Engine(10):        V9 
+      Physical Name(10): /wrds/comp/sasdata/d_na/pension
+      Engine(11):        V9 
+      Physical Name(11): /wrds/comp/sasdata/d_na/rating
+      Engine(12):        V9 
+      Physical Name(12): /wrds/comp/sasdata/d_na/security
+      Engine(13):        V9 
+      Physical Name(13): /wrds/comp/sasdata/d_na/segments_current
+      Engine(14):        V9 
+      Physical Name(14): /wrds/comp/sasdata/d_na/transparency
+      Engine(15):        V9 
+      Physical Name(15): /wrds/comp/sasdata/d_bank
+      Engine(16):        V9 
+      Physical Name(16): /wrds/comp/sasdata/d_global
+      Engine(17):        V9 
+      Physical Name(17): /wrds/comp/sasdata/d_global/company
+      Engine(18):        V9 
+      Physical Name(18): /wrds/comp/sasdata/d_global/currency
+      Engine(19):        V9 
+      Physical Name(19): /wrds/comp/sasdata/d_global/dictionary
+      Engine(20):        V9 
+      Physical Name(20): /wrds/comp/sasdata/d_global/economy
+      Engine(21):        V9 
+      Physical Name(21): /wrds/comp/sasdata/d_global/index
+      Engine(22):        V9 
+      Physical Name(22): /wrds/comp/sasdata/d_global/security
+NOTE: Libref COMPSEGD was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/comp/sasdata/d_seghist
+      Engine(2):        V9 
+      Physical Name(2): /wrds/comp/sasdata/d_na
+NOTE: Libref COMPSEG was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/comp/sasdata/d_seghist
+      Engine(2):        V9 
+      Physical Name(2): /wrds/comp/sasdata/d_na
+NOTE: Libref EXECCOMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/comp/sasdata/execcomp
+NOTE: Libref COMPD was successfully assigned as follows: 
+      Levels:           22
+      Engine(1):        V9 
+      Physical Name(1): /wrds/comp/sasdata/d_na
+      Engine(2):        V9 
+      Physical Name(2): /wrds/comp/sasdata/d_na/company
+      Engine(3):        V9 
+      Physical Name(3): /wrds/comp/sasdata/d_na/currency
+      Engine(4):        V9 
+      Physical Name(4): /wrds/comp/sasdata/d_na/dictionary
+      Engine(5):        V9 
+      Physical Name(5): /wrds/comp/sasdata/d_na/economy
+      Engine(6):        V9 
+      Physical Name(6): /wrds/comp/sasdata/d_na/index
+      Engine(7):        V9 
+      Physical Name(7): /wrds/comp/sasdata/d_na/industry
+      Engine(8):        V9 
+      Physical Name(8): /wrds/comp/sasdata/d_na/insider
+      Engine(9):        V9 
+      Physical Name(9): /wrds/comp/sasdata/d_na/institution
+      Engine(10):        V9 
+      Physical Name(10): /wrds/comp/sasdata/d_na/pension
+      Engine(11):        V9 
+      Physical Name(11): /wrds/comp/sasdata/d_na/rating
+      Engine(12):        V9 
+      Physical Name(12): /wrds/comp/sasdata/d_na/security
+      Engine(13):        V9 
+      Physical Name(13): /wrds/comp/sasdata/d_na/segments_current
+      Engine(14):        V9 
+      Physical Name(14): /wrds/comp/sasdata/d_na/transparency
+      Engine(15):        V9 
+      Physical Name(15): /wrds/comp/sasdata/d_bank
+      Engine(16):        V9 
+      Physical Name(16): /wrds/comp/sasdata/d_global
+      Engine(17):        V9 
+      Physical Name(17): /wrds/comp/sasdata/d_global/company
+      Engine(18):        V9 
+      Physical Name(18): /wrds/comp/sasdata/d_global/currency
+      Engine(19):        V9 
+      Physical Name(19): /wrds/comp/sasdata/d_global/dictionary
+      Engine(20):        V9 
+      Physical Name(20): /wrds/comp/sasdata/d_global/economy
+      Engine(21):        V9 
+      Physical Name(21): /wrds/comp/sasdata/d_global/index
+      Engine(22):        V9 
+      Physical Name(22): /wrds/comp/sasdata/d_global/security
+NOTE: Libref COMP was successfully assigned as follows: 
+      Levels:           24
+      Engine(1):        V9 
+      Physical Name(1): /wrds/comp/sasdata/d_na
+      Engine(2):        V9 
+      Physical Name(2): /wrds/comp/sasdata/d_na/company
+      Engine(3):        V9 
+      Physical Name(3): /wrds/comp/sasdata/d_na/currency
+      Engine(4):        V9 
+      Physical Name(4): /wrds/comp/sasdata/d_na/dictionary
+      Engine(5):        V9 
+      Physical Name(5): /wrds/comp/sasdata/d_na/economy
+      Engine(6):        V9 
+      Physical Name(6): /wrds/comp/sasdata/d_na/index
+      Engine(7):        V9 
+      Physical Name(7): /wrds/comp/sasdata/d_na/industry
+      Engine(8):        V9 
+      Physical Name(8): /wrds/comp/sasdata/d_na/insider
+      Engine(9):        V9 
+      Physical Name(9): /wrds/comp/sasdata/d_na/institution
+      Engine(10):        V9 
+      Physical Name(10): /wrds/comp/sasdata/d_na/pension
+      Engine(11):        V9 
+      Physical Name(11): /wrds/comp/sasdata/d_na/rating
+      Engine(12):        V9 
+      Physical Name(12): /wrds/comp/sasdata/d_na/security
+      Engine(13):        V9 
+      Physical Name(13): /wrds/comp/sasdata/d_na/segments_current
+      Engine(14):        V9 
+      Physical Name(14): /wrds/comp/sasdata/d_na/transparency
+      Engine(15):        V9 
+      Physical Name(15): /wrds/comp/sasdata/d_bank
+      Engine(16):        V9 
+      Physical Name(16): /wrds/comp/sasdata/d_global
+      Engine(17):        V9 
+      Physical Name(17): /wrds/comp/sasdata/d_global/company
+      Engine(18):        V9 
+      Physical Name(18): /wrds/comp/sasdata/d_global/currency
+      Engine(19):        V9 
+      Physical Name(19): /wrds/comp/sasdata/d_global/dictionary
+      Engine(20):        V9 
+      Physical Name(20): /wrds/comp/sasdata/d_global/economy
+      Engine(21):        V9 
+      Physical Name(21): /wrds/comp/sasdata/d_global/index
+      Engine(22):        V9 
+      Physical Name(22): /wrds/comp/sasdata/d_global/security
+      Engine(23):        V9 
+      Physical Name(23): /wrds/comp/sasdata/execcomp
+      Engine(24):        V9 
+      Physical Name(24): /wrds/comp/sasdata/filings
+NOTE: Libref COMPH was successfully assigned as follows: 
+      Levels:           3
+      Engine(1):        V9 
+      Physical Name(1): /wrds/comp/sasdata/ph
+      Engine(2):        V9 
+      Physical Name(2): /wrds/comp/sasdata/pit
+      Engine(3):        V9 
+      Physical Name(3): /wrds/comp/sasdata/urq
+NOTE: Libref COMPSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/compsamp/sasdata
+NOTE: Libref COMPSNAP was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/comp/sasdata/snapshot
+      Engine(2):        V9 
+      Physical Name(2): /wrds/comp/sasdata/snapshot/dictionary
+NOTE: Libref COMSCORE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/comscore/sasdata
+NOTE: Libref CONTRIB was successfully assigned as follows: 
+      Levels:           17
+      Engine(1):        V9 
+      Physical Name(1): /wrds/contributors/sasdata/as_filed_financials
+      Engine(2):        V9 
+      Physical Name(2): /wrds/contributors/sasdata/better_market_beta
+      Engine(3):        V9 
+      Physical Name(3): /wrds/contributors/sasdata/blockholders_sv
+      Engine(4):        V9 
+      Physical Name(4): /wrds/contributors/sasdata/ceo_turnover
+      Engine(5):        V9 
+      Physical Name(5): /wrds/contributors/sasdata/characteristic_returns
+      Engine(6):        V9 
+      Physical Name(6): /wrds/contributors/sasdata/common_factors
+      Engine(7):        V9 
+      Physical Name(7): /wrds/contributors/sasdata/common_ownership
+      Engine(8):        V9 
+      Physical Name(8): /wrds/contributors/sasdata/global_factor
+      Engine(9):        V9 
+      Physical Name(9): /wrds/contributors/sasdata/green_returns
+      Engine(10):        V9 
+      Physical Name(10): /wrds/contributors/sasdata/intangible_value
+      Engine(11):        V9 
+      Physical Name(11): /wrds/contributors/sasdata/kpss_tech_innovation
+      Engine(12):        V9 
+      Physical Name(12): /wrds/contributors/sasdata/liva
+      Engine(13):        V9 
+      Physical Name(13): /wrds/contributors/sasdata/rq
+      Engine(14):        V9 
+      Physical Name(14): /wrds/contributors/sasdata/schwert_dealscan_link
+      Engine(15):        V9 
+      Physical Name(15): /wrds/contributors/sasdata/shale
+      Engine(16):        V9 
+      Physical Name(16): /wrds/contributors/sasdata/total_q
+      Engine(17):        V9 
+      Physical Name(17): /wrds/contributors/sasdata/marginal_tax
+NOTE: Libref CRSPA was successfully assigned as follows: 
+      Levels:           11
+      Engine(1):        V9 
+      Physical Name(1): /wrds/crsp/sasdata/a_stock
+      Engine(2):        V9 
+      Physical Name(2): /wrds/crsp/sasdata/a_stock_v2
+      Engine(3):        V9 
+      Physical Name(3): /wrds/crsp/sasdata/a_stock62
+      Engine(4):        V9 
+      Physical Name(4): /wrds/crsp/sasdata/a_stock62_v2
+      Engine(5):        V9 
+      Physical Name(5): /wrds/crsp/sasdata/a_indexes
+      Engine(6):        V9 
+      Physical Name(6): /wrds/crsp/sasdata/a_indexes_v2
+      Engine(7):        V9 
+      Physical Name(7): /wrds/crsp/sasdata/a_ccm
+      Engine(8):        V9 
+      Physical Name(8): /wrds/crsp/sasdata/a_treasuries
+      Engine(9):        V9 
+      Physical Name(9): /wrds/crsp/sasdata/a_treas_bd
+      Engine(10):        V9 
+      Physical Name(10): /wrds/crsp/sasdata/a_treas_bm
+      Engine(11):        V9 
+      Physical Name(11): /wrds/crsp/sasdata/a_ziman
+NOTE: Libref CRSPQ was successfully assigned as follows: 
+      Levels:           13
+      Engine(1):        V9 
+      Physical Name(1): /wrds/crsp/sasdata/q_stock
+      Engine(2):        V9 
+      Physical Name(2): /wrds/crsp/sasdata/q_stock_v2
+      Engine(3):        V9 
+      Physical Name(3): /wrds/crsp/sasdata/q_indexes
+      Engine(4):        V9 
+      Physical Name(4): /wrds/crsp/sasdata/q_indexes_v2
+      Engine(5):        V9 
+      Physical Name(5): /wrds/crsp/sasdata/q_mi_hist
+      Engine(6):        V9 
+      Physical Name(6): /wrds/crsp/sasdata/q_ccm
+      Engine(7):        V9 
+      Physical Name(7): /wrds/crsp/sasdata/q_mutualfunds
+      Engine(8):        V9 
+      Physical Name(8): /wrds/crsp/sasdata/q_stock62
+      Engine(9):        V9 
+      Physical Name(9): /wrds/crsp/sasdata/q_stock62_v2
+      Engine(10):        V9 
+      Physical Name(10): /wrds/crsp/sasdata/q_treasuries
+      Engine(11):        V9 
+      Physical Name(11): /wrds/crsp/sasdata/q_treas_bd
+      Engine(12):        V9 
+      Physical Name(12): /wrds/crsp/sasdata/q_treas_bm
+      Engine(13):        V9 
+      Physical Name(13): /wrds/crsp/sasdata/q_ziman
+NOTE: Libref CRSPM was successfully assigned as follows: 
+      Levels:           11
+      Engine(1):        V9 
+      Physical Name(1): /wrds/crsp/sasdata/m_stock
+      Engine(2):        V9 
+      Physical Name(2): /wrds/crsp/sasdata/m_stock_v2
+      Engine(3):        V9 
+      Physical Name(3): /wrds/crsp/sasdata/m_indexes
+      Engine(4):        V9 
+      Physical Name(4): /wrds/crsp/sasdata/m_indexes_v2
+      Engine(5):        V9 
+      Physical Name(5): /wrds/crsp/sasdata/m_ccm
+      Engine(6):        V9 
+      Physical Name(6): /wrds/crsp/sasdata/m_stock62
+      Engine(7):        V9 
+      Physical Name(7): /wrds/crsp/sasdata/m_stock62_v2
+      Engine(8):        V9 
+      Physical Name(8): /wrds/crsp/sasdata/m_treasuries
+      Engine(9):        V9 
+      Physical Name(9): /wrds/crsp/sasdata/m_treas_bd
+      Engine(10):        V9 
+      Physical Name(10): /wrds/crsp/sasdata/m_treas_bm
+      Engine(11):        V9 
+      Physical Name(11): /wrds/crsp/sasdata/m_ziman
+NOTE: Libref CRSP was successfully assigned as follows: 
+      Levels:           13
+      Engine(1):        V9 
+      Physical Name(1): /wrds/crsp/sasdata/a_stock
+      Engine(2):        V9 
+      Physical Name(2): /wrds/crsp/sasdata/a_stock_v2
+      Engine(3):        V9 
+      Physical Name(3): /wrds/crsp/sasdata/a_stock62
+      Engine(4):        V9 
+      Physical Name(4): /wrds/crsp/sasdata/a_stock62_v2
+      Engine(5):        V9 
+      Physical Name(5): /wrds/crsp/sasdata/a_indexes
+      Engine(6):        V9 
+      Physical Name(6): /wrds/crsp/sasdata/a_indexes_v2
+      Engine(7):        V9 
+      Physical Name(7): /wrds/crsp/sasdata/a_ccm
+      Engine(8):        V9 
+      Physical Name(8): /wrds/crsp/sasdata/a_treasuries
+      Engine(9):        V9 
+      Physical Name(9): /wrds/crsp/sasdata/a_treas_bd
+      Engine(10):        V9 
+      Physical Name(10): /wrds/crsp/sasdata/a_treas_bm
+      Engine(11):        V9 
+      Physical Name(11): /wrds/crsp/sasdata/a_ziman
+      Engine(12):        V9 
+      Physical Name(12): /wrds/crsp/sasdata/q_mutualfunds
+      Engine(13):        V9 
+      Physical Name(13): /wrds/crsp/sasdata/q_indexhist
+NOTE: Libref CRSPSAMP was successfully assigned as follows: 
+      Levels:           6
+      Engine(1):        V9 
+      Physical Name(1): /wrds/crspsamp/sasdata
+      Engine(2):        V9 
+      Physical Name(2): /wrds/samples/sasdata/crsp/ccm
+      Engine(3):        V9 
+      Physical Name(3): /wrds/samples/sasdata/crsp/mfund
+      Engine(4):        V9 
+      Physical Name(4): /wrds/samples/sasdata/crsp/stock_v1
+      Engine(5):        V9 
+      Physical Name(5): /wrds/samples/sasdata/crsp/stock_v2
+      Engine(6):        V9 
+      Physical Name(6): /wrds/samples/sasdata/crsp_mf
+NOTE: Libref CSMAR was successfully assigned as follows: 
+      Levels:           12
+      Engine(1):        V9 
+      Physical Name(1): /wrds/csmar/sasdata/trading
+      Engine(2):        V9 
+      Physical Name(2): /wrds/csmar/sasdata/financial
+      Engine(3):        V9 
+      Physical Name(3): /wrds/csmar/sasdata/funds_mkt_research
+      Engine(4):        V9 
+      Physical Name(4): /wrds/csmar/sasdata/ma
+      Engine(5):        V9 
+      Physical Name(5): /wrds/csmar/sasdata/ipo_a
+      Engine(6):        V9 
+      Physical Name(6): /wrds/csmar/sasdata/af
+      Engine(7):        V9 
+      Physical Name(7): /wrds/csmar/sasdata/cd
+      Engine(8):        V9 
+      Physical Name(8): /wrds/csmar/sasdata/cg
+      Engine(9):        V9 
+      Physical Name(9): /wrds/csmar/sasdata/ini
+      Engine(10):        V9 
+      Physical Name(10): /wrds/csmar/sasdata/colc
+      Engine(11):        V9 
+      Physical Name(11): /wrds/csmar/sasdata/rs
+      Engine(12):        V9 
+      Physical Name(12): /wrds/csmar/sasdata/hld
+NOTE: Libref CUSIPM was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/cusip/sasdata
+NOTE: Libref DANDB was successfully assigned as follows: 
+      Levels:           8
+      Engine(1):        V9 
+      Physical Name(1): /wrds/tfn/sasdata/dandb_dmi_us
+      Engine(2):        V9 
+      Physical Name(2): /wrds/tfn/sasdata/dandb_wb_af
+      Engine(3):        V9 
+      Physical Name(3): /wrds/tfn/sasdata/dandb_wb_ap
+      Engine(4):        V9 
+      Physical Name(4): /wrds/tfn/sasdata/dandb_wb_eu
+      Engine(5):        V9 
+      Physical Name(5): /wrds/tfn/sasdata/dandb_wb_la
+      Engine(6):        V9 
+      Physical Name(6): /wrds/tfn/sasdata/dandb_wb_me
+      Engine(7):        V9 
+      Physical Name(7): /wrds/tfn/sasdata/dandb_wb_na
+      Engine(8):        V9 
+      Physical Name(8): /wrds/tfn/sasdata/dandb_wb_unknown
+NOTE: Libref DEALSCAN was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/tfn/sasdata/dealscan
+NOTE: Libref DJONES was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/djones/sasdata
+NOTE: Libref DMEF was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/dmef/sasdata
+NOTE: Libref DOE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/doe/sasdata
+NOTE: Libref ESTIMIZE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/estimize/sasdata
+NOTE: Libref ETFG was successfully assigned as follows: 
+      Levels:           4
+      Engine(1):        V9 
+      Physical Name(1): /wrds/etfg/sasdata/industry
+      Engine(2):        V9 
+      Physical Name(2): /wrds/etfg/sasdata/fund_flow
+      Engine(3):        V9 
+      Physical Name(3): /wrds/etfg/sasdata/analytics
+      Engine(4):        V9 
+      Physical Name(4): /wrds/etfg/sasdata/constituents
+NOTE: Libref ETFGSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/etfg
+NOTE: Libref FACTSET was successfully assigned as follows: 
+      Levels:           4
+      Engine(1):        V9 
+      Physical Name(1): /wrds/factset/sasdata/common
+      Engine(2):        V9 
+      Physical Name(2): /wrds/factset/sasdata/own_v5
+      Engine(3):        V9 
+      Physical Name(3): /wrds/factset/sasdata/ff_usc_v3
+      Engine(4):        V9 
+      Physical Name(4): /wrds/factset/sasdata/ff_int_v3
+NOTE: Libref FSSAMP was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/samples/sasdata/factset
+      Engine(2):        V9 
+      Physical Name(2): /wrds/samples/sasdata/revere
+NOTE: Libref FF was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/ff/sasdata
+NOTE: Libref FISD was successfully assigned as follows: 
+      Levels:           3
+      Engine(1):        V9 
+      Physical Name(1): /wrds/mergent/sasdata/fisd
+      Engine(2):        V9 
+      Physical Name(2): /wrds/mergent/sasdata/naic
+      Engine(3):        V9 
+      Physical Name(3): /wrds/mergent/sasdata/common
+NOTE: Libref FISDSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/fisdsamp/sasdata
+NOTE: Libref FJC was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/fjc/sasdata/litigation
+      Engine(2):        V9 
+      Physical Name(2): /wrds/fjc/sasdata/linking
+NOTE: Libref FTSE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/ftse/sasdata/russell
+NOTE: Libref FTSESAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/ftse
+NOTE: Libref FRB was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/frb/sasdata
+NOTE: Libref GMI was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/gmiratings/sasdata
+NOTE: Libref HFR was successfully assigned as follows: 
+      Levels:           4
+      Engine(1):        V9 
+      Physical Name(1): /wrds/hfr/sasdata/hfrdb_academic_dead
+      Engine(2):        V9 
+      Physical Name(2): /wrds/hfr/sasdata/hfrdb_academic_live
+      Engine(3):        V9 
+      Physical Name(3): /wrds/hfr/sasdata/hfrdb_dead
+      Engine(4):        V9 
+      Physical Name(4): /wrds/hfr/sasdata/hfrdb_live
+NOTE: Libref HFRSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/hfrsamp/sasdata/hfrdb
+NOTE: Libref IBES was successfully assigned as follows: 
+      Levels:           3
+      Engine(1):        V9 
+      Physical Name(1): /wrds/ibes/sasdata
+      Engine(2):        V9 
+      Physical Name(2): /wrds/ibes/sasdata/iga
+      Engine(3):        V9 
+      Physical Name(3): /wrds/ibes/sasdata/guidance
+NOTE: Libref IBESKPI was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/ibes/sasdata/kpi
+NOTE: Libref IFGR was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/infogroup/sasdata/business
+      Engine(2):        V9 
+      Physical Name(2): /wrds/infogroup/sasdata/residential
+NOTE: Libref IFGRSAMP was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/samples/sasdata/infogroup/business
+      Engine(2):        V9 
+      Physical Name(2): /wrds/samples/sasdata/infogroup/residential
+NOTE: Libref INSDSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/insiders
+NOTE: Libref IRI was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/iri/sasdata
+NOTE: Libref ISS was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/iss/sasdata/incentive_lab
+      Engine(2):        V9 
+      Physical Name(2): /wrds/iss/sasdata/incentive_lab/europe
+NOTE: Libref ISSM was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/issm/sasdata
+NOTE: Libref KLD was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/kld/sasdata
+NOTE: Libref KPISAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/ibeskpi
+NOTE: Libref LSPD was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/lspd/sasdata/monthly
+      Engine(2):        V9 
+      Physical Name(2): /wrds/lspd/sasdata/daily
+NOTE: Libref LSPDSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/lspd
+NOTE: Libref MARKIT was successfully assigned as follows: 
+      Levels:           10
+      Engine(1):        V9 
+      Physical Name(1): /wrds/markit/sasdata/cds
+      Engine(2):        V9 
+      Physical Name(2): /wrds/markit/sasdata/red
+      Engine(3):        V9 
+      Physical Name(3): /wrds/markit/sasdata/cdx_composites
+      Engine(4):        V9 
+      Physical Name(4): /wrds/markit/sasdata/cdx_constituents
+      Engine(5):        V9 
+      Physical Name(5): /wrds/markit/sasdata/itraxx_asia_composites
+      Engine(6):        V9 
+      Physical Name(6): /wrds/markit/sasdata/itraxx_europe_composites
+      Engine(7):        V9 
+      Physical Name(7): /wrds/markit/sasdata/itraxx_sovx_composites
+      Engine(8):        V9 
+      Physical Name(8): /wrds/markit/sasdata/itraxx_asia_constituents
+      Engine(9):        V9 
+      Physical Name(9): /wrds/markit/sasdata/itraxx_europe_constituents
+      Engine(10):        V9 
+      Physical Name(10): /wrds/markit/sasdata/itraxx_sovx_constituents
+NOTE: Libref MFL was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/mfl/sasdata
+NOTE: Libref MIDAS was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/midas/sasdata
+NOTE: Libref MRKTSAMP was successfully assigned as follows: 
+      Levels:           4
+      Engine(1):        V9 
+      Physical Name(1): /wrds/samples/sasdata/markit/cdsred
+      Engine(2):        V9 
+      Physical Name(2): /wrds/samples/sasdata/markit/cdx
+      Engine(3):        V9 
+      Physical Name(3): /wrds/samples/sasdata/markit/msfa
+      Engine(4):        V9 
+      Physical Name(4): /wrds/samples/sasdata/markit/msfi
+NOTE: Libref MSCIESG was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/msci/sasdata/esg
+NOTE: Libref MSCIESMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/msci/esg
+NOTE: Libref MSCICLIM was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/msci/sasdata/climate
+NOTE: Libref MSCICSMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/msci/climate
+NOTE: Libref MSFANLY was successfully assigned as follows: 
+      Levels:           5
+      Engine(1):        V9 
+      Physical Name(1): /wrds/markit/sasdata/msf_analytics_bonds
+      Engine(2):        V9 
+      Physical Name(2): /wrds/markit/sasdata/msf_analytics_eqty_amer
+      Engine(3):        V9 
+      Physical Name(3): /wrds/markit/sasdata/msf_analytics_eqty_euro
+      Engine(4):        V9 
+      Physical Name(4): /wrds/markit/sasdata/msf_analytics_eqty_asia
+      Engine(5):        V9 
+      Physical Name(5): /wrds/markit/sasdata/msf_analytics_eqty_other
+NOTE: Libref MSFINST was successfully assigned as follows: 
+      Levels:           5
+      Engine(1):        V9 
+      Physical Name(1): /wrds/markit/sasdata/msf_inst_bonds
+      Engine(2):        V9 
+      Physical Name(2): /wrds/markit/sasdata/msf_inst_eqty_amer
+      Engine(3):        V9 
+      Physical Name(3): /wrds/markit/sasdata/msf_inst_eqty_asia
+      Engine(4):        V9 
+      Physical Name(4): /wrds/markit/sasdata/msf_inst_eqty_euro
+      Engine(5):        V9 
+      Physical Name(5): /wrds/markit/sasdata/msf_inst_eqty_other
+NOTE: Libref MSRB was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/msrb/sasdata
+NOTE: Libref MSRBSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/msrb
+NOTE: Libref NASTRAQ was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/nastraq/sasdata
+NOTE: Libref OMTRIAL was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/samples/sasdata/optionmetrics
+      Engine(2):        V9 
+      Physical Name(2): /wrds/samples/sasdata/optionmetrics/europe
+NOTE: Libref OPTIONM was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/optionm/sasdata
+      Engine(2):        V9 
+      Physical Name(2): /wrds/optionm/sasdata/europe
+NOTE: Libref OTC was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/otc/sasdata/endofday
+NOTE: Libref PACAP was successfully assigned as follows: 
+      Levels:           8
+      Engine(1):        V9 
+      Physical Name(1): /wrds/pacap/sasdata/hk
+      Engine(2):        V9 
+      Physical Name(2): /wrds/pacap/sasdata/id
+      Engine(3):        V9 
+      Physical Name(3): /wrds/pacap/sasdata/ja
+      Engine(4):        V9 
+      Physical Name(4): /wrds/pacap/sasdata/ks
+      Engine(5):        V9 
+      Physical Name(5): /wrds/pacap/sasdata/my
+      Engine(6):        V9 
+      Physical Name(6): /wrds/pacap/sasdata/sn
+      Engine(7):        V9 
+      Physical Name(7): /wrds/pacap/sasdata/tw
+      Engine(8):        V9 
+      Physical Name(8): /wrds/pacap/sasdata/th
+NOTE: Libref PANJIVA was successfully assigned as follows: 
+      Levels:           22
+      Engine(1):        V9 
+      Physical Name(1): /wrds/panjiva/sasdata
+      Engine(2):        V9 
+      Physical Name(2): /wrds/panjiva/sasdata/bolivia
+      Engine(3):        V9 
+      Physical Name(3): /wrds/panjiva/sasdata/brazil
+      Engine(4):        V9 
+      Physical Name(4): /wrds/panjiva/sasdata/chile
+      Engine(5):        V9 
+      Physical Name(5): /wrds/panjiva/sasdata/china
+      Engine(6):        V9 
+      Physical Name(6): /wrds/panjiva/sasdata/colombia
+      Engine(7):        V9 
+      Physical Name(7): /wrds/panjiva/sasdata/costa_rica
+      Engine(8):        V9 
+      Physical Name(8): /wrds/panjiva/sasdata/ecuador
+      Engine(9):        V9 
+      Physical Name(9): /wrds/panjiva/sasdata/india
+      Engine(10):        V9 
+      Physical Name(10): /wrds/panjiva/sasdata/indonesia
+      Engine(11):        V9 
+      Physical Name(11): /wrds/panjiva/sasdata/mexico
+      Engine(12):        V9 
+      Physical Name(12): /wrds/panjiva/sasdata/pakistan
+      Engine(13):        V9 
+      Physical Name(13): /wrds/panjiva/sasdata/panama
+      Engine(14):        V9 
+      Physical Name(14): /wrds/panjiva/sasdata/paraguay
+      Engine(15):        V9 
+      Physical Name(15): /wrds/panjiva/sasdata/peru
+      Engine(16):        V9 
+      Physical Name(16): /wrds/panjiva/sasdata/philippines
+      Engine(17):        V9 
+      Physical Name(17): /wrds/panjiva/sasdata/sri_lanka
+      Engine(18):        V9 
+      Physical Name(18): /wrds/panjiva/sasdata/turkey
+      Engine(19):        V9 
+      Physical Name(19): /wrds/panjiva/sasdata/united_states
+      Engine(20):        V9 
+      Physical Name(20): /wrds/panjiva/sasdata/uruguay
+      Engine(21):        V9 
+      Physical Name(21): /wrds/panjiva/sasdata/venezuela
+      Engine(22):        V9 
+      Physical Name(22): /wrds/panjiva/sasdata/vietnam
+NOTE: Libref PNJVASMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/panjiva
+NOTE: Libref PHLX was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/phlx/sasdata
+NOTE: Libref PITCHBK was successfully assigned as follows: 
+      Levels:           11
+      Engine(1):        V9 
+      Physical Name(1): /wrds/pitchbk/sasdata/other_northam
+      Engine(2):        V9 
+      Physical Name(2): /wrds/pitchbk/sasdata/other_glb
+      Engine(3):        V9 
+      Physical Name(3): /wrds/pitchbk/sasdata/pe_northam
+      Engine(4):        V9 
+      Physical Name(4): /wrds/pitchbk/sasdata/pe_glb
+      Engine(5):        V9 
+      Physical Name(5): /wrds/pitchbk/sasdata/vc_northam
+      Engine(6):        V9 
+      Physical Name(6): /wrds/pitchbk/sasdata/vc_glb
+      Engine(7):        V9 
+      Physical Name(7): /wrds/pitchbk/sasdata/common
+      Engine(8):        V9 
+      Physical Name(8): /wrds/pitchbk/sasdata/companies_deals
+      Engine(9):        V9 
+      Physical Name(9): /wrds/pitchbk/sasdata/investors_funds_lps
+      Engine(10):        V9 
+      Physical Name(10): /wrds/pitchbk/sasdata/people
+      Engine(11):        V9 
+      Physical Name(11): /wrds/pitchbk/sasdata/fund_returns
+NOTE: Libref PITCHSMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/pitchbk
+NOTE: Libref PREQIN was successfully assigned as follows: 
+      Levels:           4
+      Engine(1):        V9 
+      Physical Name(1): /wrds/preqin/sasdata/lp
+      Engine(2):        V9 
+      Physical Name(2): /wrds/preqin/sasdata/gp
+      Engine(3):        V9 
+      Physical Name(3): /wrds/preqin/sasdata/company_deals
+      Engine(4):        V9 
+      Physical Name(4): /wrds/preqin/sasdata/cashflow
+NOTE: Libref PREQINLG was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/preqin/sasdata/private_equity
+      Engine(2):        V9 
+      Physical Name(2): /wrds/preqin/sasdata/venture_capital
+NOTE: Libref PREQSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/preqin
+NOTE: Libref PUBLIC was successfully assigned as follows: 
+      Levels:           7
+      Engine(1):        V9 
+      Physical Name(1): /wrds/public/sasdata/climate/noaa
+      Engine(2):        V9 
+      Physical Name(2): /wrds/public/sasdata/legal/govtrack
+      Engine(3):        V9 
+      Physical Name(3): /wrds/public/sasdata/macroecon/bea
+      Engine(4):        V9 
+      Physical Name(4): /wrds/public/sasdata/macroecon/bls
+      Engine(5):        V9 
+      Physical Name(5): /wrds/public/sasdata/healthcare/hcup
+      Engine(6):        V9 
+      Physical Name(6): /wrds/public/sasdata/healthcare/meps
+      Engine(7):        V9 
+      Physical Name(7): /wrds/public/sasdata/taxis
+NOTE: Libref PWT was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/pwt/sasdata
+NOTE: Libref REPRISK was successfully assigned as follows: 
+      Levels:           4
+      Engine(1):        V9 
+      Physical Name(1): /wrds/reprisk/sasdata/pm
+      Engine(2):        V9 
+      Physical Name(2): /wrds/reprisk/sasdata/std
+      Engine(3):        V9 
+      Physical Name(3): /wrds/reprisk/sasdata/v2
+      Engine(4):        V9 
+      Physical Name(4): /wrds/reprisk/sasdata
+NOTE: Libref REPSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/reprisk
+NOTE: Libref REVELIO was successfully assigned as follows: 
+      Levels:           7
+      Engine(1):        V9 
+      Physical Name(1): /wrds/revelio/sasdata
+      Engine(2):        V9 
+      Physical Name(2): /wrds/revelio/sasdata/common
+      Engine(3):        V9 
+      Physical Name(3): /wrds/revelio/sasdata/individual
+      Engine(4):        V9 
+      Physical Name(4): /wrds/revelio/sasdata/sentiment
+      Engine(5):        V9 
+      Physical Name(5): /wrds/revelio/sasdata/job_postings
+      Engine(6):        V9 
+      Physical Name(6): /wrds/revelio/sasdata/workforce_dynamics
+      Engine(7):        V9 
+      Physical Name(7): /wrds/revelio/sasdata/layoffs
+NOTE: Libref REVSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/revelio
+NOTE: Libref REVERE was successfully assigned as follows: 
+      Levels:           4
+      Engine(1):        V9 
+      Physical Name(1): /wrds/factset/sasdata/revere_common
+      Engine(2):        V9 
+      Physical Name(2): /wrds/factset/sasdata/revere_supply_chain
+      Engine(3):        V9 
+      Physical Name(3): /wrds/factset/sasdata/revere_geo_rev
+      Engine(4):        V9 
+      Physical Name(4): /wrds/factset/sasdata/revere_ind_class
+NOTE: Libref RISK was successfully assigned as follows: 
+      Levels:           11
+      Engine(1):        V9 
+      Physical Name(1): /wrds/riskmetrics/sasdata/directors
+      Engine(2):        V9 
+      Physical Name(2): /wrds/riskmetrics/sasdata/governance
+      Engine(3):        V9 
+      Physical Name(3): /wrds/riskmetrics/sasdata/proposals
+      Engine(4):        V9 
+      Physical Name(4): /wrds/iss/sasdata/incentive_lab
+      Engine(5):        V9 
+      Physical Name(5): /wrds/iss/sasdata/incentive_lab/europe
+      Engine(6):        V9 
+      Physical Name(6): /wrds/riskmetrics/sasdata/votes
+      Engine(7):        V9 
+      Physical Name(7): /wrds/riskmetrics/sasdata/voting_analytics
+      Engine(8):        V9 
+      Physical Name(8): /wrds/riskmetrics/sasdata/voting_analytics/mf
+      Engine(9):        V9 
+      Physical Name(9): /wrds/riskmetrics/sasdata/voting_analytics/proposals
+      Engine(10):        V9 
+      Physical Name(10): 
+      /wrds/riskmetrics/sasdata/voting_analytics/voteresults_global
+      Engine(11):        V9 
+      Physical Name(11): 
+      /wrds/riskmetrics/sasdata/voting_analytics/voteresults_us
+NOTE: Libref RISKSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/riskmetrics
+NOTE: Libref RPA was successfully assigned as follows: 
+      Levels:           4
+      Engine(1):        V9 
+      Physical Name(1): /wrds/ravenpack/sasdata/rpa_1_0
+      Engine(2):        V9 
+      Physical Name(2): /wrds/ravenpack/sasdata/rpa_1_0_dj_pr_edition
+      Engine(3):        V9 
+      Physical Name(3): /wrds/ravenpack/sasdata/rpa_1_0_web_edition
+      Engine(4):        V9 
+      Physical Name(4): /wrds/ravenpack/sasdata/rpa_1_0_common
+NOTE: Libref RPNASAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/ravenpack
+NOTE: Libref RSTAT was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/royaltystat/sasdata
+NOTE: Libref SDC was successfully assigned as follows: 
+      Levels:           5
+      Engine(1):        V9 
+      Physical Name(1): /wrds/tfn/sasdata/sdc_joint_ventures
+      Engine(2):        V9 
+      Physical Name(2): /wrds/tfn/sasdata/sdc_ma
+      Engine(3):        V9 
+      Physical Name(3): /wrds/tfn/sasdata/sdc_municipals
+      Engine(4):        V9 
+      Physical Name(4): /wrds/tfn/sasdata/sdc_ni
+      Engine(5):        V9 
+      Physical Name(5): /wrds/tfn/sasdata/sdc_private_equity
+NOTE: Libref SDCSAMP was successfully assigned as follows: 
+      Levels:           5
+      Engine(1):        V9 
+      Physical Name(1): /wrds/samples/sasdata/tfn/sdc_joint_ventures
+      Engine(2):        V9 
+      Physical Name(2): /wrds/samples/sasdata/tfn/sdc_ma
+      Engine(3):        V9 
+      Physical Name(3): /wrds/samples/sasdata/tfn/sdc_municipals
+      Engine(4):        V9 
+      Physical Name(4): /wrds/samples/sasdata/tfn/sdc_ni
+      Engine(5):        V9 
+      Physical Name(5): /wrds/samples/sasdata/tfn/sdc_pe
+NOTE: Libref SDS was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/sds/sasdata
+NOTE: Libref SECSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/sec
+NOTE: Libref SHORTINT was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/short_interest/sasdata
+NOTE: Libref SHORTVOL was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/short_volume/sasdata
+NOTE: Libref SHVLSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/short_volume
+NOTE: Libref SNAPSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/comp_snap
+NOTE: Libref SPRAT was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/comp/sasdata/sprat
+NOTE: Libref SUSTAIN was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/sustain/sasdata
+NOTE: Libref SUSTSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/sustain
+NOTE: Libref TAQ was successfully assigned as follows: 
+      Levels:           4
+      Engine(1):        V9 
+      Physical Name(1): /wrds/taq/sasdata
+      Engine(2):        V9 
+      Physical Name(2): /wrds/nyse/sasdata/wrds_taqs_ct
+      Engine(3):        V9 
+      Physical Name(3): /wrds/nyse/sasdata/wrds_taqs_nbbo
+      Engine(4):        V9 
+      Physical Name(4): /wrds/nyse/sasdata/wrds_taqs_iid_v1
+NOTE: Libref TAQMSEC was successfully assigned as follows: 
+      Levels:           10
+      Engine(1):        V9 
+      Physical Name(1): /wrds/nyse/sasdata/taqms/ct
+      Engine(2):        V9 
+      Physical Name(2): /wrds/nyse/sasdata/taqms/cq
+      Engine(3):        V9 
+      Physical Name(3): /wrds/nyse/sasdata/taqms/luld_cq
+      Engine(4):        V9 
+      Physical Name(4): /wrds/nyse/sasdata/taqms/luld_ct
+      Engine(5):        V9 
+      Physical Name(5): /wrds/nyse/sasdata/taqms/mast
+      Engine(6):        V9 
+      Physical Name(6): /wrds/nyse/sasdata/taqms/nbbo
+      Engine(7):        V9 
+      Physical Name(7): /wrds/nyse/sasdata/taqms/nbbod2m
+      Engine(8):        V9 
+      Physical Name(8): /wrds/nyse/sasdata/wrds_taqms_nbbo
+      Engine(9):        V9 
+      Physical Name(9): /wrds/nyse/sasdata/wrds_taqms_wct
+      Engine(10):        V9 
+      Physical Name(10): /wrds/nyse/sasdata/wrds_taqms_iid
+NOTE: Libref TAQSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/taqsamp/sasdata
+NOTE: Libref TAQMSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/taqmssamp/sasdata
+NOTE: Libref TASS was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/tfn/sasdata/tass
+NOTE: Libref TR_DS was successfully assigned as follows: 
+      Levels:           8
+      Engine(1):        V9 
+      Physical Name(1): /wrds/tfn/sasdata/ds_eq/pricing
+      Engine(2):        V9 
+      Physical Name(2): /wrds/tfn/sasdata/ds_eq/index
+      Engine(3):        V9 
+      Physical Name(3): /wrds/tfn/sasdata/ds_eq/corporate_action
+      Engine(4):        V9 
+      Physical Name(4): /wrds/tfn/sasdata/ds_eq/index_constituents
+      Engine(5):        V9 
+      Physical Name(5): /wrds/tfn/sasdata/ds_eq/reference_tables
+      Engine(6):        V9 
+      Physical Name(6): /wrds/tfn/sasdata/ds_com
+      Engine(7):        V9 
+      Physical Name(7): /wrds/tfn/sasdata/ds_econ
+      Engine(8):        V9 
+      Physical Name(8): /wrds/tfn/sasdata/ds_fut
+NOTE: Libref TRCOMMON was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/tfn/sasdata/common
+NOTE: Libref TRDMISMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/tfn/db_dmi
+NOTE: Libref TRDSSAMP was successfully assigned as follows: 
+      Levels:           4
+      Engine(1):        V9 
+      Physical Name(1): /wrds/samples/sasdata/tfn/trds/ds_eq
+      Engine(2):        V9 
+      Physical Name(2): /wrds/samples/sasdata/tfn/trds/ds_fut
+      Engine(3):        V9 
+      Physical Name(3): /wrds/samples/sasdata/tfn/trds/ds_econ
+      Engine(4):        V9 
+      Physical Name(4): /wrds/samples/sasdata/tfn/trds/ds_com
+NOTE: Libref TRESG was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/tfn/sasdata/esg
+NOTE: Libref TRESGSMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/tfn/tresg
+NOTE: Libref TRWBSMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/tfn/db_wb
+NOTE: Libref TFN was successfully assigned as follows: 
+      Levels:           11
+      Engine(1):        V9 
+      Physical Name(1): /wrds/tfn/sasdata/s12
+      Engine(2):        V9 
+      Physical Name(2): /wrds/tfn/sasdata/s34
+      Engine(3):        V9 
+      Physical Name(3): /wrds/tfn/sasdata/insiders
+      Engine(4):        V9 
+      Physical Name(4): /wrds/tfn/sasdata/ds_eq/pricing
+      Engine(5):        V9 
+      Physical Name(5): /wrds/tfn/sasdata/ds_eq/index
+      Engine(6):        V9 
+      Physical Name(6): /wrds/tfn/sasdata/ds_eq/corporate_action
+      Engine(7):        V9 
+      Physical Name(7): /wrds/tfn/sasdata/ds_eq/index_constituents
+      Engine(8):        V9 
+      Physical Name(8): /wrds/tfn/sasdata/ds_eq/reference_tables
+      Engine(9):        V9 
+      Physical Name(9): /wrds/tfn/sasdata/ds_com
+      Engine(10):        V9 
+      Physical Name(10): /wrds/tfn/sasdata/ds_econ
+      Engine(11):        V9 
+      Physical Name(11): /wrds/tfn/sasdata/ds_fut
+NOTE: Libref TRSAMP was successfully assigned as follows: 
+      Levels:           3
+      Engine(1):        V9 
+      Physical Name(1): /wrds/samples/sasdata/ibes_guidance
+      Engine(2):        V9 
+      Physical Name(2): /wrds/samples/sasdata/tass
+      Engine(3):        V9 
+      Physical Name(3): /wrds/samples/sasdata/worldscope
+NOTE: Libref TOTALQ refers to the same physical library as CONTRIB.
+NOTE: Libref TOTALQ was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/contributors/sasdata/total_q
+NOTE: Libref TRACE was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/trace/sasdata/standard
+      Engine(2):        V9 
+      Physical Name(2): /wrds/trace/sasdata/enhanced
+NOTE: Libref TRCSTSMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/trucost
+NOTE: Libref TROWN was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/tfn/sasdata/ownership
+NOTE: Libref TRUCOST was successfully assigned as follows: 
+      Levels:           12
+      Engine(1):        V9 
+      Physical Name(1): /wrds/trucost/sasdata/carbon_data
+      Engine(2):        V9 
+      Physical Name(2): /wrds/trucost/sasdata/carbon_forecast
+      Engine(3):        V9 
+      Physical Name(3): /wrds/trucost/sasdata/common
+      Engine(4):        V9 
+      Physical Name(4): /wrds/trucost/sasdata/environment
+      Engine(5):        V9 
+      Physical Name(5): /wrds/trucost/sasdata/esg
+      Engine(6):        V9 
+      Physical Name(6): /wrds/trucost/sasdata/ff_data
+      Engine(7):        V9 
+      Physical Name(7): /wrds/trucost/sasdata/ff_sector
+      Engine(8):        V9 
+      Physical Name(8): /wrds/trucost/sasdata/paris_data
+      Engine(9):        V9 
+      Physical Name(9): /wrds/trucost/sasdata/paris_emissions
+      Engine(10):        V9 
+      Physical Name(10): /wrds/trucost/sasdata/revenue
+      Engine(11):        V9 
+      Physical Name(11): /wrds/trucost/sasdata/risk_data
+      Engine(12):        V9 
+      Physical Name(12): /wrds/trucost/sasdata/risk_forecast
+NOTE: Libref TRWS was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/tfn/sasdata/worldscope
+NOTE: Libref TWOIQ was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/2iq/sasdata
+NOTE: Libref TWOIQSMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/2iq
+NOTE: Libref WABSSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/abs
+NOTE: Libref WAPPSAMP was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/samples/sasdata/ciqevtstudy
+      Engine(2):        V9 
+      Physical Name(2): /wrds/samples/sasdata/ciqintevtstudy
+NOTE: Libref WENVSMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/environmental
+NOTE: Libref WIND was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/wind/sasdata/china_a_share
+      Engine(2):        V9 
+      Physical Name(2): /wrds/wind/sasdata/wind_basic_code
+NOTE: Libref WINDSMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/wind
+NOTE: Libref WMFSMP was successfully assigned as follows: 
+      Levels:           2
+      Engine(1):        V9 
+      Physical Name(1): /wrds/samples/sasdata/mutualfund/ncen
+      Engine(2):        V9 
+      Physical Name(2): /wrds/samples/sasdata/mutualfund/nsar
+NOTE: Libref WQA was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/wqa/sasdata
+NOTE: Libref WRDSABS was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/abs/sasdata
+NOTE: Libref WRDSENV was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/environmental/sasdata
+NOTE: Libref WRDSINSD was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/insiders/sasdata
+NOTE: Libref WRDSMF was successfully assigned as follows: 
+      Levels:           3
+      Engine(1):        V9 
+      Physical Name(1): /wrds/mutualfund/sasdata/nsar/processed
+      Engine(2):        V9 
+      Physical Name(2): /wrds/mutualfund/sasdata/nsar/raw
+      Engine(3):        V9 
+      Physical Name(3): /wrds/mutualfund/sasdata/ncen
+NOTE: Libref WRDSSEC was successfully assigned as follows: 
+      Levels:           7
+      Engine(1):        V9 
+      Physical Name(1): /wrds/sec/sasdata
+      Engine(2):        V9 
+      Physical Name(2): /wrds/sec/sasdata/bow
+      Engine(3):        V9 
+      Physical Name(3): /wrds/sec/sasdata/common
+      Engine(4):        V9 
+      Physical Name(4): /wrds/sec/sasdata/premium/itemized
+      Engine(5):        V9 
+      Physical Name(5): /wrds/sec/sasdata/sa
+      Engine(6):        V9 
+      Physical Name(6): /wrds/sec/sasdata/topics
+      Engine(7):        V9 
+      Physical Name(7): /wrds/sec/sasdata/VentureCapital
+NOTE: Libref WRDSAPPS was successfully assigned as follows: 
+      Levels:           36
+      Engine(1):        V9 
+      Physical Name(1): /wrds/wrdsapps/sasdata/backtester/basic
+      Engine(2):        V9 
+      Physical Name(2): /wrds/wrdsapps/sasdata/backtester/plus
+      Engine(3):        V9 
+      Physical Name(3): /wrds/wrdsapps/sasdata/bond
+      Engine(4):        V9 
+      Physical Name(4): /wrds/wrdsapps/sasdata/ciqintevtstudy
+      Engine(5):        V9 
+      Physical Name(5): /wrds/wrdsapps/sasdata/cwsubsidiary
+      Engine(6):        V9 
+      Physical Name(6): /wrds/wrdsapps/sasdata/eushortselling
+      Engine(7):        V9 
+      Physical Name(7): /wrds/wrdsapps/sasdata/finratio/fr
+      Engine(8):        V9 
+      Physical Name(8): /wrds/wrdsapps/sasdata/finratio/fr_ccm
+      Engine(9):        V9 
+      Physical Name(9): /wrds/wrdsapps/sasdata/finratio/fr_ibes
+      Engine(10):        V9 
+      Physical Name(10): /wrds/wrdsapps/sasdata/finratio/fr_ibes_ccm
+      Engine(11):        V9 
+      Physical Name(11): /wrds/wrdsapps/sasdata/gindices
+      Engine(12):        V9 
+      Physical Name(12): /wrds/wrdsapps/sasdata/intevtstudy
+      Engine(13):        V9 
+      Physical Name(13): /wrds/wrdsapps/sasdata/linking/bclink
+      Engine(14):        V9 
+      Physical Name(14): /wrds/wrdsapps/sasdata/linking/bdxcrspcomplink
+      Engine(15):        V9 
+      Physical Name(15): /wrds/wrdsapps/sasdata/linking/bdxinslink
+      Engine(16):        V9 
+      Physical Name(16): /wrds/wrdsapps/sasdata/linking/dswslink
+      Engine(17):        V9 
+      Physical Name(17): /wrds/wrdsapps/sasdata/linking/fscrsplink
+      Engine(18):        V9 
+      Physical Name(18): /wrds/wrdsapps/sasdata/linking/iclink
+      Engine(19):        V9 
+      Physical Name(19): /wrds/wrdsapps/sasdata/linking/oclink
+      Engine(20):        V9 
+      Physical Name(20): 
+      /wrds/wrdsapps/sasdata/linking/peoplelnk/boardex_ciq_link
+      Engine(21):        V9 
+      Physical Name(21): 
+      /wrds/wrdsapps/sasdata/linking/peoplelnk/boardex_trinsider_link
+      Engine(22):        V9 
+      Physical Name(22): 
+      /wrds/wrdsapps/sasdata/linking/peoplelnk/boardex_twoiq_link
+      Engine(23):        V9 
+      Physical Name(23): 
+      /wrds/wrdsapps/sasdata/linking/peoplelnk/exec_boardex_link
+      Engine(24):        V9 
+      Physical Name(24): /wrds/wrdsapps/sasdata/linking/peoplelnk/exec_ciq_link
+      Engine(25):        V9 
+      Physical Name(25): 
+      /wrds/wrdsapps/sasdata/linking/peoplelnk/exec_trinsider_link
+      Engine(26):        V9 
+      Physical Name(26): 
+      /wrds/wrdsapps/sasdata/linking/peoplelnk/exec_twoiq_link
+      Engine(27):        V9 
+      Physical Name(27): 
+      /wrds/wrdsapps/sasdata/linking/peoplelnk/trinsider_ciq_link
+      Engine(28):        V9 
+      Physical Name(28): 
+      /wrds/wrdsapps/sasdata/linking/peoplelnk/trinsider_twoiq_link
+      Engine(29):        V9 
+      Physical Name(29): /wrds/wrdsapps/sasdata/linking/peoplelnk/twoiq_ciq_link
+      Engine(30):        V9 
+      Physical Name(30): /wrds/wrdsapps/sasdata/linking/seglink
+      Engine(31):        V9 
+      Physical Name(31): /wrds/wrdsapps/sasdata/linking/taqmclink
+      Engine(32):        V9 
+      Physical Name(32): /wrds/wrdsapps/sasdata/linking/tclink
+      Engine(33):        V9 
+      Physical Name(33): /wrds/wrdsapps/sasdata/linking/wsds2link
+      Engine(34):        V9 
+      Physical Name(34): /wrds/wrdsapps/sasdata/longrunevt
+      Engine(35):        V9 
+      Physical Name(35): /wrds/wrdsapps/sasdata/ravtaqevtstudy
+      Engine(36):        V9 
+      Physical Name(36): /wrds/wrdsapps/sasdata/wpatent
+NOTE: Libref WTE was successfully assigned as follows: 
+      Levels:           4
+      Engine(1):        V9 
+      Physical Name(1): /wrds/trade_execution/sasdata/rule_605/processed
+      Engine(2):        V9 
+      Physical Name(2): /wrds/trade_execution/sasdata/rule_605/raw
+      Engine(3):        V9 
+      Physical Name(3): /wrds/trade_execution/sasdata/retail_605
+      Engine(4):        V9 
+      Physical Name(4): /wrds/trade_execution/sasdata/finra_otc
+NOTE: Libref ZACKS was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/zacks/sasdata
+NOTE: Libref ZACKSAMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /wrds/samples/sasdata/zacks
+
+NOTE: AUTOEXEC processing completed.
+
+1                 libname storage '/scratch/ou/wangtong';
+NOTE: Libref STORAGE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /scratch/ou/wangtong
+2          
+3                 %global workpath g_beginyear g_endyear;
+4                 %let workpath=/home/ou/wangt657/Underreaction to volatility;
+5          
+6                 %let g_beginyear=1986;
+7                 %let g_endyear=2023;
+8          
+9          
+10         
+11                %include "&workpath/macros/readdata.sas";
+481               %include "&workpath/macros/vixfactor.sas";
+643               %include "&workpath/experiments/rvbeta_ar.sas";
+790               %include "&workpath/experiments/bvbeta_ar.sas";
+936               %include "&workpath/experiments/vixbeta_ar.sas";
+1103              %include "&workpath/experiments/vixbeta_ar_qtr.sas";
+1275       
+1276              %include "&workpath/experiments/vixbeta_har.sas";
+1416              %include "&workpath/experiments/vixbeta_har_qtr.sas";
+1571              /*%rvbeta_ar(&g_beginyear, &g_endyear);
+1572             %vixbeta_ar(1992, &g_endyear);
+1573             %vixbeta_har(1992, &g_endyear);
+1574       
+1575       
+1576             %vixbeta_har_qtr(1992, &g_endyear);
+1577       
+1578       
+1579             %vixbeta_ar(1992, &g_endyear);*/
+1580       
+1581             %rvbeta_ar(&g_beginyear, &g_endyear);
+
+#### START. Merging CRSP Stock File (msf) and Event File (mse)
+#### DONE . Dataset crsp_m Created!
+
+
+NOTE: There were 3849421 observations read from the data set WORK.CRSP_M.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.CRSP_M has 3849421 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.63 seconds
+      cpu time            1.93 seconds
+      
+
+NOTE: Invalid (or missing) arguments to the INTNX function have caused the 
+      function to return a missing value.
+NOTE: Table WORK.PERMRANKDATES created, with 82885514 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           3:12.75
+      cpu time            3:12.29
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.PERMRANKDATES created, with 82885514 rows and 6 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           28.61 seconds
+      cpu time            45.65 seconds
+      
+
+
+1582        /*******************************************************************
+1582     ! ***
+1583        *   PRODUCT:   SAS
+1584        *   VERSION:   9.4
+1585        *   CREATOR:   External File Interface
+1586        *   DATE:      25APR26
+1587        *   DESC:      Generated SAS Datastep Code
+1588        *   TEMPLATE SOURCE:  (None Specified.)
+1589        ********************************************************************
+1589     ! ***/
+1590           data WORK.SPRV    ;
+1591           %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+1592           infile '/home/ou/wangt657/Underreaction to
+1592     ! volatility/Data/Generated/rv_forecasts_baseline.csv' delimiter = ','
+1592     ! MISSOVER DSD lrecl=32767 firstobs=2 ;
+1593              informat month_end yymmdd10. ;
+1594              informat forecast_month yymmdd10. ;
+1595              informat rv_t best32. ;
+1596              informat b0 best32. ;
+1597              informat b1 best32. ;
+1598              informat rv_forecast best32. ;
+1599              informat n_train best32. ;
+1600              format month_end yymmdd10. ;
+1601              format forecast_month yymmdd10. ;
+1602              format rv_t best12. ;
+1603              format b0 best12. ;
+1604              format b1 best12. ;
+1605              format rv_forecast best12. ;
+1606              format n_train best12. ;
+1607           input
+1608                       month_end
+1609                       forecast_month
+1610                       rv_t
+1611                       b0
+1612                       b1
+1613                       rv_forecast
+1614                       n_train
+1615           ;
+1616           if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR
+1616     ! detection macro variable */
+1617           run;
+
+NOTE: The infile '/home/ou/wangt657/Underreaction to 
+      volatility/Data/Generated/rv_forecasts_baseline.csv' is:
+      
+      Filename=/home/ou/wangt657/Underreaction to 
+      volatility/Data/Generated/rv_forecasts_baseline.csv,
+      Owner Name=wangt657,Group Name=ou,
+      Access Permission=-rw-r--r--,
+      Last Modified=20Apr2026:16:43:26,
+      File Size (bytes)=79924
+
+NOTE: 758 records were read from the infile '/home/ou/wangt657/Underreaction to 
+      volatility/Data/Generated/rv_forecasts_baseline.csv'.
+      The minimum record length was 94.
+      The maximum record length was 112.
+NOTE: The data set WORK.SPRV has 758 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+758 rows created in WORK.SPRV from /home/ou/wangt657/Underreaction to 
+volatility/Data/Generated/rv_forecasts_baseline.csv.
+  
+  
+  
+NOTE: WORK.SPRV data set was successfully created.
+NOTE: The data set WORK.SPRV has 758 observations and 7 variables.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.05 seconds
+      
+
+
+NOTE: There were 758 observations read from the data set WORK.SPRV.
+NOTE: The data set WORK.SPRV has 758 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Missing values were generated as a result of performing an operation on 
+      missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 2146:236   1 at 2146:237   1 at 2146:250   
+NOTE: There were 758 observations read from the data set WORK.SPRV.
+NOTE: The data set WORK.SPRV has 758 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table WORK.PERMRANKDATES created, with 82885514 rows and 7 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           13.42 seconds
+      cpu time            13.36 seconds
+      
+
+
+NOTE: There were 82885514 observations read from the data set 
+      WORK.PERMRANKDATES.
+NOTE: The data set WORK.PERMRANKDATES has 82885514 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           24.67 seconds
+      cpu time            52.83 seconds
+      
+
+
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=10090 rankdate=9647
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=10468 rankdate=9769
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=10512 rankdate=9769
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=10637 rankdate=14791
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11051 rankdate=10408
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11733 rankdate=10195
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11941 rankdate=10408
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=12922 rankdate=18900
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=14421 rankdate=19843
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=15538 rankdate=20361
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=19137 rankdate=21974
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=21307 rankdate=22492
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=21852 rankdate=22584
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=21915 rankdate=22614
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=22069 rankdate=22614
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=22564 rankdate=22704
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=22647 rankdate=22735
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=23998 rankdate=23253
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=53453 rankdate=14791
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=75222 rankdate=9920
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=75494 rankdate=9616
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76290 rankdate=11169
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76410 rankdate=11230
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76440 rankdate=11261
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76445 rankdate=11108
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76703 rankdate=11565
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77326 rankdate=14791
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=78097 rankdate=12084
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=79475 rankdate=12357
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=79983 rankdate=12477
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=80489 rankdate=12599
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=80946 rankdate=14791
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=81633 rankdate=12995
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=82591 rankdate=13179
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=83226 rankdate=13300
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=83959 rankdate=13483
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=84115 rankdate=13514
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=84805 rankdate=13726
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=84817 rankdate=13726
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=86312 rankdate=14183
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87200 rankdate=13665
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87657 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87659 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87660 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87831 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87832 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87833 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87834 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87836 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87837 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87838 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87839 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87842 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87843 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87845 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88148 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88150 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88151 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88152 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88153 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88155 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88156 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88157 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88158 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88159 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88160 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88161 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88163 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88164 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88165 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88167 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88169 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88170 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88171 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88172 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88173 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88174 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88175 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88176 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88177 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88178 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88179 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88180 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88182 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88183 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88184 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88185 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88186 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88187 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88188 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88190 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88192 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88193 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88194 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88195 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88198 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88199 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88200 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88202 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88203 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88204 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88206 rankdate=14791
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88632 rankdate=14944
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88836 rankdate=15034
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=91669 rankdate=17225
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           2:00.90
+      cpu time            2:00.49
+      
+NOTE: The data set WORK.RVBETA has 13949934 observations and 14 variables.
+
+
+NOTE: There were 2025741 observations read from the data set WORK.RVBETA.
+      WHERE _edf_>=17;
+NOTE: The data set WORK.RVBETACOEFM24 has 2025741 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.74 seconds
+      cpu time            1.74 seconds
+      
+
+
+NOTE: There were 2025741 observations read from the data set WORK.RVBETACOEFM24.
+NOTE: The data set WORK.RVBETACOEFM24 has 2025741 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.33 seconds
+      cpu time            1.02 seconds
+      
+
+
+NOTE: There were 2025741 observations read from the data set WORK.RVBETACOEFM24.
+NOTE: The data set STORAGE.RVBETAMONTH has 2025741 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.21 seconds
+      cpu time            0.14 seconds
+      
+
+
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=10090 rankdate=9647
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=10468 rankdate=9769
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=10512 rankdate=9769
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11051 rankdate=10408
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11733 rankdate=10195
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=11941 rankdate=10408
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=12922 rankdate=18900
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=14421 rankdate=19843
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=15538 rankdate=20361
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=19137 rankdate=21974
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=21307 rankdate=22492
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=21852 rankdate=22584
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=21915 rankdate=22614
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=22069 rankdate=22614
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=22564 rankdate=22704
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=22647 rankdate=22735
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=23998 rankdate=23253
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=53453 rankdate=14791
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=75222 rankdate=9920
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=75494 rankdate=9616
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76290 rankdate=11169
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76410 rankdate=11230
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76440 rankdate=11261
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76445 rankdate=11108
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=76703 rankdate=11565
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=77326 rankdate=14791
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=78097 rankdate=12084
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=79475 rankdate=12357
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=79983 rankdate=12477
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=80489 rankdate=12599
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=81633 rankdate=12995
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=82591 rankdate=13179
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=83226 rankdate=13300
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=83959 rankdate=13483
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=84115 rankdate=13514
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=84805 rankdate=13726
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=84817 rankdate=13726
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=86312 rankdate=14183
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87200 rankdate=13665
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87657 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87659 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87660 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87831 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87832 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87833 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87834 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87836 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87837 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87838 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87839 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87842 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87843 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=87845 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88148 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88150 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88151 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88152 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88153 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88155 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88156 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88157 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88158 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88159 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88160 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88161 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88163 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88164 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88165 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88167 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88169 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88170 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88171 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88172 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88173 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88174 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88175 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88176 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88177 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88178 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88179 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88180 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88182 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88183 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88184 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88185 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88186 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88187 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88188 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88190 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88192 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88193 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88194 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88195 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88198 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88199 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88200 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88202 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88203 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88204 rankdate=14791
+WARNING: The range of variable rvsurp is too small relative to its mean for use 
+         in the computations. The variable will be treated as a constant.
+         If it is not intended to be a constant, you need to rescale the 
+         variable to have a larger value of RANGE/abs(MEAN), for example, by 
+         using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88206 rankdate=14791
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88632 rankdate=14944
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=88836 rankdate=15034
+WARNING: The range of variable exret is so small relative to its mean that 
+         there may be loss of accuracy in the computations. You may need to 
+         rescale the variable to have a larger value of RANGE/abs(MEAN), for 
+         example, by using PROC STANDARD M=0;
+NOTE: The above message was for the following BY group:
+      PERMNO=91669 rankdate=17225
+NOTE: Interactivity disabled with BY processing.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           2:06.31
+      cpu time            2:05.20
+      
+NOTE: The data set WORK.RVBETA has 13951548 observations and 14 variables.
+
+
+NOTE: There were 1883059 observations read from the data set WORK.RVBETA.
+      WHERE _edf_>=27;
+NOTE: The data set WORK.RVBETACOEFM36 has 1883059 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.70 seconds
+      cpu time            1.70 seconds
+      
+
+
+NOTE: There were 1883059 observations read from the data set WORK.RVBETACOEFM36.
+NOTE: The data set WORK.RVBETACOEFM36 has 1883059 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.41 seconds
+      cpu time            0.93 seconds
+      
+
+
+NOTE: There were 2025741 observations read from the data set 
+      STORAGE.RVBETAMONTH.
+NOTE: There were 1883059 observations read from the data set WORK.RVBETACOEFM36.
+NOTE: The data set STORAGE.RVBETAMONTH has 2026863 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.55 seconds
+      cpu time            0.45 seconds
+      
+
+
+#### START. Merging CRSP Stock File (msf) and Event File (mse)
+#### DONE . Dataset crsp_m Created!
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Invalid (or missing) arguments to the ABS function have caused the 
+      function to return a missing value.
+NOTE: Table STORAGE.RVBETAMONTH created, with 2026863 rows and 11 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           3.24 seconds
+      cpu time            4.84 seconds
+      
+
+
+NOTE: There were 2026863 observations read from the data set 
+      STORAGE.RVBETAMONTH.
+NOTE: The data set STORAGE.RVBETAMONTH has 2026863 observations and 12 
+      variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.67 seconds
+      cpu time            0.45 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Invalid (or missing) arguments to the LOG function have caused the 
+      function to return a missing value.
+NOTE: Table STORAGE.RVBETAMONTH created, with 2026863 rows and 15 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           2.49 seconds
+      cpu time            3.68 seconds
+      
+
+WARNING: This CREATE TABLE statement recursively references the target table. A 
+         consequence of this is a possible data integrity problem.
+NOTE: Table STORAGE.RVBETAMONTH created, with 2026863 rows and 17 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1.34 seconds
+      cpu time            1.37 seconds
+      
+
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Deleting WORK.CRSP_M (memtype=DATA).
+NOTE: Deleting WORK.PERMRANKDATES (memtype=DATA).
+NOTE: Deleting WORK.RVBETA (memtype=DATA).
+NOTE: Deleting WORK.RVBETACOEFM24 (memtype=DATA).
+NOTE: Deleting WORK.RVBETACOEFM36 (memtype=DATA).
+NOTE: Deleting WORK.SPRV (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+1618       
+1619       
+
+NOTE: SAS Institute Inc., SAS Campus Drive, Cary, NC USA 27513-2414
+NOTE: The SAS System used:
+      real time           9:00.50
+      cpu time            9:43.01
+      

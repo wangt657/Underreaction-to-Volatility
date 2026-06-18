@@ -4,8 +4,7 @@ libname crsp ('/wrds/crsp/sasdata/a_stock' '/wrds/crsp/sasdata/a_ccm');
 libname myh  '~';/* This is your home directory in the WRDS server. */
 
 %local endyear vars;
-
-%let endyear=2022;    
+  
 /************************ Part 1: Compustat ****************************/
 /* Compustat XpressFeed Variables:                                     */
 /* AT      = Total Assets                                              */
@@ -201,4 +200,6 @@ proc sql;
               crspm2, crspm2a, crspm3, crsp_m,
               decme, june, nyse_breaks;
 quit;
+
+
 %mend;

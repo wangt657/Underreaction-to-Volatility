@@ -3,21 +3,23 @@
 no valid 1month atm option on 00/9/29. use 2month option for this day.
 */
 
-
 %expfridays(begindate='1jan1986'd);
 
+data spxprcall;
+set storage.spxprc(where=(year(date)<2023)) storage.spxprc2324(where=(year(date)=2023));
+run;
 
 proc sql;
-create table storage.spxprc
+create table spxprcall
 as select distinct a.*, b.spindx as spindex
-from storage.spxprc a left join crspa.dsp500(where=(caldt>='1jan1996'd)) b
+from spxprcall a left join crspa.dsp500(where=(caldt>='1jan1996'd)) b
 on a.date=b.caldt;
 quit;
 
 proc sql;
 create table tmpspx
 as select a.*
-from (select *, intnx('week',expdate,0,'E') as expweekend from storage.spxprc where not missing(call_delta) and 0.4<=call_delta<=0.6 and intck('month',date,expdate) in (1 2) ) a 
+from (select *, intnx('week',expdate,0,'E') as expweekend from spxprcall where not missing(call_delta) and 0.4<=call_delta<=0.6 and intck('month',date,expdate) in (1 2) ) a 
 inner join storage.expfridays(where=(expdate>'1jan1996'd)) b
 on a.expweekend=b.expdate;
 quit;
@@ -65,7 +67,7 @@ as select a.*, b.futdate, a.callprc*abs(a.put_delta)+a.putprc*a.call_delta as st
 c.call_ask-c.call_bid as endcspread, c.put_ask-c.put_bid as endpspread, c.call_bid as endcbid, c.put_bid as end_pbid 
 from strikes1 a left join dates b
 on a.date=b.date
-left join storage.spxprc(where=(cp_flag="P" and intck('month',date,expdate)<=1)) c
+left join spxprcall(where=(cp_flag="P" and intck('month',date,expdate)<=1)) c
 on a.strike=c.strike
 and a.expdate=c.expdate
 and b.futdate=c.date;
@@ -79,7 +81,7 @@ data storage.dailystraddle(where=(stradret^=.)); set strikes1; stradret=endprc/s
 proc sql;
 create table strikes2
 as select a.date, a.futdate, a.strike, a.expdate, a.startprc, b.call_iv, b.put_iv, b.spindex
-from strikes1(keep=date futdate endprc strike startprc expdate where=(missing(endprc))) a left join storage.spxprc(where=(cp_flag="P" and intck('month',date,expdate)<=1)) b 
+from strikes1(keep=date futdate endprc strike startprc expdate where=(missing(endprc))) a left join spxprcall(where=(cp_flag="P" and intck('month',date,expdate)<=1)) b 
 on a.futdate=b.date
 and a.expdate=b.expdate
 group by a.futdate
@@ -102,6 +104,7 @@ keep date stradret;
 run;
 
 data storage.dailystraddle; set storage.dailystraddle strikes2(where=(not missing(stradret))); run;
+
 
 /****************************Monthly*************************************/
 

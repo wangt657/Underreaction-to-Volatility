@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html class="ods_51c2840d-9b7b-49c5-8340-a568c8f09713" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="SAS 9.4" name="generator"/>
+<title>Results: Stock_Transaction_Costs.sas</title>
+<style>
+/*<![CDATA[*/
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.c section > table, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.c section > pre, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.c div > table,
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.c div > pre, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.c article > table, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.c article > pre,
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.j section > table, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.j section > pre, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.j div > table,
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.j div > pre, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.j article > table, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.j article > pre,
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.c p.note, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.c p.warning, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.c p.error, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.c p.fatal,
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.j p.note, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.j p.warning, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.j p.error, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.j p.fatal,
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.c > table.layoutcontainer, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body.j > table.layoutcontainer { margin-left: auto; margin-right: auto }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.l table, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.l pre, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.l p.note,
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.l p.warning, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.l p.error, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.l p.fatal { margin-left: 0 }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.c table, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.c pre, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.c p.note,
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.c p.warning, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.c p.error, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.c p.fatal { margin-left: auto; margin-right: auto }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.r table, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.r pre, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.r p.note,
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.r table, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.r pre, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.r p.note,
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.r p.warning, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.r p.error, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion.r p.fatal { margin-right: 0 }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 article, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 aside, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 details, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 figcaption, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 figure, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 footer, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 header, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 hgroup, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 nav, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 section { display: block }
+html.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 { font-size: 100% }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body { margin: 1em; font-size: 13px; line-height: 1.231 }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 sup { position: relative; vertical-align: baseline; bottom: 0.25em; font-size: 0.8em }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 sub { position: relative; vertical-align: baseline; top: 0.25em; font-size: 0.8em }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 ul, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 ol { margin: 1em 0; padding: 0 0 0 40px }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 dd { margin: 0 0 0 40px }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 nav ul, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 nav ol { list-style: none; list-style-image: none; margin: 0; padding: 0 }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 img { border: 0; vertical-align: middle }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 svg:not(:root) { overflow: hidden }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 figure { margin: 0 }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 table { border-collapse: collapse; border-spacing: 0 }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutcontainer { border-collapse: separate; border-spacing: 0 }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 p { margin-top: 0; text-align: left }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 h1.heading1 { text-align: left }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 h2.heading2 { text-align: left }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 h3.heading3 { text-align: left }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 h4.heading4 { text-align: left }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 h5.heading5 { text-align: left }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 h6.heading6 { text-align: left }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 span { text-align: left }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 table { margin-bottom: 1em }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 td, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 th { text-align: left; padding: 3px 6px; vertical-align: top }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 td[class$="fixed"], .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 th[class$="fixed"] { white-space: pre }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 section, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 article { padding-top: 1px; padding-bottom: 8px }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 hr.pagebreak { height: 0px; border: 0; border-bottom: 1px solid #c0c0c0; margin: 1em 0 }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .stacked-value { text-align: left; display: block }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .stacked-cell > .stacked-value, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 td.data > td.data, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 th.data > td.data, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 th.data > th.data, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 td.data > th.data, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 th.header > th.header { border: 0 }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .stacked-cell > div.data { border-width: 0 }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systitleandfootercontainer { white-space: nowrap; margin-bottom: 1em }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systitleandfootercontainer > p { margin: 0 }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systitleandfootercontainer > p > span { display: inline-block; width: 100%; white-space: normal }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .batch { display: table }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .toc { display: none }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .proc_note_group, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .proc_title_group { margin-bottom: 1em }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 p.proctitle { margin: 0 }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 p.note, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 p.warning, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 p.error, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 p.fatal { display: table }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .notebanner, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .warnbanner, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .errorbanner, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .fatalbanner,
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .notecontent, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .warncontent, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .errorcontent, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .fatalcontent { display: table-cell; padding: 0.5em }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .notebanner, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .warnbanner, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .errorbanner, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .fatalbanner { padding-right: 0 }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body > div > ol li { text-align: left }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .beforecaption > h4 { margin-top: 0; margin-bottom: 0 }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .c { text-align: center }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .r { text-align: right }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .l { text-align: left }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .j { text-align: justify }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .d { text-align: right }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .b { vertical-align: bottom }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .m { vertical-align: middle }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .t { vertical-align: top }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .accessiblecaption {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 a:active { color: #800080 }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .aftercaption {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+    padding-top: 4pt;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .batch > colgroup {
+    border-left: 1px solid #c1c1c1;
+    border-right: 1px solid #c1c1c1;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .batch > tbody, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .batch > thead, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .batch > tfoot {
+    border-top: 1px solid #c1c1c1;
+    border-bottom: 1px solid #c1c1c1;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .batch { border: hidden; }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .batch {
+    background-color: #fafbfe;
+    border: 1px solid #c1c1c1;
+    border-collapse: separate;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: 'SAS Monospace', 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    padding: 7px;
+    }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .beforecaption {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .body {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .bodydate {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    text-align: right;
+    vertical-align: top;
+    width: 100%;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .bycontentfolder {
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .byline {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .bylinecontainer > col, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .bylinecontainer > colgroup > col, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .bylinecontainer > colgroup, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .bylinecontainer > tr, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .bylinecontainer > * > tr, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .bylinecontainer > thead, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .bylinecontainer > tbody, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .bylinecontainer > tfoot { border: none; }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .bylinecontainer {
+    background-color: #fafbfe;
+    border: none;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .caption {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .cell, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .container {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .contentfolder, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .contentitem {
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .contentproclabel, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .contentprocname {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .contents {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: decimal;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .contentsdate {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .contenttitle {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .continued {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+    width: 100%;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .data, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .dataemphasis {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .dataemphasisfixed {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .dataempty {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .datafixed {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .datastrong {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .datastrongfixed {
+    background-color: #ffffff;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .date {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .document {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .errorbanner {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .errorcontent {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .errorcontentfixed {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .extendedpage {
+    background-color: #fafbfe;
+    border-style: solid;
+    border-width: 1pt;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+    text-align: center;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .fatalbanner {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .fatalcontent {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .fatalcontentfixed {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .folderaction {
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .footer {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .footeremphasis {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .footeremphasisfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .footerempty {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .footerfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .footerstrong {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .footerstrongfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .frame {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .graph > colgroup {
+    border-left: 1px solid #c1c1c1;
+    border-right: 1px solid #c1c1c1;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .graph > tbody, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .graph > thead, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .graph > tfoot {
+    border-top: 1px solid #c1c1c1;
+    border-bottom: 1px solid #c1c1c1;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .graph { border: hidden; }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .graph {
+    background-color: #fafbfe;
+    border: 1px solid #c1c1c1;
+    border-collapse: separate;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .header {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .headeremphasis {
+    background-color: #d8dbd3;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .headeremphasisfixed {
+    background-color: #d8dbd3;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .headerempty {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .headerfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .headersandfooters {
+    background-color: #edf2f9;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .headerstrong {
+    background-color: #d8dbd3;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .headerstrongfixed {
+    background-color: #d8dbd3;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #000000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .heading1, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .heading2, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .heading3, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .heading4, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .heading5, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .heading6 { font-family: Arial, Helvetica, sans-serif }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .index {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .indexaction, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .indexitem {
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .indexprocname {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .indextitle {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutcontainer, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .layoutregion {
+    border-width: 0;
+    border-spacing: 30px;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .linecontent {
+    background-color: #fafbfe;
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 a:link { color: #0000ff }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .list {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: disc;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .list10 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .list2 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: circle;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .list3, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .list4, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .list5, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .list6, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .list7, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .list8, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .list9 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .listitem {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: disc;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .listitem10 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .listitem2 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: circle;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .listitem3, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .listitem4, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .listitem5, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .listitem6, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .listitem7, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .listitem8, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .listitem9 {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: square;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .note {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .notebanner {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .notecontent {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .notecontentfixed {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .output > colgroup {
+    border-left: 1px solid #c1c1c1;
+    border-right: 1px solid #c1c1c1;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .output > tbody, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .output > thead, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .output > tfoot {
+    border-top: 1px solid #c1c1c1;
+    border-bottom: 1px solid #c1c1c1;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .output { border: hidden; }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .output {
+    background-color: #fafbfe;
+    border: 1px solid #c1c1c1;
+    border-collapse: separate;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .pageno {
+    background-color: #fafbfe;
+    border-spacing: 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+    text-align: right;
+    vertical-align: top;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .pages {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: decimal;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .pagesdate {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .pagesitem {
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    list-style-type: none;
+    margin-left: 6pt;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .pagesproclabel, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .pagesprocname {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .pagestitle {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .paragraph {
+    background-color: #fafbfe;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .parskip > col, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .parskip > colgroup > col, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .parskip > colgroup, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .parskip > tr, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .parskip > * > tr, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .parskip > thead, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .parskip > tbody, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .parskip > tfoot { border: none; }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .parskip {
+    border: none;
+    border-spacing: 0;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+    }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .prepage {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    text-align: left;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .proctitle {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .proctitlefixed {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .rowfooter {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .rowfooteremphasis {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .rowfooteremphasisfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .rowfooterempty {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .rowfooterfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .rowfooterstrong {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .rowfooterstrongfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .rowheader {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .rowheaderemphasis {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .rowheaderemphasisfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: italic;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .rowheaderempty {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .rowheaderfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .rowheaderstrong {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .rowheaderstrongfixed {
+    background-color: #edf2f9;
+    border-color: #b0b7bb;
+    border-style: solid;
+    border-width: 0 1px 1px 0;
+    color: #112277;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemfooter, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemfooter10, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemfooter2, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemfooter3, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemfooter4, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemfooter5, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemfooter6, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemfooter7, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemfooter8, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemfooter9 {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemtitle, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemtitle10, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemtitle2, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemtitle3, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemtitle4, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemtitle5, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemtitle6, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemtitle7, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemtitle8, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systemtitle9 {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systitleandfootercontainer > col, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systitleandfootercontainer > colgroup > col, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systitleandfootercontainer > colgroup, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systitleandfootercontainer > tr, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systitleandfootercontainer > * > tr, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systitleandfootercontainer > thead, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systitleandfootercontainer > tbody, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systitleandfootercontainer > tfoot { border: none; }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .systitleandfootercontainer {
+    background-color: #fafbfe;
+    border: none;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .table > col, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .table > colgroup > col {
+    border-left: 1px solid #c1c1c1;
+    border-right: 0 solid #c1c1c1;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .table > tr, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .table > * > tr {
+    border-top: 1px solid #c1c1c1;
+    border-bottom: 0 solid #c1c1c1;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .table { border: hidden; }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .table {
+    border-color: #c1c1c1;
+    border-style: solid;
+    border-width: 1px 0 0 1px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .titleandnotecontainer > col, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .titleandnotecontainer > colgroup > col, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .titleandnotecontainer > colgroup, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .titleandnotecontainer > tr, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .titleandnotecontainer > * > tr, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .titleandnotecontainer > thead, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .titleandnotecontainer > tbody, .ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .titleandnotecontainer > tfoot { border: none; }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .titleandnotecontainer {
+    background-color: #fafbfe;
+    border: none;
+    border-spacing: 1px;
+    color: #000000;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+    width: 100%;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .titlesandfooters {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .usertext {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 a:visited { color: #800080 }
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .warnbanner {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: bold;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .warncontent {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: Arial, 'Albany AMT', Helvetica, Helv;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+.ods_51c2840d-9b7b-49c5-8340-a568c8f09713 .warncontentfixed {
+    background-color: #fafbfe;
+    color: #112277;
+    font-family: 'Courier New', Courier;
+    font-size: x-small;
+    font-style: normal;
+    font-weight: normal;
+}
+/*]]>*/
+</style>
+</head>
+<body class="body">
+<div id="div_51c2840d-9b7b-49c5-8340-a568c8f09713" class="c body">
+<h1 class="body toc">Results: Stock_Transaction_Costs.sas</h1>
+<section data-name="IML" data-sec-type="proc">
+<h1 class="contentprocname toc">The IML Procedure</h1>
+<article id="IDX" aria-label="SHOW">
+<h1 class="contentitem toc">SHOW</h1>
+<pre class="batch" style="border-spacing: 1px">
+Contents of storage library = THIS.IMLSTOR                                                                              
+                                                                                                                        
+Matrices:                                                                                                               
+                                                                                                                        
+Modules:                                                                                                                
+BAYESREGRESSIONUPDATE            BAYESVARIANCEUPDATE                                                                    
+MVNRNDT                          QDRAW                                                                                  
+QDRAWSLOW                        QDRAWVEC                                                                               
+RANDSTDNORMT                     ROLLGIBBSBETA                                                                          
+                                                                                                                        
+</pre>
+</article>
+</section>
+<section data-name="IML" data-sec-type="proc">
+<hr class="pagebreak"/>
+<h1 class="contentprocname toc">The IML Procedure</h1>
+<article id="IDX1" aria-label="_LIT1002">
+<h1 class="contentitem toc">_LIT1002</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/></colgroup>
+<tbody>
+<tr>
+<td class="data">Test of RandStdNorm:</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX2" aria-label="x">
+<h1 class="contentitem toc">x</h1>
+<table class="table" style="border-spacing: 0" aria-label="x">
+<caption aria-label="x"></caption>
+<colgroup><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" scope="col">x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="r data">0.8591282</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX3" aria-label="_LIT1005">
+<h1 class="contentitem toc">_LIT1005</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/></colgroup>
+<tbody>
+<tr>
+<td class="data">Test of mvnrndT:</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX4" aria-label="x">
+<h1 class="contentitem toc">x</h1>
+<table class="table" style="border-spacing: 0" aria-label="x">
+<caption aria-label="x"></caption>
+<colgroup><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" scope="col">x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="r data">1.7782425</td>
+</tr>
+<tr>
+<td class="r data">1.9339407</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX5" aria-label="_LIT1010">
+<h1 class="contentitem toc">_LIT1010</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/></colgroup>
+<tbody>
+<tr>
+<td class="data">Test of Bayesian normal regression update</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX6" aria-label="postMu">
+<h1 class="contentitem toc">postMu</h1>
+<table class="table" style="border-spacing: 0" aria-label="postMu">
+<caption aria-label="postMu"></caption>
+<colgroup><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" scope="col">postMu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="r data">0.3562642</td>
+</tr>
+<tr>
+<td class="r data">3</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX7" aria-label="postCov">
+<h1 class="contentitem toc">postCov</h1>
+<table class="table" style="border-spacing: 0" aria-label="postCov">
+<caption aria-label="postCov"></caption>
+<colgroup><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="2" scope="colgroup">postCov</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="r data">0.0040033</td>
+<td class="r data">0.0001133</td>
+</tr>
+<tr>
+<td class="r data">0.0001133</td>
+<td class="r data">0.0038491</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX8" aria-label="postAlpha">
+<h1 class="contentitem toc">postAlpha</h1>
+<table class="table" style="border-spacing: 0" aria-label="postAlpha">
+<caption aria-label="postAlpha"></caption>
+<colgroup><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" scope="col">postAlpha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="r data">500</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX9" aria-label="postBeta">
+<h1 class="contentitem toc">postBeta</h1>
+<table class="table" style="border-spacing: 0" aria-label="postBeta">
+<caption aria-label="postBeta"></caption>
+<colgroup><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" scope="col">postBeta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="r data" style="white-space: nowrap">1E-6</td>
+</tr>
+</tbody>
+</table>
+</article>
+</section>
+<section data-name="IML" data-sec-type="proc">
+<hr class="pagebreak"/>
+<h1 class="contentprocname toc">The IML Procedure</h1>
+<article id="IDX10" aria-label="sdu">
+<h1 class="contentitem toc">sdu</h1>
+<table class="table" style="border-spacing: 0" aria-label="sdu">
+<caption aria-label="sdu"></caption>
+<colgroup><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" scope="col">sdu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="r data">0.0126491</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX11" aria-label="pM">
+<h1 class="contentitem toc">pM</h1>
+<table class="table" style="border-spacing: 0" aria-label="pM">
+<caption aria-label="pM"></caption>
+<colgroup><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="4" scope="colgroup">pM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="r data">0.0395708</td>
+<td class="r data">1.0714241</td>
+<td class="r data">0.0001796</td>
+<td class="r data">0.0133873</td>
+</tr>
+</tbody>
+</table>
+</article>
+</section>
+<section data-name="Datasets" data-sec-type="proc">
+<hr class="pagebreak"/>
+<h1 class="contentprocname toc">The Datasets Procedure</h1>
+<article id="IDX12" aria-label="Directory Information">
+<h1 class="contentitem toc">Directory Information</h1>
+<table class="table" style="border-spacing: 0" aria-label="Directory Information">
+<caption aria-label="Directory Information"></caption>
+<colgroup><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="c b header" colspan="2" scope="colgroup">Directory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="rowheader" scope="row">Libref</th>
+<td class="data">THIS</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Engine</th>
+<td class="data">V9</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Physical Name</th>
+<td class="data">/sastemp/SAS_work82930013794A_wrds-sas12-w.wharton.private/SAS_work10930013794A_wrds-sas12-w.wharton.private</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Filename</th>
+<td class="data">/sastemp/SAS_work82930013794A_wrds-sas12-w.wharton.private/SAS_work10930013794A_wrds-sas12-w.wharton.private</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Inode Number</th>
+<td class="data">40050</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Access Permission</th>
+<td class="data">rwx------</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">Owner Name</th>
+<td class="data">wangt657</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">File Size</th>
+<td class="data">0KB</td>
+</tr>
+<tr>
+<th class="rowheader" scope="row">File Size (bytes)</th>
+<td class="data">20</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX13" aria-label="Library Members">
+<h1 class="contentitem toc">Library Members</h1>
+<table class="table" style="border-spacing: 0" aria-label="Library Members">
+<caption aria-label="Library Members"></caption>
+<colgroup><col/></colgroup><colgroup><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="r b header" scope="col">#</th>
+<th class="b header" scope="col">Name</th>
+<th class="b header" scope="col">Member Type</th>
+<th class="r b header" scope="col">File Size</th>
+<th class="b header" scope="col">Last Modified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="r rowheader" scope="row">1</th>
+<td class="data">IMLSTOR</td>
+<td class="data">CATALOG</td>
+<td class="r data">180KB</td>
+<td class="data">01/11/2026 09:44:10</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">2</th>
+<td class="data">REGSTRY</td>
+<td class="data">ITEMSTOR</td>
+<td class="r data">32KB</td>
+<td class="data">01/11/2026 09:44:08</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">3</th>
+<td class="data">SASGOPT</td>
+<td class="data">CATALOG</td>
+<td class="r data">12KB</td>
+<td class="data">01/11/2026 09:44:09</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">4</th>
+<td class="data">SASMAC1</td>
+<td class="data">CATALOG</td>
+<td class="r data">244KB</td>
+<td class="data">01/11/2026 09:44:10</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">5</th>
+<td class="data">SASMAC2</td>
+<td class="data">CATALOG</td>
+<td class="r data">20KB</td>
+<td class="data">01/11/2026 09:44:09</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">6</th>
+<td class="data">SASMAC3</td>
+<td class="data">CATALOG</td>
+<td class="r data">20KB</td>
+<td class="data">01/11/2026 09:44:09</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">7</th>
+<td class="data">SASMAC4</td>
+<td class="data">CATALOG</td>
+<td class="r data">20KB</td>
+<td class="data">01/11/2026 09:44:09</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">8</th>
+<td class="data">SASMAC5</td>
+<td class="data">CATALOG</td>
+<td class="r data">20KB</td>
+<td class="data">01/11/2026 09:44:09</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">9</th>
+<td class="data">SASMAC6</td>
+<td class="data">CATALOG</td>
+<td class="r data">20KB</td>
+<td class="data">01/11/2026 09:44:09</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">10</th>
+<td class="data">SASMAC7</td>
+<td class="data">CATALOG</td>
+<td class="r data">20KB</td>
+<td class="data">01/11/2026 09:44:09</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">11</th>
+<td class="data">SASMAC8</td>
+<td class="data">CATALOG</td>
+<td class="r data">20KB</td>
+<td class="data">01/11/2026 09:44:09</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">12</th>
+<td class="data">SASMAC9</td>
+<td class="data">CATALOG</td>
+<td class="r data">20KB</td>
+<td class="data">01/11/2026 09:44:09</td>
+</tr>
+<tr>
+<th class="r rowheader" scope="row">13</th>
+<td class="data">SASMACR</td>
+<td class="data">CATALOG</td>
+<td class="r data">20KB</td>
+<td class="data">01/11/2026 09:44:09</td>
+</tr>
+</tbody>
+</table>
+</article>
+</section>
+<section data-name="SQL" data-sec-type="proc">
+<hr class="pagebreak"/>
+<h1 class="contentprocname toc">The SQL Procedure</h1>
+<article id="IDX14" aria-label="Query Results">
+<h1 class="contentitem toc">Query Results</h1>
+<table class="table" style="border-spacing: 0" aria-label="Query Results">
+<caption aria-label="Query Results"></caption>
+<colgroup><col/></colgroup>
+<thead>
+<tr>
+<th class="r b header" scope="col">n_segments_kept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="r data">38513</td>
+</tr>
+</tbody>
+</table>
+</article>
+</section>
+<section data-name="IML" data-sec-type="proc">
+<hr class="pagebreak"/>
+<h1 class="contentprocname toc">The IML Procedure</h1>
+<article id="IDX15" aria-label="nSamples">
+<h1 class="contentitem toc">nSamples</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">Number of segments to run =</td>
+<td class="r data">38513</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX16" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">8:54:52</td>
+<td class="r data">1</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">10001</td>
+<td class="r data">2015</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX17" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">8:56:34</td>
+<td class="r data">501</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">10812</td>
+<td class="r data">2024</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX18" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">8:58:02</td>
+<td class="r data">1001</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">11641</td>
+<td class="r data">2017</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX19" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">8:59:27</td>
+<td class="r data">1501</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">12360</td>
+<td class="r data">2018</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX20" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:00:57</td>
+<td class="r data">2001</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">12781</td>
+<td class="r data">2019</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX21" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:02:34</td>
+<td class="r data">2501</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">13244</td>
+<td class="r data">2020</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX22" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:04:02</td>
+<td class="r data">3001</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">13544</td>
+<td class="r data">2017</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX23" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:05:37</td>
+<td class="r data">3501</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">13825</td>
+<td class="r data">2017</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX24" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:07:06</td>
+<td class="r data">4001</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">14017</td>
+<td class="r data">2015</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX25" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:08:31</td>
+<td class="r data">4501</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">14258</td>
+<td class="r data">2016</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX26" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:09:56</td>
+<td class="r data">5001</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">14468</td>
+<td class="r data">2018</td>
+<td class="r data">2</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX27" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:11:21</td>
+<td class="r data">5501</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">14608</td>
+<td class="r data">2019</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX28" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:12:50</td>
+<td class="r data">6001</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">14797</td>
+<td class="r data">2019</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX29" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:14:18</td>
+<td class="r data">6501</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">14983</td>
+<td class="r data">2019</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX30" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:15:43</td>
+<td class="r data">7001</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">15184</td>
+<td class="r data">2020</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX31" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:17:07</td>
+<td class="r data">7501</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">15400</td>
+<td class="r data">2015</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX32" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:18:30</td>
+<td class="r data">8001</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">15585</td>
+<td class="r data">2015</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX33" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:19:56</td>
+<td class="r data">8501</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">15860</td>
+<td class="r data">2017</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX34" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:21:22</td>
+<td class="r data">9001</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">16126</td>
+<td class="r data">2023</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX35" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:22:44</td>
+<td class="r data">9501</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">16435</td>
+<td class="r data">2017</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX36" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:24:10</td>
+<td class="r data">10001</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">16670</td>
+<td class="r data">2024</td>
+<td class="r data">2</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX37" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:25:33</td>
+<td class="r data">10501</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">16895</td>
+<td class="r data">2020</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX38" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:27:03</td>
+<td class="r data">11001</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">17140</td>
+<td class="r data">2024</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX39" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:28:30</td>
+<td class="r data">11501</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">17726</td>
+<td class="r data">2023</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX40" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:29:54</td>
+<td class="r data">12001</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">17979</td>
+<td class="r data">2018</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX41" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:31:23</td>
+<td class="r data">12501</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">18360</td>
+<td class="r data">2024</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX42" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:32:51</td>
+<td class="r data">13001</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">18735</td>
+<td class="r data">2024</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+<article id="IDX43" aria-label="ctime_iSample_nSamples_thisPerm_">
+<h1 class="contentitem toc">ctime_iSample_nSamples_thisPerm_</h1>
+<table class="table" style="border-spacing: 0">
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<thead>
+<tr>
+<th class="b header" scope="col">ctime</th>
+<th class="r b header" scope="col">iSample</th>
+<th class="headerempty" scope="col">&#160;</th>
+<th class="r b header" scope="col">nSamples</th>
+<th class="r b header" scope="col">thisPermno</th>
+<th class="r b header" scope="col">thisYear</th>
+<th class="r b header" scope="col">thisKSample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="data">9:34:15</td>
+<td class="r data">13501</td>
+<td class="data">/</td>
+<td class="r data">38513</td>
+<td class="r data">19098</td>
+<td class="r data">2021</td>
+<td class="r data">1</td>
+</tr>
+</tbody>
+</table>
+</article>
+</section>
+</div>
+</body>
+</html>

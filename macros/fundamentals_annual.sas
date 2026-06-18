@@ -1,10 +1,10 @@
-%macro fundamentals_annual(beginyear);
+%macro fundamentals_annual(beginyear,endyear);
 %*compared to fundamentals.sas, this version only calculate annual items and it follows FF method closely;
 
 %local begdate enddate msevars msfvars;
 
 %let begdate = 01JAN&beginyear;
-%let enddate = 31Dec2022;
+%let enddate = 31Dec&endyear;
 
  
 data comp;

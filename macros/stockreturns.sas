@@ -1,4 +1,4 @@
-%macro stockreturns(iniwkret, inimsf, startyear, endyear0, stkfilters=exchcd in (1 2 3) and shrcd in (10 11));
+%macro stockreturns(iniwkret, inimsf, startyear, endyear0, stkfilters=exchcd in (1 2 3) and shrcd in (10 11), caladjret=0);
 %local endyear START END;
 
 options sasautos=('/wrds/wrdsmacros/', SASAUTOS) MAUTOSOURCE;
@@ -100,6 +100,7 @@ on a.permno=b.permno
 and a.lagmonthend=b.monthend;
 quit;
 
+%if &caladjret=1 %then %do;
 proc sql;
 create table crsp_m
 as select a.*, b.mktbeta
@@ -135,6 +136,21 @@ proc sql;
     on a.permno=b.permno
     and 1<=intck('month',a.monthend,b.date)<=12;
 quit;
+%end;
+%else %do;
+proc sql;
+    create table storage.msfret
+    as select distinct a.monthend, a.permno, intnx('month',b.date,0,'E') as date, 
+    b.ret,  b.me, intck('month',a.monthend,b.date) as lead
+    from (select distinct intnx('month',date,0,'E') format yymmdd10. as monthend, permno from crsp_m
+    where &stkfilters) as a
+    left join 
+    crsp_m(where=(not missing(me)) keep=date permno ret me) as b
+    on a.permno=b.permno
+    and 1<=intck('month',a.monthend,b.date)<=12;
+quit;
+
+%end;
 
 data storage.msfret;
 set storage.msfret;

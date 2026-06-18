@@ -1,0 +1,938 @@
+﻿NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+5          OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+                                              ____________
+                                              36
+WARNING 36-12: SAS option VALIDVARNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+5        ! OPTIONS LOCALE=en_US DFLANG=LOCALE VALIDVARNAME=ANY
+5        ! VALIDMEMNAME=EXTEND;
+           ____________
+           36
+WARNING 36-12: SAS option VALIDMEMNAME is restricted by your Site Administrator 
+               and cannot be updated.
+
+6          
+7          OPTIONS NOSYNTAXCHECK;
+8          DATA _NULL_;
+9          RC=DLGCDIR('/home/ou/wangt657/Underreaction to volatility/macros');
+10         RUN;
+
+NOTE: The current working directory is now "/home/ou/wangt657/Underreaction to 
+      volatility/macros".
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+11         OPTIONS NOSYNTAXCHECK;
+12         
+13         FILENAME _HTMLOUT %NRSTR("/home/ou/wangt657/Underreaction to
+13       ! volatility/macros/Stock_Transaction_Costs.html");
+14         
+15         FILENAME _GSFNAME TEMP;
+16         DATA _NULL_;
+17         CALL SYMPUT("GRAPHINIT","");
+18         CALL SYMPUT("GRAPHTERM","");
+19         RC=TSLVL('SASXGOPT','N');
+20         _ERROR_=0;
+21         IF (RC^=' ') THEN DO;
+22         CALL SYMPUT("GRAPHINIT","GOPTIONS RESET=ALL GSFNAME=_GSFNAME;");
+23         CALL SYMPUT("GRAPHTERM","GOPTIONS NOACCESSIBLE;");
+24         END;
+25         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         DATA _NULL_;
+27         RC=SYSPROD("PRODNUM002");
+28         IF (RC^=1) THEN DO;
+29         CALL SYMPUT("GRAPHINIT","");
+30         CALL SYMPUT("GRAPHTERM","");
+31         END;
+32         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+33         %LET SYSCC=0;
+34         %LET _CLIENTAPP='SAS Studio';
+35         %LET _CLIENTAPPABREV=Studio;
+36         %LET _CLIENTAPPVERSION=3.82;
+37         %LET _CLIENTVERSION=3.82;
+38         %LET _CLIENTMODE=background;
+39         %LET _SASSERVERNAME=%BQUOTE(localhost);
+40         %LET _SASHOSTNAME=%BQUOTE(wrds-sas12-w);
+41         %LET _SASPROGRAMFILEHOST=%BQUOTE(wrds-sas12-w);
+42         %LET _CLIENTUSERID=%BQUOTE(wangt657);
+43         %LET _CLIENTUSERNAME=%BQUOTE(Tong Wang);
+44         %LET CLIENTMACHINE=%BQUOTE(155.117.96.108);
+45         %LET _CLIENTMACHINE=%BQUOTE(155.117.96.108);
+46         %let SASWORKLOCATION="%sysfunc(getoption(work))/";
+47         FILENAME _CWD '.';
+48         DATA _NULL_;
+49         CALL SYMPUT('_SASWORKINGDIR',PATHNAME('_CWD'));
+50         RUN;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         FILENAME _CWD;
+NOTE: Fileref _CWD has been deassigned.
+52         
+53         %LET _SASPROGRAMFILE =
+53       ! %NRQUOTE(%NRSTR(/home/ou/wangt657/Underreaction to
+53       ! volatility/macros/Stock_Transaction_Costs.sas));
+54         %LET _EXECENV=SASStudio Background;
+55         %LET _SASWS_ = %BQUOTE(/home/ou/wangt657);
+56         %LET _SASWSTEMP_=%BQUOTE();
+57         ODS LISTING CLOSE;
+58         ODS AUTONAVIGATE OFF;
+59         ODS GRAPHICS ON;
+60         ODS HTML5 (ID=WEB) DEVICE=PNG GPATH="&_SASWSTEMP_" ENCODING=utf8
+60       ! FILE=_HTMLOUT (TITLE='Results: Stock_Transaction_Costs.sas')
+60       ! STYLE=Htmlblue OPTIONS(BITMAP_MODE='INLINE' OUTLINE='ON'
+60       ! SVG_MODE='INLINE'
+60       ! CSS_PREFIX='.ods_51c2840d-9b7b-49c5-8340-a568c8f09713'
+60       ! BODY_ID='div_51c2840d-9b7b-49c5-8340-a568c8f09713' );
+NOTE: Writing HTML5(WEB) Body file: _HTMLOUT
+61         &GRAPHINIT;
+62         OPTIONS FILELOCKS=( '/' FAIL );
+63         options nocenter number ps=70 ls=150 mprint notes;
+2 The SAS System                                                                                                  Sunday, January 11, 2026 09:44:00 AM
+
+64         options dlcreatedir;
+65         
+66         /*** USER SETTINGS ***/
+67         %let outdir       = /scratch/ou/wangtong;
+68         /*%sysfunc(pathname(WORK));*/  /* change to permanent folder if desired */
+69         %let minTradeDays = 60;
+70         %let startYear    = 2015;
+71         %let endYear      = 2025;
+72         
+73         %let nSweeps      = 1000;
+74         %let nDrop        = 200;
+75         %let seed         = 1234;
+76         
+77         /*** LIBNAMES ***/
+78         libname out  "&outdir";
+NOTE: Libref OUT was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /scratch/ou/wangtong
+79         libname temp "&outdir";
+NOTE: Libref TEMP refers to the same physical library as OUT.
+NOTE: Libref TEMP was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /scratch/ou/wangtong
+80         
+81         /*** CRSP LIBNAME (WRDS users: set to your CRSP location; some WRDS setups predefine CRSP) ***/
+82         /* Example WRDS-style (adjust as needed):
+83         libname crsp "/wrds/crsp/sasdata/a_stock";
+84         */
+85         %put NOTE: Ensure libname CRSP is assigned to the CRSP SAS library containing DSF/DSENAMES/DSI.;
+NOTE: Ensure libname CRSP is assigned to the CRSP SAS library containing DSF/DSENAMES/DSI.
+86         
+87         /* --- WRDS-safe Hasbrouck library install (patches libname THIS ".") --- */
+88         %let imldir = %sysfunc(pathname(WORK));   /* writable */
+89         libname this "&imldir";
+NOTE: Libref THIS refers to the same physical library as WORK.
+NOTE: Libref THIS was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /sastemp/SAS_work82930013794A_wrds-sas12-w.wharton.private/SAS_work10930013794A_wrds-sas12-w.wharton.private
+90         
+91         filename rg_raw "&imldir/RollGibbsLibrary02_raw.sas";
+92         filename rg_fix "&imldir/RollGibbsLibrary02_fix.sas";
+93         
+94         /* Download */
+95         proc http
+96           url="https://pages.stern.nyu.edu/~jh4/Research/GibbsCurrent/Programs/RollGibbsLibrary02.sas"
+97           method="GET"
+98           out=rg_raw;
+99         run;
+
+NOTE: 200 OK
+NOTE: PROCEDURE HTTP used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.05 seconds
+      
+
+100        
+101        /* Patch: force ANY libname THIS assignment to point to &imldir */
+102        data _null_;
+103          infile rg_raw lrecl=32767 truncover;
+104          file   rg_fix lrecl=32767;
+105          length line $32767;
+106          input;
+107          line = _infile_;
+108        
+109          /* If the line assigns libname this ..., override it */
+110          if prxmatch('/^\s*libname\s+this\b/i', line) then
+111            line = cats('libname this "', symget('imldir'), '"; /* patched for WRDS */');
+112        
+3 The SAS System                                                                                                  Sunday, January 11, 2026 09:44:00 AM
+
+113          put line;
+114        run;
+
+NOTE: The infile RG_RAW is:
+      Filename=/sastemp/SAS_work82930013794A_wrds-sas12-w.wharton.private/SAS_work10930013794A_wrds-sas12-w.wharton.private/RollGibbsLibrary02_raw.sas
+      ,
+      Owner Name=wangt657,Group Name=ou,
+      Access Permission=-rw-r--r--,
+      Last Modified=11Jan2026:08:44:09,
+      File Size (bytes)=16176
+
+NOTE: The file RG_FIX is:
+      Filename=/sastemp/SAS_work82930013794A_wrds-sas12-w.wharton.private/SAS_work10930013794A_wrds-sas12-w.wharton.private/RollGibbsLibrary02_fix.sas
+      ,
+      Owner Name=wangt657,Group Name=ou,
+      Access Permission=-rw-r--r--,
+      Last Modified=11Jan2026:08:44:09
+
+NOTE: 516 records were read from the infile RG_RAW.
+      The minimum record length was 0.
+      The maximum record length was 116.
+NOTE: 516 records were written to the file RG_FIX.
+      The minimum record length was 1.
+      The maximum record length was 147.
+NOTE: DATA statement used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.05 seconds
+      
+
+115        
+116        /* Confirm the patched file contains the correct libname THIS line */
+117        data _null_;
+118          infile rg_fix lrecl=32767 truncover;
+119          input;
+120          if prxmatch('/^\s*libname\s+this\b/i', _infile_) then do;
+121            put "PATCHED LINE: " _infile_;
+122            stop;
+123          end;
+124        run;
+
+NOTE: The infile RG_FIX is:
+      Filename=/sastemp/SAS_work82930013794A_wrds-sas12-w.wharton.private/SAS_work10930013794A_wrds-sas12-w.wharton.private/RollGibbsLibrary02_fix.sas
+      ,
+      Owner Name=wangt657,Group Name=ou,
+      Access Permission=-rw-r--r--,
+      Last Modified=11Jan2026:08:44:10,
+      File Size (bytes)=15833
+
+PATCHED LINE: 
+libname this "/sastemp/SAS_work82930013794A_wrds-sas12-w.wharton.private/SAS_work10930013794A_wrds-sas12-w.wharton.private"; /* patched for WRDS */
+NOTE: 28 records were read from the infile RG_FIX.
+      The minimum record length was 1.
+      The maximum record length was 147.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+125        /* Compile IML modules into THIS.IMLSTOR */
+126        %include rg_fix;
+NOTE: Libref THIS refers to the same physical library as WORK.
+NOTE: Libref THIS was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: 
+      /sastemp/SAS_work82930013794A_wrds-sas12-w.wharton.private/SAS_work10930013794A_wrds-sas12-w.wharton.private
+NOTE: IML Ready
+NOTE: Module MAIN defined.
+NOTE: Module ROLLGIBBSBETA defined.
+The SAS System
+
+NOTE: Module QDRAW defined.
+NOTE: Module QDRAWVEC defined.
+NOTE: Module QDRAWSLOW defined.
+NOTE: Module BAYESVARIANCEUPDATE defined.
+NOTE: Module BAYESREGRESSIONUPDATE defined.
+NOTE: Module RANDSTDNORMT defined.
+NOTE: Module MVNRNDT defined.
+NOTE: New storage library = THIS.IMLSTOR
+NOTE: Exiting IML.
+NOTE: Storage library THIS.IMLSTOR closed.
+NOTE: PROCEDURE IML used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.08 seconds
+      
+
+NOTE: IML Ready
+NOTE: Module MAIN defined.
+NOTE: New storage library = THIS.IMLSTOR
+NOTE: Module COLVEC loaded from the storage SASHELP.IMLMLIB.
+NOTE: Exiting IML.
+NOTE: Storage library THIS.IMLSTOR closed.
+NOTE: PROCEDURE IML used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.07 seconds
+      
+
+NOTE: IML Ready
+NOTE: Module MAIN defined.
+NOTE: New storage library = THIS.IMLSTOR
+NOTE: Module COLVEC loaded from the storage SASHELP.IMLMLIB.
+NOTE: Exiting IML.
+NOTE: Storage library THIS.IMLSTOR closed.
+NOTE: PROCEDURE IML used (Total process time):
+      real time           0.46 seconds
+      cpu time            0.46 seconds
+      
+
+643        
+644        /* Sanity check */
+645        proc datasets lib=this;
+646        quit;
+
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.03 seconds
+      
+
+647        
+648        
+649        
+650        /*** 2) Build CRSP daily sample with split/exchange-change breaks (Hasbrouck driver logic) ***/
+651        
+652        /* Exchange-change intervals (from DSENAMES) */
+653        data temp.exch;
+654          set crsp.dsenames (rename=(exchcd=exchcd0));
+655          by permno notsorted exchcd0;
+656          retain startDate exchcd;
+657          if first.exchcd0 then do; startDate=namedt; exchcd=exchcd0; end;
+658          if last.exchcd0 then do;
+659            endDate=nameendt;
+660            year = year(startDate);
+661            output;
+662            keep permno year startDate endDate exchcd shrcd;
+663            format startDate endDate date9.;
+664          end;
+665        run;
+
+NOTE: There were 117859 observations read from the data set CRSP.DSENAMES.
+The SAS System
+
+NOTE: The data set TEMP.EXCH has 48108 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.06 seconds
+      
+
+666        
+667        /* Identify splits by big jumps in CFACPR (Hasbrouck uses 20% threshold) */
+668        data temp.splits;
+669          set crsp.dsf;
+670          by permno notsorted cfacpr;
+671          year   = year(date);
+672          cfacpr0 = lag(cfacpr);
+673          if first.permno then cfacpr0=.;
+674          r = cfacpr/cfacpr0;
+675          if r>1.20 or r<0.8 then output;
+676          keep permno year date cfacpr;
+677        run;
+
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101025 BIDLO=9.68000 ASKHI=9.70000
+PRC=9.68000 VOL=15500 RET=-0.002062 BID=9.68000 ASK=11.00000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=9.70000 NUMTRD=10
+RETX=-0.002062 FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949810
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101026 BIDLO=9.68000 ASKHI=11.00000
+PRC=-10.34000 VOL=0 RET=0.068182 BID=9.68000 ASK=11.00000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=. NUMTRD=0
+RETX=0.068182 FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949811
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101027 BIDLO=9.70000 ASKHI=9.95000
+PRC=-9.82500 VOL=0 RET=-0.049807 BID=9.70000 ASK=9.95000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=. NUMTRD=0
+RETX=-0.049807 FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949812
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101028 BIDLO=9.70000 ASKHI=9.95000
+PRC=-9.82500 VOL=0 RET=0.000000 BID=9.70000 ASK=9.95000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=. NUMTRD=0 RETX=0.000000
+FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949813
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101029 BIDLO=. ASKHI=. PRC=. VOL=0
+RET=. BID=. ASK=. SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=. NUMTRD=0 RETX=. FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0
+LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949814
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101101 BIDLO=9.68000 ASKHI=9.72000
+PRC=9.68000 VOL=2000 RET=-0.014758 BID=9.64000 ASK=9.70000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=9.72000 NUMTRD=7
+RETX=-0.014758 FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949815
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101102 BIDLO=9.68000 ASKHI=9.68000
+PRC=9.68000 VOL=5100 RET=0.000000 BID=9.68000 ASK=9.95000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=9.68000 NUMTRD=1
+RETX=0.000000 FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949816
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101103 BIDLO=9.68000 ASKHI=9.95000
+PRC=-9.81500 VOL=0 RET=0.013946 BID=9.68000 ASK=9.95000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=. NUMTRD=0 RETX=0.013946
+FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949817
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101104 BIDLO=9.68000 ASKHI=9.70000
+PRC=9.70000 VOL=886 RET=-0.011717 BID=9.67000 ASK=9.70000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=9.68000 NUMTRD=4
+RETX=-0.011717 FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949818
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101105 BIDLO=9.65000 ASKHI=9.67000
+PRC=9.65000 VOL=5100 RET=-0.005155 BID=9.64000 ASK=9.67000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=9.67000 NUMTRD=4
+RETX=-0.005155 FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949819
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101108 BIDLO=9.55000 ASKHI=11.00000
+PRC=-10.27500 VOL=0 RET=0.064767 BID=9.55000 ASK=11.00000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=. NUMTRD=0
+RETX=0.064767 FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949820
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101109 BIDLO=9.65000 ASKHI=9.65000
+PRC=9.65000 VOL=2200 RET=-0.060827 BID=9.65000 ASK=9.95000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=9.65000 NUMTRD=1
+RETX=-0.060827 FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949821
+NOTE: Division by zero detected at line 674 column 13.
+The SAS System
+
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101110 BIDLO=9.65000 ASKHI=9.95000
+PRC=-9.80000 VOL=0 RET=0.015544 BID=9.65000 ASK=9.95000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=. NUMTRD=0 RETX=0.015544
+FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949822
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101111 BIDLO=9.65000 ASKHI=9.95000
+PRC=-9.80000 VOL=0 RET=0.000000 BID=9.65000 ASK=9.95000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=. NUMTRD=0 RETX=0.000000
+FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949823
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101112 BIDLO=9.66000 ASKHI=9.95000
+PRC=-9.80500 VOL=0 RET=0.000510 BID=9.66000 ASK=9.95000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=. NUMTRD=0 RETX=0.000510
+FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949824
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101115 BIDLO=9.66000 ASKHI=9.70000
+PRC=-9.68000 VOL=0 RET=-0.012749 BID=9.66000 ASK=9.70000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=. NUMTRD=0
+RETX=-0.012749 FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949825
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101116 BIDLO=9.66000 ASKHI=9.95000
+PRC=-9.80500 VOL=0 RET=0.012913 BID=9.66000 ASK=9.95000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=. NUMTRD=0 RETX=0.012913
+FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949826
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101117 BIDLO=9.66000 ASKHI=9.95000
+PRC=-9.80500 VOL=0 RET=0.000000 BID=9.66000 ASK=9.95000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=. NUMTRD=0 RETX=0.000000
+FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949827
+NOTE: Division by zero detected at line 674 column 13.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101118 BIDLO=9.65000 ASKHI=11.10000
+PRC=-10.37500 VOL=0 RET=0.058134 BID=9.65000 ASK=11.10000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=. NUMTRD=0
+RETX=0.058134 FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949828
+NOTE: Division by zero detected at line 674 column 13.
+WARNING: Limit set by ERRORS= option reached.  Further errors of this type will not be printed.
+CUSIP=62526P50 PERMNO=12350 PERMCO=53535 ISSUNO=71259 HEXCD=3 HSICCD=9999 DATE=20101119 BIDLO=9.65000 ASKHI=9.65000
+PRC=9.65000 VOL=2100 RET=-0.069880 BID=9.68000 ASK=9.95000 SHROUT=5000 CFACPR=0 CFACSHR=0 OPENPRC=9.65000 NUMTRD=1
+RETX=-0.069880 FIRST.PERMNO=0 LAST.PERMNO=0 FIRST.CFACPR=0 LAST.CFACPR=0 year=2010 cfacpr0=0 r=. _ERROR_=1 _N_=7949829
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      38873 at 674:13   
+NOTE: Mathematical operations could not be performed at the following places. The results of the operations have been 
+      set to missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      34595 at 674:13   
+NOTE: There were 107663470 observations read from the data set CRSP.DSF.
+NOTE: The data set TEMP.SPLITS has 97495 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           53.36 seconds
+      cpu time            37.90 seconds
+      
+
+678        
+679        /* Market index cumulative log-return pm from DSI (Hasbrouck uses vwretd) */
+680        data temp.dsi;
+681          set crsp.dsi;
+682          year   = year(date);
+683          logret = log(1+vwretd);
+684          retain pm 0;
+685          pm = sum(pm, logret);
+686          if vwretd^=. then output;
+687          keep year date vwretd pm;
+688        run;
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 683:12   1 at 683:17   
+NOTE: There were 26051 observations read from the data set CRSP.DSI.
+NOTE: The data set TEMP.DSI has 26050 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.02 seconds
+      
+
+The SAS System
+
+689        
+690        /* Base DSF with year */
+691        data temp.dsf_year / view=temp.dsf_year;
+692          set crsp.dsf;
+693          year = year(date);
+694        run;
+
+NOTE: DATA STEP view saved on file TEMP.DSF_YEAR.
+NOTE: A stored DATA STEP view cannot run under a different operating system.
+NOTE: DATA statement used (Total process time):
+      real time           2.25 seconds
+      cpu time            2.22 seconds
+      
+
+695        
+696        /* Merge in exchange changes + splits; create kSample segments within year */
+697        data temp.dsf0;
+698          merge temp.dsf_year (in=in1)
+699                temp.exch (in=in2 rename=(startDate=date exchcd=exchcd0 shrcd=shrcd0))
+700                temp.splits(in=in3 keep=permno year date);
+701          by permno year date;
+702        
+703          retain kSample exchcd shrcd;
+704        
+705          if first.year then kSample=1;
+706          if first.permno then do; exchcd=.; shrcd=.; end;
+707        
+708          if in2 then do; exchcd=exchcd0; shrcd=shrcd0; end;
+709        
+710          /* break sample if exchange changes or split occurs within the year */
+711          if not first.year and (in2 or in3) then kSample=kSample+1;
+712        
+713          TradeDay = (prc>0); /* CRSP convention: negative prc often indicates midpoint/quote */
+714        
+715          if in1 then output;
+716          keep permno year kSample date prc cfacpr exchcd shrcd ret retx TradeDay;
+717        run;
+
+NOTE: View TEMP.DSF_YEAR.VIEW used (Total process time):
+      real time           2:44.41
+      cpu time            2:34.19
+      
+NOTE: There were 107663470 observations read from the data set CRSP.DSF.
+NOTE: There were 107663470 observations read from the data set TEMP.DSF_YEAR.
+NOTE: There were 48108 observations read from the data set TEMP.EXCH.
+NOTE: There were 97495 observations read from the data set TEMP.SPLITS.
+NOTE: The data set TEMP.DSF0 has 107663470 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2:46.00
+      cpu time            2:34.88
+      
+
+718        
+719        /* Add first/last date per permno-year-kSample */
+720        data temp.dateRange;
+721          set temp.dsf0;
+722          by permno year kSample;
+723          retain firstDate;
+724          if first.kSample then firstDate=date;
+725          if last.kSample then do;
+726            lastDate=date;
+727            format firstDate lastDate date9.;
+728            output;
+729          end;
+730          keep permno year kSample firstDate lastDate;
+731        run;
+
+NOTE: There were 107663470 observations read from the data set TEMP.DSF0.
+The SAS System
+
+NOTE: The data set TEMP.DATERANGE has 526635 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           31.44 seconds
+      cpu time            22.50 seconds
+      
+
+732        
+733        data temp.dsf0;
+734          merge temp.dsf0 temp.dateRange;
+735          by permno year kSample;
+736        run;
+
+NOTE: There were 107663470 observations read from the data set TEMP.DSF0.
+NOTE: There were 526635 observations read from the data set TEMP.DATERANGE.
+NOTE: The data set TEMP.DSF0 has 107663470 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           55.49 seconds
+      cpu time            43.29 seconds
+      
+
+737        
+738        /* Merge in pm (market cumulative log return) by date */
+739        proc sql;
+740          create table temp.dsf1 as
+741          select a.*, b.pm
+742          from temp.dsf0 as a, temp.dsi as b
+743          where a.date=b.date
+744          order by permno, year, date;
+NOTE: Table TEMP.DSF1 created, with 107662961 rows and 14 columns.
+
+745        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           1:28.93
+      cpu time            2:40.38
+      
+
+746        
+747        /* Construct log-price path p and initialize q (trade direction) as in Hasbrouck driver */
+748        data temp.dsf2;
+749          set temp.dsf1;
+750          by permno;
+751        
+752          retain p 0;
+753          prcLast = lag(prc);
+754          if first.permno then do; p=0; prcLast=.; end;
+755        
+756          /* cumulative log-price from daily returns */
+757          p = sum(p, log(1+ret));
+758        
+759          /* initialize q:
+760             - if prc<0 => treat as non-trade midpoint => q=0
+761             - else q = sign change in abs(prc), defaulting to +1 if dp missing/zero
+762          */
+763          dp = abs(prc) - abs(prcLast);
+764        
+765          q = 1;
+766          if prc<0 then q=0;
+767          else do;
+768            q = sign(dp);
+769            if dp=. or dp=0 then q=1;
+770          end;
+771        
+772          if p^=. and pm^=. and q^=. then output;
+773        run;
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1882024 at 757:14   1882024 at 757:19   1839675 at 763:8    1925224 at 763:17   1878545 at 763:19
+The SAS System
+
+      50813 at 768:9      
+NOTE: There were 107662961 observations read from the data set TEMP.DSF1.
+NOTE: The data set TEMP.DSF2 has 107662961 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           58.27 seconds
+      cpu time            37.46 seconds
+      
+
+774        
+775        /* Count trading days per sample */
+776        proc means data=temp.dsf2 noprint;
+777          var TradeDay;
+778          output sum=nTradeDays out=temp.pys(drop=_type_ rename=(_freq_=nDays));
+779          id exchcd shrcd cfacpr firstDate lastDate;
+780          by permno year kSample;
+781        run;
+
+NOTE: There were 107662961 observations read from the data set TEMP.DSF2.
+NOTE: The data set TEMP.PYS has 526126 observations and 10 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           54.60 seconds
+      cpu time            40.69 seconds
+      
+
+782        
+783        /* Keep only what IML needs */
+784        data temp.dsf(index=(pys=(permno year kSample)));
+785          set temp.dsf2;
+786          keep permno year kSample p pm q;
+787        run;
+
+NOTE: There were 107662961 observations read from the data set TEMP.DSF2.
+NOTE: The data set TEMP.DSF has 107662961 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1:28.94
+      cpu time            2:00.79
+      
+
+788        
+789        
+790        /**************************************************************************************
+791        STEP 3 (UPDATED): Run Hasbrouck/Generalized Roll Gibbs to estimate stock-level cost c
+792        Using Step 2 outputs:
+793          - temp.dsf   : permno year kSample p pm q   (indexed on permno year kSample)
+793      ! :contentReference[oaicite:5]{index=5}
+794          - temp.pys   : segment metadata incl shrcd exchcd firstDate lastDate nTradeDays
+794      ! :contentReference[oaicite:6]{index=6}
+795          - temp.dsf0  : daily file incl prc TradeDay etc for price screens
+795      ! :contentReference[oaicite:7]{index=7}
+796        
+797        Requires Step 1:
+798          - this.imlstor : IML item store containing RollGibbsBeta etc.
+799        **************************************************************************************/
+800        %macro gibbs_tc_step3(
+801            /* Date range (SAS date literals) */
+802            startDate='01JAN1972'd,
+803            endDate  ='31DEC2021'd,
+804        
+805            /* Universe filters (blank => no filter) */
+806            shrcdList=10 11,
+807            exchcdList=1 2 3,
+808        
+809            /* Segment quality */
+810            minTradeDays=60,
+811        
+812            /* Price screen (blank minAbsPrc => no price screen) */
+813            minAbsPrc=5,
+814            prcScreenOn=MEDIAN,     /* MEDIAN or MIN */
+The SAS System
+
+815        
+816            /* Gibbs controls */
+817            nSweeps=1000,
+818            nDrop=200,
+819            seed=1234,
+820        
+821            /* Input datasets from Step 2 */
+822            dsf0=temp.dsf0,         /* must include permno year kSample date prc */
+823            pys =temp.pys,          /* must include permno year kSample shrcd exchcd firstDate lastDate nTradeDays */
+824            dsf =temp.dsf,          /* must include permno year kSample p pm q */
+825        
+826            /* Output */
+827            outlib=out,
+828            outds =crsp_gibbs_effective_costs
+829        );
+830        
+831          %local prcVar;
+832          %let prcVar = absprc_med;
+833          %if %upcase(&prcScreenOn)=MIN %then %let prcVar = absprc_min;
+834        
+835          /***** 3.1 Price stats (abs(prc)) within each permno-year-kSample *****/
+836          data temp._prcbase;
+837            set &dsf0(keep=permno year kSample date prc);
+838            if date < &startDate or date > &endDate then delete;
+839            if prc <= 0 then delete;
+840            absprc = abs(prc);
+841          run;
+842        
+843          proc summary data=temp._prcbase nway;
+844            class permno year kSample;
+845            var absprc;
+846            output out=temp._prcstats(drop=_type_ _freq_)
+847                   min    = absprc_min
+848                   median = absprc_med;
+849          run;
+850        
+851          /***** 3.2 Filter segments *****/
+852          proc sort data=&pys out=temp._pys_sorted;
+853            by permno year kSample;
+854          run;
+855        
+856          proc sort data=temp._prcstats;
+857            by permno year kSample;
+858          run;
+859        
+860          data temp.pys_filt;
+861            merge temp._pys_sorted(in=a) temp._prcstats(in=b);
+862            by permno year kSample;
+863            if a;
+864        
+865            /* segments fully inside [startDate,endDate] */
+866            if firstDate < &startDate then delete;
+867            if lastDate  > &endDate   then delete;
+868        
+869            if nTradeDays < &minTradeDays then delete;
+870        
+871            %if %length(&shrcdList) %then %do;
+872              if shrcd not in (&shrcdList) then delete;
+873            %end;
+874        
+875            %if %length(&exchcdList) %then %do;
+876              if exchcd not in (&exchcdList) then delete;
+877            %end;
+878        
+879            %if %length(&minAbsPrc) %then %do;
+880              if missing(&prcVar) then delete;
+881              if &prcVar < &minAbsPrc then delete;
+882            %end;
+The SAS System
+
+883          run;
+884        
+885          proc sql;
+886            select count(*) as n_segments_kept from temp.pys_filt;
+887          quit;
+888        
+889          /***** 3.3 Run Gibbs in IML *****/
+890          options nonotes;
+891          proc iml;
+892            call streaminit(&seed);
+893        
+894            /* Load Hasbrouck modules from Step 1 item store */
+895            reset storage=this.imlstor;
+896            load;
+897        
+898            use temp.pys_filt;
+899              read all var {permno year kSample} into sample;
+900            close temp.pys_filt;
+901        
+902            nSamples = nrow(sample);
+903            print "Number of segments to run =" nSamples;
+904        
+905            outSet   = j(1,7,.);
+906            varnames = {'permno','year','kSample','c','beta','varu','sdu'};
+907            create &outlib..gibbsOut from outSet [colname=varnames];
+908        
+909            do iSample=1 to nSamples;
+910              thisPermno  = sample[iSample,1];
+911              thisYear    = sample[iSample,2];
+912              thisKSample = sample[iSample,3];
+913        
+914              if mod(iSample,500)=1 then do;
+915                t = time(); ctime = putn(t,'time.');
+916                print ctime iSample "/" nSamples thisPermno thisYear thisKSample;
+917              end;
+918        
+919              use &dsf where(permno=thisPermno & year=thisYear & kSample=thisKSample);
+920                read all var {p pm q} into x;
+921              close &dsf;
+922        
+923              if nrow(x) < 5 then continue;
+924        
+925              nSweeps = &nSweeps;
+926              nDrop   = &nDrop;
+927        
+928              regDraw  = 1;
+929              varuDraw = 1;
+930              qDraw    = 1;
+931        
+932              call RollGibbsBeta(parmOut,
+933                                 x[,1], x[,2], x[,3],
+934                                 nSweeps, regDraw, varuDraw, qDraw,
+935                                 0,0,0,0);
+936        
+937              /* parmOut columns: (c, beta, varu) */
+938              p2 = parmOut[(nDrop+1):nSweeps,];
+939              p2 = p2 || sqrt(p2[,3]);            /* add sdu */
+940              pm = p2[+,] / (nSweeps-nDrop);      /* 1x4: c beta varu sdu */
+941        
+942              outSet = thisPermno || thisYear || thisKSample || pm;  /* 1x7 */
+943              append from outSet;
+944            end;
+945        
+946            close &outlib..gibbsOut;
+947          quit;
+948          options notes;
+949        
+950          /***** 3.4 Merge + conversions *****/
+The SAS System
+
+951          proc sort data=&outlib..gibbsOut;   by permno year kSample; run;
+952          proc sort data=temp.pys_filt;       by permno year kSample; run;
+953        
+954          data &outlib..&outds;
+955            merge &outlib..gibbsOut(in=a) temp.pys_filt(in=b);
+956            by permno year kSample;
+957            if a;
+958        
+959            tc_oneway_pct  = 100*(exp(c)-1);
+960            tc_spread_pct  = 100*(exp(c)-exp(-c));
+961        
+962            tc_oneway_bps  = 10000*(exp(c)-1);
+963            tc_spread_bps  = 10000*(exp(c)-exp(-c));
+964          run;
+965        
+966        %mend;
+967        
+968        
+969        %gibbs_tc_step3(
+970          startDate='01JAN2015'd,
+971          endDate  ='31DEC2025'd,
+972          shrcdList=10 11,
+973          exchcdList=1 2 3,
+974          minAbsPrc=1,
+975          prcScreenOn=MEDIAN,
+976          minTradeDays=60,
+977          nSweeps=1000,
+978          nDrop=200,
+979          seed=1234,
+980          outlib=out,
+981          outds=tc_2015_2025
+982        );
+
+NOTE: There were 107663470 observations read from the data set TEMP.DSF0.
+NOTE: The data set TEMP._PRCBASE has 19889911 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           32.92 seconds
+      cpu time            21.43 seconds
+      
+
+
+NOTE: There were 19889911 observations read from the data set TEMP._PRCBASE.
+NOTE: The data set TEMP._PRCSTATS has 102432 observations and 5 variables.
+NOTE: PROCEDURE SUMMARY used (Total process time):
+      real time           8.33 seconds
+      cpu time            18.68 seconds
+      
+
+
+NOTE: There were 526126 observations read from the data set TEMP.PYS.
+NOTE: The data set TEMP._PYS_SORTED has 526126 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.30 seconds
+      cpu time            0.57 seconds
+      
+
+
+NOTE: There were 102432 observations read from the data set TEMP._PRCSTATS.
+NOTE: The data set TEMP._PRCSTATS has 102432 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.06 seconds
+      
+
+
+NOTE: There were 526126 observations read from the data set TEMP._PYS_SORTED.
+NOTE: There were 102432 observations read from the data set TEMP._PRCSTATS.
+NOTE: The data set TEMP.PYS_FILT has 38513 observations and 12 variables.
+The SAS System
+
+NOTE: DATA statement used (Total process time):
+      real time           0.33 seconds
+      cpu time            0.31 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+ERROR: (execution) Module not loaded, operation not available.
+
+ operation : RAND at offset  10 column  16
+ operands  : *LIT1255
+
+*LIT1255      1 row       1 col     (character, size 7)
+
+ uniform
+
+ statement : ASSIGN at offset  10 column   1
+ traceback : module RANDSTDNORMT at offset  10 column   1
+             module MVNRNDT at offset  12 column   2
+             module ROLLGIBBSBETA at offset  39 column   4
+
+
+
+NOTE: There were 13976 observations read from the data set OUT.GIBBSOUT.
+NOTE: The data set OUT.GIBBSOUT has 13976 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 38513 observations read from the data set TEMP.PYS_FILT.
+NOTE: The data set TEMP.PYS_FILT has 38513 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: There were 13976 observations read from the data set OUT.GIBBSOUT.
+NOTE: There were 38513 observations read from the data set TEMP.PYS_FILT.
+NOTE: The data set OUT.TC_2015_2025 has 13976 observations and 20 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.04 seconds
+      
+
+983        OPTIONS NOSYNTAXCHECK;
+984        &GRAPHTERM; ;*';*";*/;RUN;QUIT;
+985        ODS HTML5 (ID=WEB) CLOSE;
+986        

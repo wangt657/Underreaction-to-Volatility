@@ -5,7 +5,7 @@
        %let workpath=/home/ou/wangt657/Underreaction to volatility;
           
        %let g_beginyear=1986;
-       %let g_endyear=2022;
+       %let g_endyear=2023;
        
        
        %include "&workpath/macros/readdata.sas";
@@ -30,6 +30,7 @@
        %include "&workpath/experiments/portchar_test.sas";
        %include "&workpath/macros/ffmebe.sas";
        %include "&workpath/macros/postform_portbeta_v2.sas";
+       %include "&workpath/macros/fvix_BGL.sas";
        %include "&workpath/macros/fvix.sas";
        %include "&workpath/macros/stockreturns.sas";
        %include "&workpath/experiments/stockreturns_test.sas";
@@ -272,7 +273,7 @@
        %readdata;
        %stockreturns(0, 1, &g_beginyear, &g_endyear,stkfilters=exchcd in (1 2 3));   
        %vixfactor(&g_beginyear, &g_endyear);  
-       %fundamentals_annual(1974);
+       %fundamentals_annual(1974,&g_endyear);
        %readfactorzoo;
        %ffmebe(&g_endyear);
        %vixbeta_allstock(&g_beginyear, &g_endyear);
@@ -281,7 +282,7 @@
        %vixbetanoevent;
        %spxstraddlereturn;
        %deltahedgedstraddle;
-       %oexstraddles;
+      
        
        %dvixmonthly;
        %ff5_nyse;
@@ -290,7 +291,7 @@
        %sp100dataprepare;
        /*run qsub oexoption.sh under Underreaction to Volatility/Python folder, then run the function below.*/
        %oexamoption_pre96;
-
+       %oexstraddles;
 
  **************************************************************************************************************;
  
@@ -1005,9 +1006,7 @@
    
    
       proc export data=merged2 outfile="&workpath/tables/update2024/Dissection/TABLE4_PANEL_C.xlsx" dbms=xlsx replace; run;
-      
-     
-     
+       
       data tmp1; set storage.posvixoutdsa1 storage.posvixoutdsb1; run;
       data tmp2; set storage.posvixoutdsa2 storage.posvixoutdsb2; drop sortname;run;
       data tmp3; set storage.posvixoutdsa3 storage.posvixoutdsb3; drop sortname;run;
@@ -1147,7 +1146,7 @@
 	proc export data=mktpredasym outfile="&workpath/tables/update2024/Dissection/TABLE5_PANEL_A3.xlsx" dbms=xlsx replace; run;
 
        
-  *  %asymmetricvixbeta_ts(dvix, ret, vixbetaneg, vixbetapos, suffix=nonas, qs=0, controls=lagmktrf, usevixshock=0, startyear=2000, endyear=2022, vixbetadata=vixbetaallstk, istart=1, dsind=1, filters=shrcd in (10 11) and filterprc>1 and compme>me20 and exchcd^=3, portdata=vixportmds1, decemberind=1);
+    *%asymmetricvixbeta_ts(dvix, ret, vixbetaneg, vixbetapos, suffix=nonas, qs=0, controls=lagmktrf, usevixshock=0, startyear=2000, endyear=2022, vixbetadata=vixbetaallstk, istart=1, dsind=1, filters=shrcd in (10 11) and filterprc>1 and compme>me20 and exchcd^=3, portdata=vixportmds1, decemberind=1);
 	*%asymmetricvixbeta_ts(dvix, ret, vixbetaneg, vixbetapos, suffix=nonas, qs=0, controls=lagmktrf, usevixshock=0, startyear=2000, endyear=2022, vixbetadata=vixbetaallstk, istart=1, dsind=1, filters=shrcd in (10 11) and filterprc>1 and compme>me20, portdata=vixportmds1, decemberind=1);
 	*%asymmetricvixbeta_ts(dvix, ret, vixbetaneg, vixbetapos, suffix=nonas, qs=0, controls=lagmktrf, usevixshock=0, startyear=2000, endyear=2022, vixbetadata=vixbetaallstk, istart=1, dsind=1, filters=shrcd1 in (1 2 3) and shrcd2 in (0 1 2 3), portdata=vixportmds1, decemberind=1);
 	
@@ -1212,6 +1211,8 @@
     %asymtsshell(1986, 2000, vixbetapos, dvix, tsdvixposdshalf1, dsvar=vixbetaneg, dsind=1); 
 	%asymtsshell(2000, 2022, vixbetapos, dvix, tsdvixposdshalf2, dsvar=vixbetaneg, dsind=1);   
 	
+
+	%asymtsshell(2000, 2022, vixbetapos, dvix, tsdvixposdshalf2vrp,dsvar=vixbetaneg, dsind=1, controls=lagmktrf evrp);   
 
 	%asymtsshell(2000, 2022, vixbetapos, dvix, tsdvixposdshalf2vrp,dsvar=vixbetaneg, dsind=1, controls=lagmktrf evrp);   
 

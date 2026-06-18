@@ -19,7 +19,7 @@ run;
 
 data dates;
 set crsp.dsi;
-where '31dec2022'd>=date>='1jan1986'd;
+where '31dec2023'd>=date>='1jan1986'd;
 ind=_n_;
 monthend=intnx('month',date,0,'E');
 keep ind date monthend;
@@ -49,7 +49,7 @@ run;
 
 data rv2022;
 set ff.factors_daily;
-where '13dec2021'd<date<'1jan2023'd;
+where '13dec2021'd<date<'1jan2024'd;
 keep date rv;
 rv=(mktrf+rf)**2;
 run;
@@ -58,13 +58,24 @@ data storage.spxrv;
 set rvearly storage.spxrv rv2022;
 monthend=intnx('month',date,0,'E');
 run;
-
+/*
 proc import dbms=csv datafile="&workpath/Data/FF_5factors.csv" 
 out=storage.ff5f replace; run;
 
-data storage.ff5f; set storage.ff5f; monthend=intnx('month',mdy(mod(yyyymm,100),1,int(yyyymm/100)),0,'E'); 
-format monthend yymmdd10.; run;
 
+data storage.ff5f; set storage.ff5f; monthend=intnx('month',mdy(mod(yyyymm,100),1,int(yyyymm/100)),0,'E'); 
+format monthend yymmdd10.; run;*/
+
+data storage.ff5f; set ff.fivefactors_monthly;
+mktrf=mktrf*100;
+hml=hml*100;
+smb=smb*100;
+cma=cma*100;
+rmw=rmw*100;
+rf=rf*100; 
+monthend=intnx('month',date,0,'E');
+drop date dateff;
+run;
 
 proc import dbms=csv datafile="&workpath/Data/Giglio_VarianceSwap.csv" 
 out=storage.vswap replace; run;
@@ -121,7 +132,7 @@ mktbeta=_bswa32;
 keep permno rankdate mktbeta; 
 run;
 
-%welchbeta(startyear=2022, endyear=2022);
+%welchbeta(startyear=2022, endyear=2023);
 
 data tmp; set storage.welchbetaadd(where=(year(rankdate)=2022 and _edf_>=302)); run;
 
@@ -317,18 +328,11 @@ dfr=AAA-lty;
 run;
 
 
-proc sql;
-create table storage.spxprc
-as select a.*, b.spindx as spindex
-from storage.spxprc a left join crspa.dsp500(where=(caldt>='1jan1996'd)) b
-on a.date=b.caldt;
-quit;
 
-
-proc import dbms=csv datafile="/home/ou/wangt657/Underreaction to volatility/Python/correlations_june.csv" 
+proc import dbms=csv datafile="/scratch/ou/wangtong/correlations_june.csv" 
 out=corr_june replace;run;
 
-proc import dbms=csv datafile="/home/ou/wangt657/Underreaction to volatility/Python/correlations_march.csv" 
+proc import dbms=csv datafile="/scratch/ou/wangtong/correlations_march.csv" 
 out=corr_mar replace;run;
 
 data allcorr;
